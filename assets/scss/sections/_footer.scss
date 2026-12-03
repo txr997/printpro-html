@@ -1,0 +1,381 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-footer-1-start
+    1920 x 817: dark footer, the CTA box covers its top 200, a colour glow along the bottom
+*/
+.pp-footer-1 {
+    &-area {
+        position: relative;
+        padding: 321px 0 34px;
+        overflow: hidden;
+        background: #010410;
+
+        @media #{$sm,$xs} {
+            padding-top: 240px;
+        }
+    }
+
+    // blurred colour bar along the bottom, half of it below the edge; the colours flow and sway
+    &-glow {
+        position: absolute;
+        bottom: -64px;
+        left: 50%;
+        width: 2590px;
+        height: 130px;
+        margin-left: -1295px;
+        filter: blur(60px) saturate(1.3);
+        opacity: 1;
+        pointer-events: none;
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            bottom: 0;
+        }
+
+        // one 1800px colour cycle repeated, slid by exactly one cycle so the loop has no seam
+        &::before {
+            left: 0;
+            width: 4400px;
+            background: repeating-linear-gradient(90deg, #0A5BBF 0, #D4572B 450px, #0F8A78 1000px, #C98A1A 1450px, #0A5BBF 1800px);
+            animation: pp-footer-1-flow 9s linear infinite;
+        }
+
+        // soft colour blobs drifting and swelling over the flow
+        &::after {
+            left: 0;
+            width: 100%;
+            background:
+                radial-gradient(ellipse 320px 100% at 22% 50%, #FF773A 0, rgb(255 119 58 / 0%) 100%),
+                radial-gradient(ellipse 360px 100% at 58% 50%, #1FD1B0 0, rgb(31 209 176 / 0%) 100%),
+                radial-gradient(ellipse 300px 100% at 86% 50%, #056BCF 0, rgb(5 107 207 / 0%) 100%);
+            opacity: 0.8;
+            animation: pp-footer-1-sway 4.5s ease-in-out infinite alternate;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &::before,
+            &::after {
+                animation: none;
+            }
+        }
+    }
+
+    &-main {
+        position: relative;
+        display: flex;
+        align-items: flex-start;
+        gap: 161px;
+
+        @media #{$xxl} {
+            gap: 100px;
+        }
+
+        @media #{$xl} {
+            gap: 60px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            flex-direction: column;
+            gap: 48px;
+        }
+    }
+
+    &-brand {
+        display: flex;
+        flex: none;
+        flex-direction: column;
+        gap: 32px;
+        width: 458px;
+
+        @media #{$xxl} {
+            width: 410px;
+        }
+
+        @media #{$xl} {
+            width: 340px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            width: 100%;
+            max-width: 500px;
+        }
+    }
+
+    &-logo {
+        display: block;
+        width: 222px;
+        height: 60px;
+
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        @media #{$xs} {
+            width: 180px;
+            height: 49px;
+        }
+    }
+
+    &-about {
+        margin: 0;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: rgb(255 255 255 / 80%);
+
+        @media #{$xl,$lg,$md,$sm,$xs} {
+            font-size: 17px;
+        }
+    }
+
+    &-social {
+        display: flex;
+        gap: 6px;
+    }
+
+    // the second one is the lit one
+    &-social-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #18191F;
+        font-size: 18px;
+        color: #fff;
+        transition: var(--pp-cube-1);
+
+        &:hover,
+        &:is(.is-active) {
+            background: var(--pp-clr-sd-1);
+            color: #fff;
+        }
+
+        &:is(.is-active) {
+            box-shadow: 0 8px 20px rgb(5 107 207 / 45%);
+        }
+    }
+
+    &-cols {
+        display: flex;
+        flex: 1 1 auto;
+        gap: 120px;
+
+        @media #{$xxl} {
+            gap: 80px;
+        }
+
+        @media #{$xl} {
+            gap: 44px;
+        }
+
+        @media #{$lg} {
+            gap: 70px;
+        }
+
+        @media #{$md} {
+            gap: 44px;
+        }
+
+        @media #{$sm,$xs} {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 40px 24px;
+            width: 100%;
+        }
+
+        @media (max-width: 480px) {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    &-col {
+        @media #{$sm,$xs} {
+            &:is(.is-contact) {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 480px) {
+            &:is(.is-contact) {
+                grid-column: auto;
+            }
+        }
+    }
+
+    &-title {
+        margin: 0 0 28px;
+        font-family: var(--pp-font-2);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 22px;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--pp-clr-pr-1);
+    }
+
+    &-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li,
+        a {
+            font-family: var(--pp-font-1);
+            font-size: 18px;
+            line-height: 28px;
+            color: #fff;
+        }
+
+        a {
+            transition: var(--pp-cube-1);
+
+            &:hover {
+                color: var(--pp-clr-pr-1);
+            }
+        }
+
+        @media #{$xl,$lg,$md,$sm,$xs} {
+            li,
+            a {
+                font-size: 17px;
+            }
+        }
+
+        // address, email and phone: a small label over the value
+        &:is(.is-contact) {
+            max-width: 227px;
+
+            li {
+                display: flex;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .label {
+                font-family: var(--pp-font-2);
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 20px;
+                color: rgb(255 255 255 / 48%);
+            }
+
+            @media #{$sm,$xs} {
+                max-width: none;
+            }
+        }
+    }
+
+    // 64 high bar, a lighter card shows 6px under it
+    &-bottom {
+        position: relative;
+        z-index: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 24px;
+        min-height: 64px;
+        margin-top: 100px;
+        padding: 0 28px 0 32px;
+        // two layers behind the content: the lighter card (6px lower, 6px narrower) under the bar
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            border-radius: 8px;
+            box-shadow: 0 20px 80px rgb(0 0 0 / 8%);
+        }
+
+        &::before {
+            top: 6px;
+            right: 6px;
+            bottom: -6px;
+            left: 6px;
+            z-index: -2;
+            background: #212530;
+        }
+
+        &::after {
+            inset: 0;
+            z-index: -1;
+            background: #080C19;
+        }
+
+        @media #{$xl,$lg,$md} {
+            margin-top: 80px;
+        }
+
+        @media #{$sm,$xs} {
+            flex-direction: column;
+            padding: 20px 24px;
+            margin-top: 60px;
+            text-align: center;
+        }
+    }
+
+    &-copy {
+        margin: 0;
+        font-family: var(--pp-font-1);
+        font-size: 16px;
+        line-height: 24px;
+        color: rgb(255 255 255 / 72%);
+
+        .name {
+            font-weight: 500;
+            color: #fff;
+        }
+    }
+
+    &-pay {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    &-pay-item {
+        width: 45px;
+        height: 28px;
+        border-radius: 3px;
+
+        &:nth-child(3) {
+            width: 42px;
+        }
+
+        &:nth-child(6) {
+            width: 44px;
+        }
+    }
+}
+
+@keyframes pp-footer-1-flow {
+    to {
+        transform: translateX(-1800px);
+    }
+}
+
+@keyframes pp-footer-1-sway {
+    from {
+        transform: translateX(-260px) scaleY(0.8);
+    }
+
+    to {
+        transform: translateX(260px) scaleY(1.8);
+    }
+}
+
+/*
+    pp-footer-1-end
+*/

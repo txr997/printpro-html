@@ -1,0 +1,494 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-about-1-start
+    1920 x 1009: the visual (749 x 771, drawn at scale --pp-about-s) on the left, the text column (652) on the right
+*/
+.pp-about-1 {
+    &-area {
+        position: relative;
+        padding: 118px 0 120px;
+        background: var(--pp-clr-bg-2);
+
+        @media #{$xl} {
+            padding: 100px 0;
+        }
+
+        @media #{$lg} {
+            padding: 90px 0;
+        }
+
+        @media #{$md,$sm} {
+            padding: 80px 0;
+        }
+
+        @media #{$xs} {
+            padding: 60px 0;
+        }
+    }
+
+    // the soft white swirls (the 28% is in the png)
+    &-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    // the paint splash, 503 x 503 as drawn: only its upper left part shows over the corner
+    &-splash {
+        position: absolute;
+        right: -153px;
+        bottom: -152px;
+        z-index: 0;
+        width: 503px;
+        height: 503px;
+        pointer-events: none;
+
+        @media #{$xl,$lg} {
+            right: -120px;
+            bottom: -120px;
+            width: 400px;
+            height: 400px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            right: -90px;
+            bottom: -90px;
+            width: 300px;
+            height: 300px;
+        }
+    }
+
+    &-row {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+
+        @media #{$md,$sm,$xs} {
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+
+    // the wrap takes the scaled size, the visual inside is always drawn at 749 x 771
+    &-visual-wrap {
+        --pp-about-s: 1;
+
+        position: relative;
+        flex: none;
+        width: calc(749px * var(--pp-about-s));
+        height: calc(771px * var(--pp-about-s));
+        margin: 0 92px 0 -93px;
+
+        @media #{$xxl} {
+            --pp-about-s: 0.78;
+            margin: 0 56px 0 -40px;
+        }
+
+        @media #{$xl} {
+            --pp-about-s: 0.66;
+            margin: 0 48px 0 -20px;
+        }
+
+        @media #{$lg} {
+            --pp-about-s: 0.52;
+            margin: 0 40px 0 0;
+        }
+
+        @media #{$md,$sm,$xs} {
+            --pp-about-s: 0.8;
+            margin: 0 auto 60px;
+        }
+
+        @media #{$sm} {
+            --pp-about-s: 0.62;
+        }
+
+        @media #{$xs} {
+            --pp-about-s: 0.42;
+        }
+
+        @media (max-width: 400px) {
+            --pp-about-s: 0.36;
+        }
+    }
+
+    &-visual {
+        position: relative;
+        width: 749px;
+        height: 771px;
+        transform: scale(var(--pp-about-s));
+        transform-origin: 0 0;
+    }
+
+    &-man {
+        position: absolute;
+        top: 2px;
+        left: 169px;
+        width: 580px;
+        height: 621px;
+        border-radius: 0 200px 0 0;
+    }
+
+    &-shirts {
+        position: absolute;
+        top: 299px;
+        left: 0;
+        width: 363px;
+        height: 472px;
+        border: 4px solid #F7F4F0;
+        border-radius: 200px 200px 0 0;
+    }
+
+    // peeling sticker: the body 194 x 191 and the smiling line over it
+    &-sticker {
+        position: absolute;
+        top: 0;
+        left: 56px;
+        width: 201px;
+        height: 197px;
+    }
+
+    &-sticker-body {
+        position: absolute;
+        top: 7px;
+        left: 7px;
+        width: 194px;
+        height: 191px;
+    }
+
+    &-sticker-smile {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 109px;
+        height: 107px;
+    }
+
+    &-sticker-text {
+        position: absolute;
+        top: 56px;
+        left: 62px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        width: 102px;
+
+        .label {
+            font-family: var(--pp-font-4);
+            font-size: 16px;
+            line-height: 21px;
+            color: rgb(13 17 32 / 68%);
+        }
+
+        .num {
+            font-family: var(--pp-font-2);
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 48px;
+            letter-spacing: -0.02em;
+            color: var(--pp-clr-h-1);
+        }
+    }
+
+    // the blue card with a thin outline 10px right and down
+    &-exp {
+        position: absolute;
+        top: 582px;
+        left: 305px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 322px;
+        height: 136px;
+        padding: 0 24px;
+        background: var(--pp-clr-sd-2);
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 10px -10px -10px 10px;
+            border: 1px solid #DCDDDE;
+            pointer-events: none;
+        }
+    }
+
+    &-exp-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        background: #004D98;
+    }
+
+    &-exp-icon-img {
+        width: 48px;
+        height: 48px;
+    }
+
+    &-exp-num {
+        margin: 0;
+        font-family: var(--pp-font-2);
+        font-size: 52px;
+        font-weight: 700;
+        line-height: 56px;
+        letter-spacing: -0.02em;
+        color: #fff;
+    }
+
+    &-exp-text {
+        margin: 4px 0 0;
+        white-space: nowrap;
+        font-family: var(--pp-font-4);
+        font-size: 18px;
+        line-height: 24px;
+        color: rgb(255 255 255 / 80%);
+    }
+
+    // text column, 652px
+    &-content {
+        flex: 1;
+        min-width: 0;
+        max-width: 652px;
+
+        @media #{$md,$sm,$xs} {
+            max-width: 100%;
+        }
+
+        .pp-subtitle-1 {
+            margin-bottom: 14px;
+        }
+    }
+
+    &-title {
+        margin-bottom: 20px;
+
+        // the orange bar behind the words
+        .has-line {
+            position: relative;
+            z-index: 0;
+            display: inline-block;
+            color: var(--pp-clr-pr-1);
+
+            &::before {
+                content: "";
+                position: absolute;
+                right: -10px;
+                bottom: 6px;
+                left: -4px;
+                z-index: -1;
+                height: 0.3333em;
+                border-radius: 40px;
+                background: rgb(255 119 58 / 24%);
+            }
+        }
+    }
+
+    &-text {
+        margin: 0 0 32px;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+
+        @media #{$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    // two items and a thin line between
+    &-features {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 32px;
+        margin-bottom: 32px;
+
+        @media #{$lg} {
+            gap: 20px;
+        }
+
+        @media #{$xs} {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+    }
+
+    &-feature {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        min-width: 0;
+
+        @media #{$lg,$xs} {
+            gap: 14px;
+        }
+    }
+
+    // white disc, the ring is orange at the bottom only
+    &-feature-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 80px;
+        height: 80px;
+        border: 1px solid transparent;
+        border-radius: 50%;
+        background:
+            linear-gradient(#fff, #fff) padding-box,
+            linear-gradient(180deg, rgb(255 119 58 / 0%) 30%, var(--pp-clr-pr-1)) border-box;
+
+        @media #{$lg,$xs} {
+            width: 64px;
+            height: 64px;
+        }
+    }
+
+    &-feature-icon-img {
+        width: 48px;
+        height: 48px;
+
+        @media #{$lg,$xs} {
+            width: 38px;
+            height: 38px;
+        }
+    }
+
+    &-feature-title {
+        margin: 0;
+        font-family: var(--pp-font-2);
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 28px;
+        color: var(--pp-clr-h-1);
+
+        @media #{$lg} {
+            font-size: 18px;
+            line-height: 24px;
+        }
+
+        @media #{$xs} {
+            font-size: 20px;
+        }
+    }
+
+    &-feature-line {
+        width: 2px;
+        height: 68px;
+        background: radial-gradient(#0D1120, #F7F4F0);
+        opacity: 0.48;
+
+        @media #{$xs} {
+            display: none;
+        }
+    }
+
+    &-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 0 0 32px;
+        padding: 0;
+        list-style: none;
+    }
+
+    &-list-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-h-1);
+
+        i {
+            flex: none;
+            font-size: 24px;
+            line-height: 1;
+            color: var(--pp-clr-sd-1);
+        }
+
+        @media #{$xs} {
+            align-items: flex-start;
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    &-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 24px 40px;
+    }
+
+    &-rating {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &-avatars {
+        display: flex;
+        flex: none;
+    }
+
+    &-avatar {
+        width: 52px;
+        height: 52px;
+        border: 2px solid #F7F4F0;
+        border-radius: 50%;
+
+        & + & {
+            margin-left: -19px;
+        }
+    }
+
+    &-rating-info {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    &-stars {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .stars {
+            display: flex;
+            gap: 1px;
+            font-size: 14px;
+            line-height: 1;
+            color: var(--pp-clr-pr-1);
+        }
+
+        .score {
+            font-family: var(--pp-font-2);
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 14px;
+            color: var(--pp-clr-h-1);
+        }
+    }
+
+    &-rating-text {
+        font-family: var(--pp-font-1);
+        font-size: 16px;
+        line-height: 20px;
+        color: var(--pp-clr-p-1);
+    }
+}
+
+/*
+    pp-about-1-end
+*/

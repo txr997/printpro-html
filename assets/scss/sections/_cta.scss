@@ -1,0 +1,248 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-cta-1-start
+    1400 x 459: a 400 high rounded box, the products rise 59 above it
+*/
+.pp-cta-1 {
+    &-area {
+        --pp-cta-img: 459px;
+
+        position: relative;
+        z-index: 2;
+        margin-bottom: -200px; // the box sits half over the footer
+
+        @media #{$xxl} {
+            --pp-cta-img: 420px;
+        }
+
+        @media #{$xl} {
+            --pp-cta-img: 380px;
+        }
+
+        @media #{$lg} {
+            --pp-cta-img: 320px;
+        }
+
+        @media #{$md} {
+            --pp-cta-img: 270px;
+        }
+
+        @media #{$sm,$xs} {
+            --pp-cta-img: 300px;
+            margin-bottom: -120px;
+        }
+
+        @media (max-width: 480px) {
+            --pp-cta-img: 240px;
+        }
+    }
+
+    // the top gap is the part of the products above the box
+    &-box {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 400px;
+        margin-top: max(0px, calc(var(--pp-cta-img) - 400px));
+        padding: 0 0 0 120px;
+
+        @media #{$xxl} {
+            padding-left: 100px;
+        }
+
+        @media #{$xl} {
+            padding-left: 80px;
+        }
+
+        @media #{$lg} {
+            padding-left: 56px;
+        }
+
+        @media #{$md} {
+            padding-left: 44px;
+        }
+
+        @media #{$sm,$xs} {
+            flex-direction: column;
+            align-items: stretch;
+            min-height: 0;
+            margin-top: 0;
+            padding: 44px 24px 0;
+        }
+
+        @media #{$xs} {
+            padding: 36px 20px 0;
+        }
+    }
+
+    // clips the gradient to the rounded box, the products stay free of it
+    &-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        border-radius: 29px;
+        isolation: isolate;
+        pointer-events: none;
+        background:
+            radial-gradient(ellipse 60% 120% at 100% 55%, #4AA5F7 0, rgb(74 165 247 / 0%) 70%),
+            radial-gradient(ellipse 45% 100% at 24% 100%, #C6E6D2 0, rgb(198 230 210 / 0%) 70%),
+            radial-gradient(ellipse 40% 100% at 28% 0, #FFD560 0, rgb(255 213 96 / 0%) 75%),
+            radial-gradient(circle 420px at 0 0, #FF6A38 0, rgb(255 106 56 / 0%) 75%),
+            #EEE6C4;
+
+        @media #{$xs} {
+            border-radius: 20px;
+        }
+    }
+
+    // the waves picture burns into the gradient under it
+    &-bg-waves {
+        position: absolute;
+        inset: 0;
+        mix-blend-mode: color-burn;
+    }
+
+    // the paint splash in the top left corner, cropped by the box
+    &-splash {
+        position: absolute;
+        top: -77px;
+        left: -18px;
+        width: 172px;
+        height: 215px;
+
+        @media #{$md,$sm,$xs} {
+            width: 130px;
+            height: 162px;
+            top: -58px;
+            left: -14px;
+        }
+    }
+
+    &-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        width: 720px;
+        max-width: calc(100% - var(--pp-cta-img) - 40px);
+
+        @media #{$xxl} {
+            width: 640px;
+        }
+
+        @media #{$xl} {
+            width: 600px;
+        }
+
+        @media #{$lg} {
+            width: 560px;
+        }
+
+        @media #{$md} {
+            width: 400px;
+        }
+
+        @media #{$sm,$xs} {
+            width: auto;
+            max-width: none;
+        }
+    }
+
+    &-title {
+        margin: 0 0 20px;
+        font-family: var(--pp-font-2);
+        font-size: 48px;
+        font-weight: 600;
+        line-height: 56px;
+        letter-spacing: -0.02em;
+        color: var(--pp-clr-h-1);
+
+        @media #{$xl} {
+            margin-bottom: 16px;
+            font-size: 42px;
+            line-height: 50px;
+        }
+
+        @media #{$lg} {
+            margin-bottom: 14px;
+            font-size: 36px;
+            line-height: 44px;
+        }
+
+        @media #{$md} {
+            margin-bottom: 12px;
+            font-size: 32px;
+            line-height: 40px;
+        }
+
+        @media #{$sm,$xs} {
+            margin-bottom: 12px;
+            font-size: 30px;
+            line-height: 38px;
+        }
+
+        @media #{$xs} {
+            font-size: 26px;
+            line-height: 34px;
+        }
+    }
+
+    // the space under the text is the gap before the button
+    &-text {
+        margin: 0 0 32px;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: rgb(13 17 32 / 80%);
+
+        @media #{$xl} {
+            margin-bottom: 28px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            margin-bottom: 24px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    &-btn {
+        display: flex;
+    }
+
+    // 459 square, 38 from the right edge, bottom on the box edge
+    &-main {
+        position: absolute;
+        right: 38px;
+        bottom: 0;
+        z-index: 1;
+        width: var(--pp-cta-img);
+        height: var(--pp-cta-img);
+        pointer-events: none;
+
+        @media #{$xl,$lg} {
+            right: 24px;
+        }
+
+        @media #{$md} {
+            right: 16px;
+        }
+
+        @media #{$sm,$xs} {
+            position: relative;
+            right: auto;
+            align-self: center;
+            margin-top: 32px;
+        }
+    }
+}
+
+/*
+    pp-cta-1-end
+*/

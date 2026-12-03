@@ -1,0 +1,180 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-feature-1-start
+    1399 x 168: three cards 466 wide, a pill each (the outer two are half pills); icon 88, sparkles 60 on the outer corners
+*/
+.pp-feature-1 {
+    &-area {
+        padding-top: 80px;
+        padding-bottom: 20px;
+
+    }
+
+    &-wrap {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+
+        @media #{$md,$sm,$xs} {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+    }
+
+    &-shape {
+        position: absolute;
+        width: 60px;
+        height: 60px;
+        pointer-events: none;
+
+        &:is(.is-blue) {
+            top: -22px;
+            left: -22px;
+        }
+
+        &:is(.is-orange) {
+            right: -22px;
+            bottom: -22px;
+        }
+
+        // the container has no room for them on a narrow screen
+        @media #{$lg,$md,$sm,$xs} {
+            display: none;
+        }
+    }
+
+    &-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 168px;
+        padding: 40px 24px 40px 51px;
+        background: var(--pp-clr-bg-6, #FFF5F0);
+
+        &:is(.is-left) {
+            border-radius: 200px 0 0 200px;
+        }
+
+        &:is(.is-mid) {
+            border: 1px solid var(--pp-clr-bd-2);
+            border-radius: 200px;
+            background: #fff;
+        }
+
+        &:is(.is-right) {
+            border-radius: 0 200px 200px 0;
+        }
+
+        @media #{$xl} {
+            gap: 14px;
+            padding: 32px 20px 32px 36px;
+        }
+
+        @media #{$lg} {
+            gap: 12px;
+            min-height: 150px;
+            padding: 28px 16px 28px 28px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            min-height: 140px;
+            padding: 28px 40px;
+
+            &:is(.is-left),
+            &:is(.is-right) {
+                border-radius: 200px;
+            }
+        }
+
+        @media #{$xs} {
+            gap: 14px;
+            padding: 24px 28px;
+            border-radius: 100px !important;
+        }
+    }
+
+    // white disc with a coloured inner glow
+    &-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 88px;
+        height: 88px;
+        border-radius: 50%;
+        background: #fff;
+
+        &:is(.is-orange) {
+            box-shadow: inset 0 0 12px var(--pp-clr-pr-1);
+        }
+
+        &:is(.is-blue) {
+            box-shadow: inset 0 0 12px var(--pp-clr-sd-1);
+        }
+
+        @media #{$xl} {
+            width: 76px;
+            height: 76px;
+        }
+
+        @media #{$lg} {
+            width: 64px;
+            height: 64px;
+        }
+
+        @media #{$xs} {
+            width: 64px;
+            height: 64px;
+        }
+    }
+
+    &-icon-img {
+        width: 44px;
+        height: 44px;
+
+        @media #{$lg,$xs} {
+            width: 34px;
+            height: 34px;
+        }
+    }
+
+    &-content {
+        max-width: 260px;
+    }
+
+    &-title {
+        margin: 0 0 12px;
+        font-family: var(--pp-font-2);
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 28px;
+        letter-spacing: -0.02em;
+        color: var(--pp-clr-h-1);
+
+        @media #{$lg,$xs} {
+            margin-bottom: 8px;
+            font-size: 20px;
+            line-height: 26px;
+        }
+    }
+
+    &-text {
+        margin: 0;
+        font-family: var(--pp-font-4);
+        font-size: 16px;
+        font-weight: 400;
+        line-height: 24px;
+        color: var(--pp-clr-p-1);
+
+        @media #{$lg,$xs} {
+            font-size: 15px;
+            line-height: 22px;
+        }
+    }
+}
+
+/*
+    pp-feature-1-end
+*/

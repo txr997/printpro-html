@@ -1,0 +1,349 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-hero-1-start
+    1920 x 920: the text column on the left, the arch visual (861 x 760, drawn at scale --pp-hero-s) on the right
+*/
+.pp-hero-1 {
+    &-area {
+        position: relative;
+        padding: 268px 0 210px;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+
+        @media #{$md,$sm,$xs} {
+            padding: 160px 0 70px;
+        }
+
+        // the photo of the bg is shown at about half strength over white
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgb(255 255 255 / 52%);
+            pointer-events: none;
+        }
+    }
+
+    // the row the text and the visual hang on
+    &-wrap {
+        position: relative;
+        z-index: 1;
+    }
+
+    // soft shapes behind everything, anchored to the corners of the hero
+    &-shape {
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+
+        &:is(.is-line) {
+            top: -79px;
+            right: -410px;
+            width: 1184px;
+            height: 1076px;
+            opacity: 0.32;
+        }
+
+        &:is(.is-blob) {
+            right: 115px;
+            bottom: 0;
+            width: 863px;
+            height: 276px;
+        }
+
+        &:is(.is-white) {
+            bottom: -194px;
+            left: -96px;
+            width: 414px;
+            height: 321px;
+            opacity: 0.32;
+        }
+
+        &:is(.is-dark) {
+            top: -17px;
+            right: 0;
+            width: 153px;
+            height: 142px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            &:is(.is-line) {
+                right: -700px;
+            }
+
+            &:is(.is-blob) {
+                right: 0;
+                width: 560px;
+                height: 179px;
+            }
+        }
+    }
+
+    // the half sphere behind the title
+    &-sphere {
+        position: absolute;
+        top: -61px;
+        left: -121px;
+        z-index: -1;
+        width: 229px;
+        height: 229px;
+        opacity: 0.48;
+        pointer-events: none;
+
+        @media #{$xxl,$xl,$lg,$md,$sm,$xs} {
+            left: -60px;
+            width: 170px;
+            height: 170px;
+        }
+    }
+
+    // text column, 598px
+    &-content {
+        position: relative;
+        z-index: 2;
+        max-width: 598px;
+
+        @media #{$lg} {
+            max-width: 450px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            max-width: 100%;
+        }
+    }
+
+    &-subtitle {
+        margin-bottom: 14px;
+    }
+
+    &-title {
+        margin-bottom: 20px;
+    }
+
+    &-text {
+        margin-bottom: 32px;
+        color: rgb(13 17 32 / 72%);
+    }
+
+    // the visual: the wrap takes the scaled size, the visual inside is always drawn at 861 x 760
+    &-visual-wrap {
+        --pp-hero-s: 1;
+
+        position: absolute;
+        top: calc(264px - 380px * var(--pp-hero-s));
+        left: 616px;
+        z-index: 1;
+        width: calc(861px * var(--pp-hero-s));
+        height: calc(760px * var(--pp-hero-s));
+
+        @media #{$xxl} {
+            --pp-hero-s: 0.78;
+            left: 520px;
+        }
+
+        @media #{$xl} {
+            --pp-hero-s: 0.66;
+            left: 548px;
+        }
+
+        @media #{$lg} {
+            --pp-hero-s: 0.52;
+            left: 488px;
+        }
+
+        // stacked under the text from here down
+        @media #{$md,$sm,$xs} {
+            --pp-hero-s: 0.8;
+            position: relative;
+            top: auto;
+            left: auto;
+            margin: 60px auto 0;
+        }
+
+        @media #{$xs} {
+            --pp-hero-s: 0.42;
+        }
+
+        @media #{$sm} {
+            --pp-hero-s: 0.58;
+        }
+
+        @media (max-width: 400px) {
+            --pp-hero-s: 0.34;
+        }
+    }
+
+    &-visual {
+        position: relative;
+        width: 861px;
+        height: 760px;
+        transform: scale(var(--pp-hero-s));
+        transform-origin: 0 0;
+    }
+
+    // the arch with the photo; the photo is bigger than the arch and cut by it
+    &-arch {
+        position: absolute;
+        top: 0;
+        left: 188px;
+        width: 480px;
+        height: 680px;
+        border-radius: 1000px 1000px 0 0;
+    }
+
+    &-man {
+        position: absolute;
+        top: -10px;
+        left: -79px;
+        width: 684px;
+        height: 971px;
+    }
+
+    // the white line, the arch once more 20px right and 19px down
+    &-arch-line {
+        position: absolute;
+        top: 19px;
+        left: 208px;
+        width: 480px;
+        height: 680px;
+        border: 2px solid #fff;
+        border-radius: 1000px 1000px 0 0;
+    }
+
+    &-bubble {
+        position: absolute;
+        top: 150px;
+        left: 141px;
+        width: 79px;
+        height: 104px;
+    }
+
+    // "T-Shirt Print" card
+    &-product {
+        position: absolute;
+        top: 90px;
+        left: 649px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 212px;
+        height: 272px;
+        padding: 10px 10px 0;
+        border-radius: 12px;
+        background: var(--pp-clr-bg-2);
+    }
+
+    &-product-img {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 192px;
+        height: 193px;
+        border-radius: 8px;
+        background: #fff;
+    }
+
+    &-product-thumb {
+        width: 168px;
+        height: 164px;
+    }
+
+    &-product-info {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        margin-top: 12px;
+    }
+
+    &-product-name {
+        font-family: var(--pp-font-2);
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.375;
+        color: var(--pp-clr-h-1);
+        margin: 0;
+    }
+
+    &-product-price {
+        font-family: var(--pp-font-2);
+        font-size: 14px;
+        font-weight: 600;
+        line-height: 1.3571;
+        color: var(--pp-clr-pr-1);
+    }
+
+    &-cap {
+        position: absolute;
+        top: 535px;
+        left: 603px;
+        width: 248px;
+        height: 181px;
+    }
+
+    // soda cups, tilted 36deg to the left
+    &-cups {
+        position: absolute;
+        top: 457px;
+        left: 53px;
+        width: 166px;
+        height: 232px;
+        transform: rotate(-36.27deg);
+    }
+
+    // the colour picker: a white card with a notch under it
+    &-palette {
+        position: absolute;
+        top: 652px;
+        left: 331px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        width: 212px;
+        height: 62px;
+        padding: 0 18px;
+        border-radius: 5px;
+        background: #fff;
+
+        &::after {
+            content: "";
+            position: absolute;
+            top: 100%;
+            left: 94px;
+            width: 24px;
+            height: 14px;
+            background: #fff;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+        }
+
+        .dot {
+            flex: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+
+            &:nth-child(1) { background: #F30406; }
+            &:nth-child(2) { background: #FBAF06; }
+            &:nth-child(3) { background: #9867FF; }
+            &:nth-child(4) { background: #5BBB81; }
+        }
+    }
+
+    &-pen {
+        position: absolute;
+        top: 664px;
+        left: 290px;
+        z-index: 1;
+        width: 74px;
+        height: 74px;
+        transform: rotate(45deg);
+    }
+}
+
+/*
+    pp-hero-1-end
+*/

@@ -1,0 +1,437 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-header-1-start
+*/
+.pp-header-1 {
+    // laid over the hero: the white top bar (40) and the ink card (76) pulled 4px up under it, 112 in all (1920 design)
+    &-area {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 4;
+    }
+
+    // the top bar
+    &-top {
+        height: 40px;
+        background: #fff;
+    }
+
+    &-top-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 100%;
+        padding: 0 24px;
+
+        // the offer stays in the middle of the page
+        @media (min-width: 1200px) {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+        }
+    }
+
+    &-info {
+        display: flex;
+        align-items: center;
+        gap: 48px;
+
+        @media #{$md,$lg} {
+            gap: 28px;
+        }
+    }
+
+    &-info-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--pp-font-1);
+        font-size: 14px;
+        line-height: 1.4286;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--pp-clr-p-1);
+        transition: var(--pp-cube-1);
+
+        .icon {
+            flex: none;
+            color: var(--pp-clr-h-1);
+            transition: var(--pp-cube-1);
+        }
+
+        &:is(a):hover {
+            color: var(--pp-clr-pr-1);
+
+            .icon {
+                color: var(--pp-clr-pr-1);
+            }
+        }
+
+        // the mail address stays lower case
+        &:is(.is-mail) {
+            text-transform: none;
+        }
+    }
+
+    &-offer {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+    }
+
+    &-offer-text {
+        font-family: var(--pp-font-2);
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1.3333;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--pp-clr-h-1);
+        margin: 0;
+
+        .has-orange {
+            color: var(--pp-clr-pr-1);
+        }
+    }
+
+    // 02 : 22 : 27 : 26, wa_countdown fills the numbers
+    &-countdown {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-family: var(--pp-font-2);
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 1.2;
+        color: var(--pp-clr-h-1);
+
+        .sep {
+            color: var(--pp-clr-p-1);
+        }
+    }
+
+    &-social {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    &-social-title {
+        font-family: var(--pp-font-4);
+        font-size: 14px;
+        line-height: 1.4286;
+        text-transform: uppercase;
+        white-space: nowrap;
+        color: var(--pp-clr-p-1);
+    }
+
+    &-social-list {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &-social-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        color: var(--pp-clr-h-1);
+        transition: var(--pp-cube-1);
+
+        &:hover {
+            color: var(--pp-clr-pr-1);
+        }
+    }
+
+    // the ink card: 4px orange line on top, 20px round at the foot
+    &-wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 76px;
+        padding: 0 28px;
+        border-top: 4px solid var(--pp-clr-pr-1);
+        border-radius: 0 0 20px 20px;
+        background: var(--pp-clr-h-1);
+
+        @media #{$xl} {
+            padding: 0 24px;
+        }
+
+        @media #{$xs} {
+            height: 68px;
+            padding: 0 16px;
+            border-radius: 0 0 14px 14px;
+        }
+    }
+
+    &-left {
+        display: flex;
+        align-items: center;
+        gap: 45px;
+
+        @media #{$xl} {
+            gap: 24px;
+        }
+    }
+
+    &-logo-elm {
+        display: block;
+    }
+
+    &-logo-img {
+        width: 148px;
+        height: 40px;
+
+        @media #{$xs} {
+            width: 111px;
+            height: 30px;
+        }
+    }
+
+    &-right {
+        display: flex;
+        align-items: center;
+        gap: 33px;
+
+        @media #{$xl} {
+            gap: 20px;
+        }
+
+        @media #{$xs} {
+            gap: 14px;
+        }
+    }
+
+    &-tools {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+
+        @media #{$xl} {
+            gap: 20px;
+        }
+
+        // the search is the icon only from here down
+        @media #{$xl,$lg,$md,$sm,$xs} {
+            .pp-search-btn-1 .text {
+                display: none;
+            }
+        }
+
+        @media #{$xs} {
+            gap: 18px;
+        }
+    }
+
+    // the bag with the orange count
+    &-cart {
+        position: relative;
+        display: block;
+        width: 35px;
+        height: 31px;
+        color: #fff;
+        transition: var(--pp-cube-1);
+
+        .icon {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 19px;
+            height: 19px;
+            border: 1px solid #121212;
+            border-radius: 50%;
+            background: var(--pp-clr-pr-1);
+            font-family: var(--pp-font-1);
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 1;
+            color: #fff;
+        }
+
+        &:hover {
+            color: var(--pp-clr-pr-1);
+        }
+
+        @media #{$xs} {
+            width: 31px;
+        }
+    }
+
+    &-btn {
+        @media (max-width: 575px) {
+            display: none;
+        }
+    }
+}
+
+.pp-main-navigation {
+    .navbar-nav {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+
+        @media #{$xl} {
+            gap: 2px;
+        }
+
+        > li {
+            position: relative;
+
+            // the current page is the orange oval
+            > a {
+                display: flex;
+                align-items: center;
+                gap: 2px;
+                height: 34px;
+                padding: 0 14px;
+                border: 1px solid transparent;
+                border-radius: 100px;
+                font-family: var(--pp-font-1);
+                font-size: 16px;
+                font-weight: 400;
+                line-height: 1.5;
+                white-space: nowrap;
+                color: #fff;
+                transition: var(--pp-cube-1);
+
+                @media #{$xl} {
+                    padding: 0 11px;
+                }
+            }
+
+            &.active > a {
+                border-color: var(--pp-clr-pr-1);
+            }
+
+            &:hover > a {
+                color: var(--pp-clr-pr-1);
+            }
+
+            &:hover > .dropdown-menu,
+            &:focus-within > .dropdown-menu {
+                opacity: 1;
+                visibility: visible;
+                transform: translate(-50%, 0);
+            }
+        }
+
+        .menu-arrow {
+            flex: none;
+            color: var(--pp-clr-pr-1);
+        }
+
+        // opens under the card, 16px below the foot of the link row
+        .dropdown-menu {
+            position: absolute;
+            top: calc(100% + 20px);
+            left: 50%;
+            z-index: 100;
+            display: block;
+            min-width: 220px;
+            margin: 0;
+            padding: 12px;
+            list-style: none;
+            border: 1px solid var(--pp-clr-bd-1);
+            border-radius: 12px;
+            background: #fff;
+            box-shadow: 0 20px 40px rgb(13 17 32 / 12%);
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, 12px);
+            transition: var(--pp-cube-1);
+
+            // keeps the hover alive over the gap between the link and the card
+            &::before {
+                content: "";
+                position: absolute;
+                top: -21px;
+                right: 0;
+                left: 0;
+                height: 21px;
+            }
+
+            li a {
+                display: block;
+                padding: 9px 14px;
+                border-radius: 8px;
+                font-family: var(--pp-font-1);
+                font-size: 16px;
+                line-height: 1.5;
+                white-space: nowrap;
+                color: var(--pp-clr-h-1);
+                transition: var(--pp-cube-1);
+
+                &:hover {
+                    background: var(--pp-clr-bg-1);
+                    color: var(--pp-clr-pr-1);
+                }
+            }
+        }
+    }
+}
+
+// the top bar goes below 768 (the left and right groups no longer fit), the offer below 1200
+.pp-header-1-top {
+    @media #{$xs} {
+        display: none;
+    }
+}
+
+.pp-header-1-offer {
+    @media #{$lg,$md,$sm,$xs} {
+        display: none;
+    }
+}
+
+/*
+    pp-header-1-end
+*/
+
+
+/*
+    sticky-header-start
+    wa-sticky-header (main-common.js): hides on the way down, comes back on the way up
+*/
+.wa_sticky_header {
+    transition: 400ms ease-in-out;
+
+    &:is(.wa_sticky) {
+        position: fixed;
+        z-index: 8;
+        transform: translateY(-150%);
+
+        .pp-header-1-top {
+            display: none;
+        }
+
+        .pp-header-1-wrap {
+            margin-top: 0;
+        }
+
+        &:is(.wa_sticky_show) {
+            transform: translateY(0%);
+        }
+    }
+}
+
+/*
+    sticky-header-end
+*/

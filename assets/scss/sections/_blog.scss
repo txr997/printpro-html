@@ -1,0 +1,362 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-blog-1-start
+    1920 x 1138: heading, 3 cards (448 x 564, gap 28): the date and an arch photo, the title at the foot; a hovered card shrinks the photo and shows its intro
+*/
+
+// the hovered card: a smaller photo, the intro opens
+@mixin pp-blog-1-open {
+    .pp-blog-1-pic {
+        width: 52.3%;
+    }
+
+    .pp-blog-1-more {
+        grid-template-rows: 1fr;
+        margin-top: 16px;
+    }
+}
+
+.pp-blog-1 {
+    &-area {
+        position: relative;
+        padding: 120px 0 132px;
+        overflow: hidden;
+
+        @media #{$xxl} {
+            padding: 110px 0 120px;
+        }
+
+        @media #{$xl} {
+            padding: 100px 0 110px;
+        }
+
+        @media #{$lg} {
+            padding: 90px 0 100px;
+        }
+
+        @media #{$md,$sm} {
+            padding: 80px 0 90px;
+        }
+
+        @media #{$xs} {
+            padding: 60px 0 70px;
+        }
+    }
+
+    // the peeling stickers (the art fills about 3/4 of the png), tilted, right of the heading
+    &-sticker {
+        position: absolute;
+        top: -30px;
+        left: calc(50% + 387px);
+        z-index: 0;
+        width: 443px;
+        height: 332px;
+        transform: rotate(-25.93deg);
+        pointer-events: none;
+
+        @media #{$md,$sm,$xs} {
+            display: none;
+        }
+    }
+
+    // the paint splash on the left edge, 431 x 264 (only its right part shows)
+    &-splash {
+        position: absolute;
+        bottom: 124px;
+        left: -159px;
+        z-index: 0;
+        width: 431px;
+        height: 264px;
+        pointer-events: none;
+
+        @media #{$lg,$md,$sm} {
+            left: -200px;
+        }
+
+        @media #{$xs} {
+            display: none;
+        }
+    }
+
+    // the dotted band behind the button (the 4% is in the png)
+    &-dots {
+        position: absolute;
+        bottom: 120px;
+        left: 50%;
+        z-index: 0;
+        width: 1952px;
+        height: 76px;
+        transform: translateX(-50%);
+        pointer-events: none;
+    }
+
+    &-head {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        max-width: 682px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    // the orange bar behind the middle words
+    &-title .has-line {
+        position: relative;
+        z-index: 0;
+        display: inline-block;
+        color: var(--pp-clr-pr-1);
+
+        &::before {
+            content: "";
+            position: absolute;
+            right: 0;
+            bottom: 3px;
+            left: 0;
+            z-index: -1;
+            height: 0.3333em;
+            border-radius: 40px;
+            background: rgb(255 119 58 / 24%);
+        }
+    }
+
+    &-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        margin-top: 48px;
+
+        @media #{$lg} {
+            gap: 20px;
+        }
+
+        @media #{$md} {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media #{$sm,$xs} {
+            grid-template-columns: minmax(0, 448px);
+            justify-content: center;
+        }
+    }
+
+    &-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        box-sizing: border-box;
+        height: 564px;
+        padding: 28px;
+        border: 1px solid rgb(13 17 32 / 6%);
+        border-radius: 16px;
+        background: #EEF3F9;
+        transition: var(--pp-cube-1);
+
+        &:hover {
+            @include pp-blog-1-open;
+        }
+
+        // no hover on touch screens and phones: every card shows its intro
+        @media (hover: none), #{$sm,$xs} {
+            @include pp-blog-1-open;
+        }
+
+        @media #{$lg} {
+            padding: 22px;
+        }
+
+        @media #{$md} {
+            &:nth-child(3) {
+                grid-column: 1 / -1;
+                justify-self: center;
+                width: calc(50% - 14px);
+            }
+        }
+
+        @media #{$sm,$xs} {
+            height: auto;
+            min-height: 0;
+            gap: 28px;
+        }
+
+        @media #{$xs} {
+            padding: 20px;
+        }
+    }
+
+    &-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    &-date {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+        min-width: 73px;
+        text-align: center;
+
+        .day {
+            font-family: var(--pp-font-2);
+            font-size: 60px;
+            font-weight: 500;
+            line-height: 64px;
+            color: var(--pp-clr-h-1);
+        }
+
+        .month {
+            font-family: var(--pp-font-1);
+            font-size: 16px;
+            line-height: 24px;
+            color: var(--pp-clr-p-1);
+        }
+
+        @media #{$xl,$lg} {
+            min-width: 0;
+
+            .day {
+                font-size: 46px;
+                line-height: 52px;
+            }
+
+            .month {
+                font-size: 15px;
+            }
+        }
+    }
+
+    // the arch, 256 x 360 (205 x 288 when open): the same ratio, so only the width moves
+    &-pic {
+        display: block;
+        flex: none;
+        width: 65.3%;
+        aspect-ratio: 256 / 360;
+        border-radius: 200px 200px 0 0;
+        transition: width 0.5s ease;
+
+        @media #{$xl,$lg} {
+            width: 60%;
+        }
+
+        @media #{$xl,$lg} {
+            .pp-blog-1-card:hover & {
+                width: 50%;
+            }
+        }
+
+        @media #{$xs} {
+            width: 60%;
+        }
+    }
+
+    &-meta {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+        margin-bottom: 12px;
+        font-family: var(--pp-font-1);
+        font-size: 16px;
+        line-height: 24px;
+
+        .by {
+            color: var(--pp-clr-p-2);
+        }
+
+        .name {
+            color: var(--pp-clr-h-1);
+        }
+
+        .dot {
+            flex: none;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--pp-clr-h-1);
+        }
+
+        .cat {
+            color: var(--pp-clr-sd-1);
+            transition: var(--pp-cube-1);
+
+            &:hover {
+                color: var(--pp-clr-pr-1);
+            }
+        }
+    }
+
+    &-name {
+        margin: 0;
+        font-family: var(--pp-font-2);
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 30px;
+        letter-spacing: -0.01em;
+        color: var(--pp-clr-h-1);
+
+        a {
+            color: inherit;
+            transition: var(--pp-cube-1);
+
+            &:hover {
+                color: var(--pp-clr-pr-1);
+            }
+        }
+
+        @media #{$xl,$lg} {
+            font-size: 22px;
+            line-height: 28px;
+        }
+    }
+
+    // opens by growing a grid row from 0 to its height
+    &-more {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.5s ease, margin-top 0.5s ease;
+    }
+
+    &-excerpt {
+        min-height: 0;
+        margin: 0;
+        overflow: hidden;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+
+        .dots {
+            color: var(--pp-clr-pr-1);
+        }
+
+        @media #{$xl,$lg,$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    &-foot {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        margin-top: 60px;
+
+        @media #{$md,$sm,$xs} {
+            margin-top: 48px;
+        }
+    }
+}
+
+/*
+    pp-blog-1-end
+*/

@@ -1,0 +1,715 @@
+@use '../abstracts/variables' as *;
+
+/*
+    typography-start
+*/
+
+// body text 18/28; has-dark is the ink, has-white sits on the dark sections
+.pp-p-1 {
+    font-family: var(--pp-font-1);
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 1.5556;
+    color: var(--pp-clr-p-1);
+    margin-bottom: 0;
+
+    &:is(.has-dark) {
+        color: var(--pp-clr-h-1);
+    }
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+
+    @media #{$xs} {
+        font-size: 16px;
+    }
+}
+
+
+// 16/24: the card texts and the blog excerpts
+.pp-p-2 {
+    font-family: var(--pp-font-1);
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--pp-clr-p-1);
+    margin-bottom: 0;
+
+    &:is(.has-dark) {
+        color: var(--pp-clr-h-1);
+    }
+
+    &:is(.has-medium) {
+        font-weight: 500;
+    }
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+}
+
+
+// 15/22: the small texts under the titles
+.pp-p-3 {
+    font-family: var(--pp-font-1);
+    font-weight: 400;
+    font-size: 15px;
+    line-height: 1.4667;
+    color: var(--pp-clr-p-1);
+    margin-bottom: 0;
+
+    &:is(.has-dark) {
+        color: var(--pp-clr-h-1);
+    }
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+}
+
+
+// 14/22: the meta, the tags and the contact line; has-blue is the Best Selling tag
+.pp-p-4 {
+    font-family: var(--pp-font-1);
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.5714;
+    color: var(--pp-clr-p-1);
+    margin-bottom: 0;
+
+    &:is(.has-medium) {
+        font-weight: 500;
+    }
+
+    &:is(.has-blue) {
+        color: var(--pp-clr-sd-1);
+    }
+
+    &:is(.has-orange) {
+        color: var(--pp-clr-pr-1);
+    }
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+}
+
+
+// the label over a section title of home 1, Manrope medium 16 in the darker blue
+.pp-subtitle-1 {
+    display: inline-block;
+    font-family: var(--pp-font-2);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--pp-clr-sd-2);
+    margin-bottom: 0;
+
+    // the 36px pill of the hero
+    &:is(.is-pill) {
+        padding: 6px 18px;
+        border-radius: 100px;
+        background: rgb(224 233 244 / 52%);
+    }
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+}
+
+
+// the script line over a section title of home 2 and 3, orange; has-sm is the 18 one over the product cards
+.pp-subtitle-2 {
+    display: inline-block;
+    font-family: var(--pp-font-3);
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--pp-clr-pr-1);
+    margin-bottom: 0;
+
+    &:is(.has-sm) {
+        font-size: 18px;
+    }
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+
+    @media #{$xs} {
+        font-size: 20px;
+    }
+}
+
+
+// the highlighted word of the hero titles: the gradient of the design
+.pp-grad-text {
+    background: var(--pp-grad-1);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+
+// home 1 hero title, Manrope semibold 72/76; has-line is the word with the blue bar under it
+.pp-hero-title-1 {
+    font-family: var(--pp-font-2);
+    font-weight: 600;
+    font-size: 72px;
+    line-height: 1.0556;
+    letter-spacing: -0.02em;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    .has-line {
+        position: relative;
+        z-index: 0;
+        display: inline-block;
+        color: var(--pp-clr-sd-1);
+
+        &::before {
+            content: "";
+            position: absolute;
+            right: -0.17em;
+            bottom: 0;
+            left: -0.14em;
+            z-index: -1;
+            height: 0.3889em;
+            border-radius: 40px;
+            background: rgb(5 107 207 / 24%);
+            // hero intro: the ink is pulled across from the left, the hand leans a little
+            clip-path: inset(0 calc((1 - var(--pp-bar, 1)) * 100%) 0 0);
+            transform: rotate(var(--pp-bar-r, 0deg));
+            transform-origin: 0 100%;
+        }
+
+        // the word shows up behind the brush, same edge as the ink
+        .has-line-text {
+            display: inline-block;
+            clip-path: inset(-0.3em calc(100% + 0.14em - (100% + 0.31em) * var(--pp-bar, 1)) -0.3em -0.2em);
+        }
+
+        // the paint brush (inline svg, tip at the bottom left); its tip rides the edge of the ink, only visible while the intro runs
+        .has-line-brush {
+            position: absolute;
+            top: calc(100% - 0.19em);
+            left: calc(-0.14em + (100% + 0.31em) * var(--pp-bar, 1));
+            z-index: 2;
+            width: 1.6em;
+            height: auto;
+            filter: drop-shadow(0 6px 8px rgb(13 17 32 / 18%));
+            opacity: var(--pp-blade, 0);
+            transform: translate(-3.8%, -94.6%) translateY(var(--pp-blade-y, 0px)) rotate(var(--pp-blade-r, 0deg));
+            transform-origin: 3.8% 94.6%;
+            pointer-events: none;
+        }
+    }
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+
+    @media #{$xxl} {
+        font-size: 64px;
+    }
+
+    @media #{$xl} {
+        font-size: 58px;
+    }
+
+    @media #{$lg} {
+        font-size: 52px;
+    }
+
+    @media #{$md} {
+        font-size: 46px;
+    }
+
+    @media #{$xs} {
+        font-size: 34px;
+    }
+
+    @media #{$sm} {
+        font-size: 42px;
+    }
+}
+
+
+// home 2 hero title, Manrope semibold 68/76
+.pp-hero-title-2 {
+    font-family: var(--pp-font-2);
+    font-weight: 600;
+    font-size: 68px;
+    line-height: 1.1176;
+    letter-spacing: -0.02em;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+
+    @media #{$xxl} {
+        font-size: 62px;
+    }
+
+    @media #{$xl} {
+        font-size: 56px;
+    }
+
+    @media #{$lg} {
+        font-size: 50px;
+    }
+
+    @media #{$md} {
+        font-size: 46px;
+    }
+
+    @media #{$xs} {
+        font-size: 34px;
+    }
+
+    @media #{$sm} {
+        font-size: 42px;
+    }
+}
+
+
+// home 3 hero title, Manrope semibold 64/72
+.pp-hero-title-3 {
+    font-family: var(--pp-font-2);
+    font-weight: 600;
+    font-size: 64px;
+    line-height: 1.125;
+    letter-spacing: -0.02em;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+
+    @media #{$xxl} {
+        font-size: 58px;
+    }
+
+    @media #{$xl} {
+        font-size: 54px;
+    }
+
+    @media #{$lg} {
+        font-size: 48px;
+    }
+
+    @media #{$md} {
+        font-size: 44px;
+    }
+
+    @media #{$xs} {
+        font-size: 32px;
+    }
+
+    @media #{$sm} {
+        font-size: 40px;
+    }
+}
+
+
+// the title of every section, Manrope semibold 48/56
+.pp-sec-title-1 {
+    font-family: var(--pp-font-2);
+    font-weight: 600;
+    font-size: 48px;
+    line-height: 1.1667;
+    letter-spacing: -0.02em;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+
+    @media #{$xxl} {
+        font-size: 46px;
+    }
+
+    @media #{$xl} {
+        font-size: 42px;
+    }
+
+    @media #{$lg} {
+        font-size: 38px;
+    }
+
+    @media #{$md} {
+        font-size: 36px;
+    }
+
+    @media #{$xs} {
+        font-size: 28px;
+    }
+
+    @media #{$sm} {
+        font-size: 32px;
+    }
+}
+
+
+// the big word behind the testimonials and the portfolio, Manrope bold 168/172 (see pp-display-2 for the 200)
+.pp-display-1 {
+    font-family: var(--pp-font-2);
+    font-weight: 700;
+    font-size: 168px;
+    line-height: 1.0238;
+    letter-spacing: -0.02em;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    &:is(.has-white) {
+        color: rgb(255 255 255 / 80%);
+    }
+
+    @media #{$xxl} {
+        font-size: 148px;
+    }
+
+    @media #{$xl} {
+        font-size: 124px;
+    }
+
+    @media #{$lg} {
+        font-size: 96px;
+    }
+
+    @media #{$md} {
+        font-size: 72px;
+    }
+
+    @media #{$xs} {
+        font-size: 44px;
+    }
+
+    @media #{$sm} {
+        font-size: 56px;
+    }
+}
+
+
+// the big word behind the portfolio of home 2 and 3, Manrope bold 200/208
+.pp-display-2 {
+    font-family: var(--pp-font-2);
+    font-weight: 700;
+    font-size: 200px;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    &:is(.has-white) {
+        color: rgb(255 255 255 / 80%);
+    }
+
+    @media #{$xxl} {
+        font-size: 176px;
+    }
+
+    @media #{$xl} {
+        font-size: 146px;
+    }
+
+    @media #{$lg} {
+        font-size: 112px;
+    }
+
+    @media #{$md} {
+        font-size: 84px;
+    }
+
+    @media #{$xs} {
+        font-size: 50px;
+    }
+
+    @media #{$sm} {
+        font-size: 64px;
+    }
+}
+
+
+// the date of the blog cards, Manrope medium 60/64
+.pp-counter-1 {
+    font-family: var(--pp-font-2);
+    font-weight: 500;
+    font-size: 60px;
+    line-height: 1.0667;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+
+    @media #{$xl} {
+        font-size: 54px;
+    }
+
+    @media #{$lg} {
+        font-size: 48px;
+    }
+
+    @media #{$md} {
+        font-size: 44px;
+    }
+
+    @media #{$xs} {
+        font-size: 36px;
+    }
+}
+
+
+// the big numbers of the about badges, Manrope bold 52/60
+.pp-stat-1 {
+    font-family: var(--pp-font-2);
+    font-weight: 700;
+    font-size: 52px;
+    line-height: 1.1538;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+
+    @media #{$xl} {
+        font-size: 48px;
+    }
+
+    @media #{$lg} {
+        font-size: 44px;
+    }
+
+    @media #{$md} {
+        font-size: 40px;
+    }
+
+    @media #{$xs} {
+        font-size: 34px;
+    }
+}
+
+
+// the titles of the portfolio cards, Manrope semibold 36/44
+.pp-title-1 {
+    font-family: var(--pp-font-2);
+    font-weight: 600;
+    font-size: 36px;
+    line-height: 1.2222;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+
+    @media #{$xl} {
+        font-size: 32px;
+    }
+
+    @media #{$lg} {
+        font-size: 30px;
+    }
+
+    @media #{$md} {
+        font-size: 28px;
+    }
+
+    @media #{$xs} {
+        font-size: 24px;
+    }
+}
+
+
+// the package and product names, Manrope medium 26/34; has-semibold for the card titles
+.pp-title-2 {
+    font-family: var(--pp-font-2);
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.3077;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    &:is(.has-semibold) {
+        font-weight: 600;
+    }
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+
+    @media #{$lg} {
+        font-size: 24px;
+    }
+
+    @media #{$md} {
+        font-size: 24px;
+    }
+
+    @media #{$xs} {
+        font-size: 22px;
+    }
+}
+
+
+// the process steps and the blog posts, Manrope semibold 24/32; has-medium for the blog
+.pp-title-3 {
+    font-family: var(--pp-font-2);
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 1.3333;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    &:is(.has-medium) {
+        font-weight: 500;
+    }
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+
+    @media #{$xl} {
+        font-size: 22px;
+    }
+
+    @media #{$xs} {
+        font-size: 20px;
+    }
+}
+
+
+// the titles of the feature, service and why-choose cards, Manrope semibold 22/30; has-medium for the plans
+.pp-title-4 {
+    font-family: var(--pp-font-2);
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1.3636;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    &:is(.has-medium) {
+        font-weight: 500;
+    }
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+
+    @media #{$xs} {
+        font-size: 20px;
+    }
+}
+
+
+// the names, the faq questions and the product names, Manrope semibold 20/28
+.pp-title-5 {
+    font-family: var(--pp-font-2);
+    font-weight: 600;
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    &:is(.has-medium) {
+        font-weight: 500;
+    }
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+
+    @media #{$xs} {
+        font-size: 18px;
+    }
+}
+
+
+// the quote of the testimonials, Manrope regular 24/36
+.pp-quote-1 {
+    font-family: var(--pp-font-2);
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.5;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    @media #{$xl} {
+        font-size: 22px;
+    }
+
+    @media #{$xs} {
+        font-size: 18px;
+    }
+}
+
+
+// the price of the product cards, DM Sans medium 20
+.pp-price-1 {
+    font-family: var(--pp-font-1);
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 1.4;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    // the old price
+    .is-old {
+        font-size: 15px;
+        font-weight: 400;
+        color: var(--pp-clr-p-2);
+        text-decoration: line-through;
+    }
+}
+
+
+// the orange titles of the footer columns, Manrope bold 14
+.pp-label-1 {
+    font-family: var(--pp-font-2);
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.5714;
+    color: var(--pp-clr-pr-1);
+    margin-bottom: 0;
+}
+
+
+// the label of a form field, Manrope medium 16
+.pp-label-2 {
+    display: block;
+    font-family: var(--pp-font-2);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    &:is(.has-white) {
+        color: #fff;
+    }
+}
+
+
+// the rating text, Inter medium 16
+.pp-rating-1 {
+    font-family: var(--pp-font-4);
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--pp-clr-p-2);
+    margin-bottom: 0;
+}
+
+
+/*
+    typography-end
+*/

@@ -1,0 +1,101 @@
+$flaticon_proprint-font: "flaticon_proprint";
+
+@font-face {
+    font-family: $flaticon_proprint-font;
+    src: url("./flaticon_proprint.woff2?d4e9db4c11628ef4d9a36412e7f6b9af") format("woff2"),
+url("./flaticon_proprint.woff?d4e9db4c11628ef4d9a36412e7f6b9af") format("woff"),
+url("./flaticon_proprint.eot?d4e9db4c11628ef4d9a36412e7f6b9af#iefix") format("embedded-opentype"),
+url("./flaticon_proprint.ttf?d4e9db4c11628ef4d9a36412e7f6b9af") format("truetype"),
+url("./flaticon_proprint.svg?d4e9db4c11628ef4d9a36412e7f6b9af#flaticon_proprint") format("svg");
+}
+
+i[class^="flaticon-"]:before, i[class*=" flaticon-"]:before {
+    font-family: flaticon_proprint !important;
+    font-style: normal;
+    font-weight: normal !important;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+$flaticon_proprint-map: (
+    "right": "\f101",
+    "phone": "\f102",
+    "email": "\f103",
+    "line": "\f104",
+    "effect": "\f105",
+    "effect-1": "\f106",
+    "star": "\f107",
+    "like": "\f108",
+    "visible": "\f109",
+    "repeat": "\f10a",
+    "check": "\f10b",
+    "motif": "\f10c",
+    "circle-arrow": "\f10d",
+    "rating": "\f10e",
+    "shopping-cart": "\f10f",
+    "down": "\f110",
+    "like-1": "\f111",
+    "star-1": "\f112",
+    "user": "\f113",
+);
+
+.flaticon-right:before {
+    content: map-get($flaticon_proprint-map, "right");
+}
+.flaticon-phone:before {
+    content: map-get($flaticon_proprint-map, "phone");
+}
+.flaticon-email:before {
+    content: map-get($flaticon_proprint-map, "email");
+}
+.flaticon-line:before {
+    content: map-get($flaticon_proprint-map, "line");
+}
+.flaticon-effect:before {
+    content: map-get($flaticon_proprint-map, "effect");
+}
+.flaticon-effect-1:before {
+    content: map-get($flaticon_proprint-map, "effect-1");
+}
+.flaticon-star:before {
+    content: map-get($flaticon_proprint-map, "star");
+}
+.flaticon-like:before {
+    content: map-get($flaticon_proprint-map, "like");
+}
+.flaticon-visible:before {
+    content: map-get($flaticon_proprint-map, "visible");
+}
+.flaticon-repeat:before {
+    content: map-get($flaticon_proprint-map, "repeat");
+}
+.flaticon-check:before {
+    content: map-get($flaticon_proprint-map, "check");
+}
+.flaticon-motif:before {
+    content: map-get($flaticon_proprint-map, "motif");
+}
+.flaticon-circle-arrow:before {
+    content: map-get($flaticon_proprint-map, "circle-arrow");
+}
+.flaticon-rating:before {
+    content: map-get($flaticon_proprint-map, "rating");
+}
+.flaticon-shopping-cart:before {
+    content: map-get($flaticon_proprint-map, "shopping-cart");
+}
+.flaticon-down:before {
+    content: map-get($flaticon_proprint-map, "down");
+}
+.flaticon-like-1:before {
+    content: map-get($flaticon_proprint-map, "like-1");
+}
+.flaticon-star-1:before {
+    content: map-get($flaticon_proprint-map, "star-1");
+}
+.flaticon-user:before {
+    content: map-get($flaticon_proprint-map, "user");
+}

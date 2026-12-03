@@ -1,0 +1,509 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-choose-1-start
+    1920 x 1270: drawn at design size and scaled by --pp-choose-s, under 1200 it stacks (the picture scaled by --pp-choose-a)
+*/
+.pp-choose-1 {
+    &-area {
+        --pp-choose-s: 1;
+        --pp-choose-a: 1;
+
+        position: relative;
+        height: calc(1270px * var(--pp-choose-s));
+        overflow: hidden;
+        background: #fff;
+
+        @media #{$xxl} {
+            --pp-choose-s: 0.88;
+        }
+
+        @media #{$xl} {
+            --pp-choose-s: 0.75;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            height: auto;
+            padding-top: 90px;
+        }
+
+        @media #{$lg} {
+            --pp-choose-a: 0.85;
+        }
+
+        @media #{$md} {
+            --pp-choose-a: 0.7;
+            padding-top: 80px;
+        }
+
+        @media #{$sm} {
+            --pp-choose-a: 0.52;
+            padding-top: 80px;
+        }
+
+        @media #{$xs} {
+            --pp-choose-a: 0.34;
+            padding-top: 60px;
+        }
+
+        @media (min-width: 460px) and (max-width: 575px) {
+            --pp-choose-a: 0.44;
+        }
+
+        @media (max-width: 400px) {
+            --pp-choose-a: 0.28;
+        }
+    }
+
+    // centered, the sides crop when the screen is narrower than the scaled 1920
+    &-stage {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        width: 1920px;
+        height: 1270px;
+        margin-left: -960px;
+        transform: scale(var(--pp-choose-s));
+        transform-origin: 50% 0;
+
+        @media #{$lg,$md,$sm,$xs} {
+            position: relative;
+            left: auto;
+            display: flex;
+            flex-direction: column;
+            width: auto;
+            height: auto;
+            margin: 0;
+            transform: none;
+        }
+    }
+
+    &-splash {
+        position: absolute;
+        top: 617px;
+        left: 456px;
+        z-index: 2;
+        width: 329px;
+        height: 329px;
+        pointer-events: none;
+
+        @media #{$lg,$md,$sm,$xs} {
+            display: none;
+        }
+    }
+
+    &-content {
+        position: absolute;
+        top: 163px;
+        left: 260px;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        width: 561px;
+
+        .pp-subtitle-1 {
+            margin-bottom: 14px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            position: static;
+            width: 100%;
+            max-width: 688px;
+            margin: 0 auto;
+            padding: 0 24px;
+            box-sizing: border-box;
+        }
+
+        @media #{$xs} {
+            padding: 0 20px;
+        }
+    }
+
+    &-title {
+        margin-bottom: 20px;
+        white-space: nowrap;
+
+        // the stage is scaled already, so the title keeps its 48 / 56
+        @media (min-width: 1200px) {
+            font-size: 48px;
+            line-height: 56px;
+        }
+
+        // the orange bar behind the first line
+        .has-line {
+            position: relative;
+            z-index: 0;
+            display: inline-block;
+            color: var(--pp-clr-pr-1);
+
+            &::before {
+                content: "";
+                position: absolute;
+                right: 0;
+                bottom: 3px;
+                left: 0;
+                z-index: -1;
+                height: 0.3333em;
+                border-radius: 40px;
+                background: rgb(255 119 58 / 24%);
+            }
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            white-space: normal;
+        }
+    }
+
+    &-text {
+        margin: 0 0 32px;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+
+        @media #{$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    &-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 0 0 32px;
+        padding: 0;
+        list-style: none;
+    }
+
+    &-list-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-h-1);
+
+        i {
+            flex: none;
+            font-size: 24px;
+            line-height: 1;
+            color: var(--pp-clr-sd-1);
+        }
+
+        @media #{$xs} {
+            font-size: 16px;
+        }
+    }
+
+    // 4 rows 297 x 68, each with its own tint; the active one gets a thin ring
+    &-tabs {
+        position: absolute;
+        top: 114px;
+        left: 1446px;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+        width: 297px;
+
+        @media #{$lg,$md,$sm,$xs} {
+            position: static;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 688px;
+            margin: 40px auto 0;
+            padding: 0 24px;
+            box-sizing: border-box;
+        }
+
+        @media #{$xs} {
+            grid-template-columns: 1fr;
+            padding: 0 20px;
+        }
+    }
+
+    &-tab {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        box-sizing: border-box;
+        height: 68px;
+        padding: 8px;
+        border-radius: 10px;
+        background: var(--pp-choose-tab-bg);
+        font-family: var(--pp-font-2);
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 24px;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+        color: var(--pp-choose-tab-clr);
+        transition: var(--pp-cube-1);
+
+        &:nth-child(1) {
+            --pp-choose-tab-bg: #E0E9F4;
+            --pp-choose-tab-clr: #1D65AC;
+        }
+
+        &:nth-child(2) {
+            --pp-choose-tab-bg: #F8ECDD;
+            --pp-choose-tab-clr: #FF773A;
+        }
+
+        &:nth-child(3) {
+            --pp-choose-tab-bg: #D8F0E0;
+            --pp-choose-tab-clr: #2E814A;
+        }
+
+        &:nth-child(4) {
+            --pp-choose-tab-bg: #E5E5E5;
+            --pp-choose-tab-clr: #0D1120;
+        }
+
+        &:hover,
+        &:is(.is-active) {
+            box-shadow: inset 0 0 0 1px var(--pp-choose-tab-clr);
+        }
+
+        @media #{$sm,$xs} {
+            gap: 12px;
+            font-size: 18px;
+        }
+    }
+
+    &-tab-icon {
+        box-sizing: border-box;
+        flex: none;
+        width: 52px;
+        height: 52px;
+        padding: 8px;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    &-tab-img {
+        width: 36px;
+        height: 36px;
+    }
+
+    // the picture sits at x 638 of the 1920, 1096 wide
+    &-art-wrap {
+        position: absolute;
+        top: 0;
+        left: 638px;
+        z-index: 1;
+        width: calc(1096px * var(--pp-choose-a));
+        height: calc(1034px * var(--pp-choose-a));
+
+        @media #{$lg,$md,$sm,$xs} {
+            position: relative;
+            top: auto;
+            left: auto;
+            flex: none;
+            height: calc(1040px * var(--pp-choose-a));
+            margin: 40px auto 0;
+            overflow: hidden;
+        }
+    }
+
+    &-art {
+        position: relative;
+        width: 1096px;
+        height: 1273px;
+        transform: scale(var(--pp-choose-a));
+        transform-origin: 0 0;
+    }
+
+    // the blue shape runs wider than the picture, over the whole bottom of the section
+    &-bg {
+        position: absolute;
+        top: 434px;
+        left: -708px;
+        width: 2040px;
+        height: 839px;
+        pointer-events: none;
+    }
+
+    &-glow {
+        position: absolute;
+        top: 20px;
+        left: 291px;
+        width: 551px;
+        height: 551px;
+        border-radius: 50%;
+        background: radial-gradient(circle closest-side, #FBC7AF, #fff);
+    }
+
+    // the pill is tilted 17deg around its top left corner
+    &-card-orange {
+        position: absolute;
+        top: 772px;
+        left: 159px;
+        width: 900px;
+        height: 264px;
+        border-radius: 210px;
+        background: var(--pp-clr-pr-1);
+        transform: rotate(-17deg);
+        transform-origin: 0 0;
+    }
+
+    // cut along the bottom edge of the cards, the picture rises from behind it
+    &-panel {
+        position: absolute;
+        inset: 0 0 -70px;
+        clip-path: polygon(0 0, 1096px 0, 1096px 764px, 0 1099px);
+        visibility: hidden;
+        transition: visibility 0s 0.7s;
+
+        &:is(.is-active) {
+            visibility: visible;
+            transition-delay: 0s;
+        }
+    }
+
+    &-panel-in {
+        position: absolute;
+        inset: 0;
+        transform: translateY(950px);
+        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+
+        .pp-choose-1-panel:is(.is-active) & {
+            transform: none;
+            transition-delay: 0.12s;
+        }
+    }
+
+    &-man {
+        position: absolute;
+        top: 119px;
+        left: 207px;
+        width: 773px;
+        height: 918px;
+
+        &:is(.is-tall) {
+            top: 89px;
+            height: 1080px;
+        }
+    }
+
+    &-sticker {
+        position: absolute;
+        top: 267px;
+        left: 216px;
+        width: 245px;
+        height: 245px;
+        transform: rotate(-11.39deg);
+        transform-origin: 0 0;
+    }
+
+    // the logo cards slide by, the ends fade out into the blue behind
+    &-logos {
+        position: absolute;
+        top: 1034px;
+        left: 90px;
+        z-index: 3;
+        width: 1740px;
+        height: 162px;
+        overflow: hidden;
+        mask-image: linear-gradient(90deg, transparent 0, #000 22%, #000 72%, rgb(0 0 0 / 50%) 90%, transparent 100%);
+
+        @media #{$lg,$md,$sm,$xs} {
+            position: relative;
+            top: auto;
+            left: auto;
+            flex: none;
+            width: auto;
+            height: auto;
+            padding: 36px 0 56px;
+            background: var(--pp-clr-sd-2);
+            mask-image: none;
+
+            &::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                pointer-events: none;
+                background: linear-gradient(90deg, #1D65AC 0, rgb(29 101 172 / 0%) 14%, rgb(29 101 172 / 0%) 86%, #1D65AC 100%);
+            }
+        }
+
+        @media #{$xs} {
+            padding: 28px 0 44px;
+        }
+    }
+
+    // two copies of the 9 cards, the track moves one copy
+    &-logo-track {
+        position: absolute;
+        top: 22px;
+        left: -37px;
+        display: flex;
+        width: max-content;
+        animation: pp-choose-1-marquee 40s linear infinite;
+
+        @media #{$lg,$md,$sm,$xs} {
+            position: relative;
+            top: auto;
+            left: auto;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
+    &-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        width: 240px;
+        height: 118px;
+        margin-right: 32px;
+        border-radius: 12px;
+        background: #fff;
+
+        @media #{$lg,$md,$sm} {
+            width: 190px;
+            height: 94px;
+            margin-right: 24px;
+        }
+
+        @media #{$xs} {
+            width: 150px;
+            height: 74px;
+            margin-right: 16px;
+        }
+    }
+
+    &-logo-img {
+        width: 180px;
+        height: 56px;
+
+        @media #{$lg,$md,$sm} {
+            width: 140px;
+            height: 44px;
+        }
+
+        @media #{$xs} {
+            width: 112px;
+            height: 36px;
+        }
+    }
+}
+
+@keyframes pp-choose-1-marquee {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/*
+    pp-choose-1-end
+*/

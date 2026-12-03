@@ -1,0 +1,308 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-service-1-start
+    1920 x 1014: heading, a centred slider of 368 wide arch cards (a card opens on hover: dark, with its button), the intro and the button under it
+*/
+.pp-service-1 {
+    &-area {
+        position: relative;
+        padding: 120px 0;
+
+        @media #{$xxl} {
+            padding: 110px 0;
+        }
+
+        @media #{$xl} {
+            padding: 100px 0;
+        }
+
+        @media #{$lg} {
+            padding: 90px 0;
+        }
+
+        @media #{$md,$sm} {
+            padding: 80px 0;
+        }
+
+        @media #{$xs} {
+            padding: 60px 0;
+        }
+    }
+
+    // the soft swoosh behind everything, drawn in the 1920 x 1007 of the design
+    &-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    &-head,
+    &-slider,
+    &-foot {
+        position: relative;
+        z-index: 1;
+    }
+
+    &-head {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    // the blue bar behind the words
+    &-title .has-line {
+        position: relative;
+        z-index: 0;
+        display: inline-block;
+        color: var(--pp-clr-sd-1);
+
+        &::before {
+            content: "";
+            position: absolute;
+            right: -10px;
+            bottom: 6px;
+            left: -4px;
+            z-index: -1;
+            height: 0.3333em;
+            border-radius: 40px;
+            background: rgb(5 107 207 / 24%);
+        }
+    }
+
+    &-slider {
+        --pp-s1-w: 368px;
+
+        margin-top: 48px;
+
+        @media #{$xs} {
+            --pp-s1-w: 320px;
+        }
+    }
+
+    &-slide {
+        width: var(--pp-s1-w);
+        height: auto;
+    }
+
+    // 504 = the open card; the others are 460 and the slider keeps its height
+    &-card {
+        min-height: 504px;
+
+        @media #{$xs} {
+            min-height: 540px;
+        }
+    }
+
+    // photo 360 x 436 inside 368 x 444, the thin copy of the arch 8px right and down
+    &-thumb {
+        position: relative;
+        height: 444px;
+    }
+
+    &-photo {
+        width: calc(100% - 8px);
+        height: 436px;
+        border-radius: 200px 200px 8px 8px;
+    }
+
+    &-line {
+        position: absolute;
+        top: 8px;
+        left: 8px;
+        width: calc(100% - 8px);
+        height: 436px;
+        border: 1px solid #E9F2FD;
+        border-radius: 200px 200px 8px 8px;
+        pointer-events: none;
+    }
+
+    // the white card under the photo: a 68px round tab on top of the body (body starts 68px down)
+    &-info {
+        --pp-s1-bg: #fff;
+        --pp-s1-bd: #E9F2FD;
+
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        margin: -188px 32px 0 24px;
+        padding: 4px 20px 20px;
+        text-align: center;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 68px 0 0;
+            z-index: -1;
+            border: 1px solid var(--pp-s1-bd);
+            border-radius: 8px;
+            background: var(--pp-s1-bg);
+            transition: var(--pp-cube-1);
+        }
+    }
+
+    // 1px taller than the tab so it covers the top line of the body
+    &-tab {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        z-index: -1;
+        width: 68px;
+        height: 69px;
+        border: 1px solid var(--pp-s1-bd);
+        border-bottom: 0;
+        border-radius: 34px 34px 0 0;
+        background: var(--pp-s1-bg);
+        transform: translateX(-50%);
+        transition: var(--pp-cube-1);
+
+        // the 8px round corners where the tab meets the body; they sit on the tab border and hide its stub
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            width: 8px;
+            height: 8px;
+        }
+
+        &::before {
+            right: 100%;
+            background: radial-gradient(circle at 0 0, transparent 6.6px, var(--pp-s1-bd) 7.3px, var(--pp-s1-bd) 7.7px, var(--pp-s1-bg) 8.4px);
+        }
+
+        &::after {
+            left: 100%;
+            background: radial-gradient(circle at 100% 0, transparent 6.6px, var(--pp-s1-bd) 7.3px, var(--pp-s1-bd) 7.7px, var(--pp-s1-bg) 8.4px);
+        }
+    }
+
+    &-icon {
+        display: flex;
+        justify-content: center;
+        width: 60px;
+        height: 64px;
+        padding: 12px 10px;
+        border-radius: 30px 30px 0 0;
+        background: linear-gradient(180deg, rgb(255 119 58 / 30%), rgb(255 119 58 / 0%));
+    }
+
+    &-icon-img {
+        width: 40px;
+        height: 40px;
+    }
+
+    &-name {
+        width: 100%;
+        margin: 20px 0 12px;
+        font-family: var(--pp-font-2);
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 28px;
+        color: #000;
+        transition: var(--pp-cube-1);
+    }
+
+    &-text {
+        width: 100%;
+        margin: 0;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+        transition: var(--pp-cube-1);
+
+        span {
+            color: var(--pp-clr-pr-1);
+        }
+    }
+
+    // only the open card shows it
+    &-more {
+        display: inline-block;
+        height: 0;
+        padding: 0 16px;
+        overflow: hidden;
+        border-radius: 100px;
+        background: var(--pp-clr-pr-1);
+        font-family: var(--pp-font-2);
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 32px;
+        letter-spacing: -0.01em;
+        color: #fff;
+        visibility: hidden;
+        opacity: 0;
+        transition: var(--pp-cube-1);
+
+        &:hover {
+            background: #fff;
+            color: var(--pp-clr-pr-1);
+        }
+    }
+
+    // the open card
+    &-card:hover {
+        .pp-service-1-info {
+            --pp-s1-bg: var(--pp-clr-h-1);
+            --pp-s1-bd: var(--pp-clr-pr-1);
+        }
+
+        .pp-service-1-name {
+            color: #fff;
+        }
+
+        .pp-service-1-text {
+            color: rgb(255 255 255 / 72%);
+        }
+
+        .pp-service-1-more {
+            height: 32px;
+            margin-top: 12px;
+            visibility: visible;
+            opacity: 1;
+        }
+    }
+
+    &-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+        margin-top: 4px;
+
+        @media #{$md,$sm,$xs} {
+            flex-direction: column;
+            gap: 24px;
+            margin-top: 24px;
+            text-align: center;
+        }
+    }
+
+    &-intro {
+        max-width: 683px;
+        margin: 0;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+
+        @media #{$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+}
+
+/*
+    pp-service-1-end
+*/

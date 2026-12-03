@@ -1,0 +1,111 @@
+@use '../abstracts/variables' as *;
+
+/*
+    pp-preloader-1-start
+    a paint brush runs down a sheet and the logo is painted behind it, in a loop until the page is loaded; main.js fades it out
+*/
+
+// the page does not scroll behind it; the strip kept for the scrollbar takes the colour of the sheet
+html.pp-preloading {
+    overflow: hidden;
+    background: #fff;
+}
+
+.pp-preloader-1 {
+    --pp-print-t: 3s;
+
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    will-change: opacity;
+
+    // 180 x 216 drawing
+    &-printer {
+        display: block;
+        width: 170px;
+        height: auto;
+        overflow: visible; // the handle of the brush leaves the drawing
+
+        @media #{$xs} {
+            width: 140px;
+        }
+    }
+
+    // the sheet comes in, is printed, goes out
+    &-scene {
+        animation: pp-preloader-1-scene var(--pp-print-t) ease infinite;
+    }
+
+    // the veil and the brush run the same way: the sheet height (146) in the first 58%
+    &-veil,
+    &-brush {
+        animation: pp-preloader-1-run var(--pp-print-t) cubic-bezier(0.45, 0, 0.55, 1) infinite;
+    }
+
+    &-brush {
+        animation-name: pp-preloader-1-run, pp-preloader-1-brush;
+        animation-duration: var(--pp-print-t), var(--pp-print-t);
+    }
+
+    // the tip goes from side to side of the sheet while it runs down
+    &-swing {
+        animation: pp-preloader-1-swing calc(var(--pp-print-t) / 5) ease-in-out infinite alternate;
+    }
+}
+
+@keyframes pp-preloader-1-swing {
+    from {
+        transform: translateX(46px);
+    }
+
+    to {
+        transform: translateX(134px);
+    }
+}
+
+@keyframes pp-preloader-1-scene {
+    0% {
+        opacity: 0;
+    }
+
+    8%,
+    88% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@keyframes pp-preloader-1-run {
+    0% {
+        transform: translateY(0);
+    }
+
+    58%,
+    100% {
+        transform: translateY(146px);
+    }
+}
+
+// the brush leaves the sheet once it is at the bottom
+@keyframes pp-preloader-1-brush {
+    0%,
+    58% {
+        opacity: 1;
+    }
+
+    68%,
+    100% {
+        opacity: 0;
+    }
+}
+
+/*
+    pp-preloader-1-end
+*/

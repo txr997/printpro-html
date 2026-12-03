@@ -1,0 +1,241 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-step-1-start
+    1920 x 982: heading, 4 cards in 2 columns (620 x 204, round on the left, a number tab on the top right) over a soft shape
+*/
+.pp-step-1 {
+    &-area {
+        position: relative;
+        padding: 120px 0;
+        overflow: hidden;
+
+        @media #{$xxl} {
+            padding: 110px 0;
+        }
+
+        @media #{$xl} {
+            padding: 100px 0;
+        }
+
+        @media #{$lg} {
+            padding: 90px 0;
+        }
+
+        @media #{$md,$sm} {
+            padding: 80px 0;
+        }
+
+        @media #{$xs} {
+            padding: 60px 0;
+        }
+    }
+
+    // the soft shape, 887 x 538 (the 6% is in the png), its foot 71px over the section end
+    &-bg {
+        position: absolute;
+        bottom: 71px;
+        left: 50%;
+        z-index: 0;
+        width: 887px;
+        height: 538px;
+        max-width: 100%;
+        transform: translateX(-50%);
+        pointer-events: none;
+    }
+
+    &-head {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+        max-width: 681px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    // the blue bar behind the second line
+    &-title {
+        margin-bottom: 6px;
+
+        .has-line {
+            position: relative;
+            z-index: 0;
+            display: inline-block;
+            color: var(--pp-clr-sd-1);
+
+            &::before {
+                content: "";
+                position: absolute;
+                right: 0;
+                bottom: 3px;
+                left: 0;
+                z-index: -1;
+                height: 0.3333em;
+                border-radius: 40px;
+                background: rgb(5 107 207 / 24%);
+            }
+        }
+    }
+
+    &-text {
+        margin: 0;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+
+        @media #{$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    &-list {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 48px;
+        max-width: 1288px;
+        margin: 48px auto 0;
+
+        @media #{$xl} {
+            gap: 32px;
+        }
+
+        @media #{$lg} {
+            gap: 24px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            grid-template-columns: minmax(0, 620px);
+            justify-content: center;
+            gap: 24px;
+            margin-top: 40px;
+        }
+    }
+
+    &-card {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        min-height: 204px;
+        box-sizing: border-box;
+        padding: 32px 51px;
+        border: 1px solid rgb(0 7 26 / 6%);
+        border-radius: 102px 0 0 102px;
+        background: #fff;
+        box-shadow: 0 10px 40px rgb(13 17 32 / 6%);
+        transition: var(--pp-cube-1);
+
+        &:hover {
+            border-color: rgb(5 107 207 / 30%);
+            box-shadow: 0 18px 48px rgb(13 17 32 / 12%);
+        }
+
+        @media #{$xl} {
+            gap: 20px;
+            padding: 32px 40px;
+        }
+
+        @media #{$lg} {
+            gap: 18px;
+            padding: 28px 36px;
+        }
+
+        @media #{$sm} {
+            padding: 28px 40px;
+        }
+
+        @media #{$xs} {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 16px;
+            min-height: 0;
+            padding: 28px 24px;
+            border-radius: 48px 0 0 48px;
+        }
+    }
+
+    &-icon {
+        flex: none;
+        width: 140px;
+        height: 140px;
+
+        @media #{$xl} {
+            width: 120px;
+            height: 120px;
+        }
+
+        @media #{$lg,$sm} {
+            width: 104px;
+            height: 104px;
+        }
+
+        @media #{$xs} {
+            width: 88px;
+            height: 88px;
+        }
+    }
+
+    &-body {
+        min-width: 0;
+    }
+
+    &-name {
+        margin: 0 0 12px;
+        font-family: var(--pp-font-2);
+        font-size: 24px;
+        font-weight: 600;
+        line-height: 28px;
+        color: var(--pp-clr-h-1);
+
+        @media #{$lg,$xs} {
+            font-size: 22px;
+        }
+    }
+
+    &-desc {
+        margin: 0;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+
+        @media #{$lg} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+
+        @media #{$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    // the tab hanging from the top edge, 12px in from the right
+    &-num {
+        position: absolute;
+        top: 0;
+        right: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border-radius: 0 0 30px 30px;
+        background: var(--pp-clr-bg-3);
+        font-family: var(--pp-font-2);
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--pp-clr-sd-1);
+    }
+}
+
+/*
+    pp-step-1-end
+*/

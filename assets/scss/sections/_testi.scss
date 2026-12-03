@@ -1,0 +1,453 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-testi-1-start
+    1920 x 1144: the photo on top (800), the 1400 card over its foot (226): the two half discs left, the words right, the other three faces switch them
+*/
+.pp-testi-1 {
+    &-area {
+        --pp-testi-vh: 800px;
+        --pp-testi-up: 226px;
+        --pp-testi-k: 1;
+
+        position: relative;
+        padding-bottom: 0;
+
+        @media #{$xxl} {
+            --pp-testi-vh: 700px;
+        }
+
+        @media #{$xl} {
+            --pp-testi-vh: 620px;
+            --pp-testi-up: 190px;
+            --pp-testi-k: 0.85;
+        }
+
+        @media #{$lg} {
+            --pp-testi-vh: 520px;
+            --pp-testi-up: 160px;
+            --pp-testi-k: 0.62;
+        }
+
+        @media #{$md} {
+            --pp-testi-vh: 440px;
+            --pp-testi-up: 120px;
+            --pp-testi-k: 0.8;
+        }
+
+        @media #{$sm} {
+            --pp-testi-vh: 400px;
+            --pp-testi-up: 120px;
+            --pp-testi-k: 0.7;
+        }
+
+        @media #{$xs} {
+            --pp-testi-vh: 320px;
+            --pp-testi-up: 100px;
+            --pp-testi-k: 0.6;
+        }
+    }
+
+    &-video {
+        width: 100%;
+        height: var(--pp-testi-vh);
+    }
+
+    &-card {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        gap: 47px;
+        margin-top: calc(var(--pp-testi-up) * -1);
+        padding: 125px 80px;
+        overflow: hidden;
+        border-radius: 13px;
+        background: var(--pp-clr-bg-2);
+
+        @media #{$xxl} {
+            padding: 110px 64px;
+        }
+
+        @media #{$xl} {
+            gap: 40px;
+            padding: 100px 48px;
+        }
+
+        @media #{$lg} {
+            gap: 32px;
+            padding: 90px 40px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            flex-direction: column;
+            gap: 40px;
+            padding: 90px 40px 110px;
+        }
+
+        @media #{$xs} {
+            gap: 32px;
+            padding: 70px 20px 90px;
+        }
+    }
+
+    // the big white word behind, its top is cut by the card
+    &-mark {
+        position: absolute;
+        top: -0.35em;
+        right: 0;
+        left: 0;
+        z-index: 0;
+        font-family: var(--pp-font-2);
+        font-size: 168px;
+        font-weight: 700;
+        line-height: 1.0238;
+        letter-spacing: -0.02em;
+        text-align: center;
+        text-transform: uppercase;
+        color: rgb(255 255 255 / 80%);
+        pointer-events: none;
+
+        @media #{$xxl} {
+            font-size: 150px;
+        }
+
+        @media #{$xl} {
+            font-size: 130px;
+        }
+
+        @media #{$lg} {
+            font-size: 100px;
+        }
+
+        @media #{$md} {
+            font-size: 84px;
+        }
+
+        @media #{$sm} {
+            font-size: 64px;
+        }
+
+        @media #{$xs} {
+            font-size: 44px;
+        }
+    }
+
+    // the leaf row along the foot, 47px of it hangs out
+    &-pattern {
+        position: absolute;
+        bottom: -47px;
+        left: 50%;
+        z-index: 0;
+        width: 1457px;
+        height: 95px;
+        transform: translateX(-50%);
+        pointer-events: none;
+    }
+
+    // the wrap takes the scaled size, the discs inside are drawn at 511 x 320
+    &-left-wrap {
+        position: relative;
+        z-index: 1;
+        flex: none;
+        width: calc(511px * var(--pp-testi-k));
+        height: calc(320px * var(--pp-testi-k));
+    }
+
+    &-left {
+        display: flex;
+        align-items: center;
+        gap: 1px;
+        width: 511px;
+        height: 320px;
+        transform: scale(var(--pp-testi-k));
+        transform-origin: 0 0;
+    }
+
+    &-dot-a {
+        flex: none;
+        width: 51px;
+        height: 184px;
+        border-radius: 0 51px 51px 0 / 0 92px 92px 0;
+        background: #FE9262;
+        transform-origin: 0 50%;
+        animation: pp-testi-1-float-a 5s ease-in-out infinite;
+
+        .pp-testi-1-left:is(.is-switch) & {
+            animation: pp-testi-1-float-a 5s ease-in-out infinite, pp-testi-1-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+    }
+
+    &-dot-b {
+        flex: none;
+        width: 124px;
+        height: 248px;
+        border-radius: 0 124px 124px 0;
+        background: #FECFBB;
+        transform-origin: 0 50%;
+        animation: pp-testi-1-float-b 6s ease-in-out infinite;
+
+        .pp-testi-1-left:is(.is-switch) & {
+            animation: pp-testi-1-float-b 6s ease-in-out infinite, pp-testi-1-pop 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+        }
+    }
+
+    // one photo seen through two half discs (the second 8px lower and shorter), they unfold from their flat edges
+    &-photo {
+        position: relative;
+        flex: none;
+        width: 334px;
+        height: 320px;
+        animation: pp-testi-1-float-c 7s ease-in-out infinite;
+    }
+
+    &-photo-item {
+        position: absolute;
+        inset: 0;
+        filter: grayscale(1);
+    }
+
+    // each half disc holds the whole photo, shifted back; it unfolds from its flat edge
+    &-half {
+        position: absolute;
+        overflow: hidden;
+        transform: scaleX(0);
+        transform-origin: 0 50%;
+        transition: transform 0.4s ease;
+
+        &:is(.is-1) {
+            top: 0;
+            left: 0;
+            width: 169px;
+            height: 320px;
+            border-radius: 0 169px 169px 0 / 0 160px 160px 0;
+        }
+
+        &:is(.is-2) {
+            top: 8px;
+            left: 169px;
+            width: 165px;
+            height: 304px;
+            border-radius: 0 165px 165px 0 / 0 152px 152px 0;
+        }
+
+        .pp-testi-1-photo-item:is(.is-active) & {
+            transform: none;
+            transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s;
+        }
+
+        .pp-testi-1-photo-item:is(.is-active) &:is(.is-2) {
+            transition-delay: 0.45s;
+        }
+    }
+
+    &-half-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 334px;
+        height: 320px;
+
+        .pp-testi-1-half:is(.is-2) & {
+            top: -8px;
+            left: -169px;
+        }
+    }
+
+    &-right {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        flex: 1;
+        min-width: 0;
+        max-width: 682px;
+
+        @media #{$md,$sm,$xs} {
+            flex: none;
+            width: 100%;
+            max-width: 682px;
+        }
+    }
+
+    // all the testimonials sit in one cell, so the card keeps its height; the old one lifts away, the new one rises part by part
+    &-item {
+        grid-area: 1 / 1;
+        display: flex;
+        flex-direction: column;
+        gap: 25px;
+        visibility: hidden;
+
+        > * {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        &:is(.is-out) {
+            visibility: visible;
+
+            > * {
+                transform: translateY(-16px);
+            }
+        }
+
+        &:is(.is-active) {
+            visibility: visible;
+
+            > * {
+                opacity: 1;
+                transform: none;
+                transition: opacity 0.6s ease 0.4s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.4s;
+            }
+
+            > :nth-child(2) {
+                transition-delay: 0.5s;
+            }
+
+            > :nth-child(3) {
+                transition-delay: 0.6s;
+            }
+        }
+    }
+
+    &-stars {
+        display: flex;
+        gap: 5px;
+        font-size: 18px;
+        line-height: 20px;
+        color: var(--pp-clr-pr-1);
+    }
+
+    &-quote {
+        margin: 0 0 15px;
+        font-family: var(--pp-font-2);
+        font-size: 24px;
+        line-height: 36px;
+        color: var(--pp-clr-h-1);
+
+        @media #{$lg} {
+            font-size: 22px;
+            line-height: 32px;
+        }
+
+        @media #{$xs} {
+            font-size: 18px;
+            line-height: 28px;
+        }
+    }
+
+    &-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px 40px;
+    }
+
+    &-author {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    &-avatar {
+        flex: none;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+    }
+
+    &-who {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    &-name {
+        margin: 0;
+        font-family: var(--pp-font-2);
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 28px;
+        color: var(--pp-clr-h-1);
+    }
+
+    &-role {
+        font-family: var(--pp-font-1);
+        font-size: 16px;
+        line-height: 24px;
+        color: var(--pp-clr-p-1);
+    }
+
+    &-thumbs {
+        display: flex;
+        gap: 8px;
+    }
+
+    &-thumb {
+        display: block;
+        flex: none;
+        width: 64px;
+        height: 64px;
+        transition: var(--pp-cube-1);
+
+        &:hover {
+            transform: translateY(-4px);
+
+            .pp-testi-1-thumb-img {
+                filter: none;
+            }
+        }
+
+        @media #{$xs} {
+            width: 52px;
+            height: 52px;
+        }
+    }
+
+    &-thumb-img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        filter: grayscale(1);
+        transition: var(--pp-cube-1);
+    }
+}
+
+// the shapes drift (translate) and swell on a switch (scale), two properties so they do not fight
+@keyframes pp-testi-1-float-a {
+    50% {
+        translate: 0 -12px;
+    }
+}
+
+@keyframes pp-testi-1-float-b {
+    50% {
+        translate: 0 10px;
+    }
+}
+
+@keyframes pp-testi-1-float-c {
+    50% {
+        translate: 0 -6px;
+    }
+}
+
+@keyframes pp-testi-1-pop {
+    40% {
+        scale: 1.45 1.06;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pp-testi-1-dot-a,
+    .pp-testi-1-dot-b,
+    .pp-testi-1-photo {
+        animation: none !important;
+    }
+}
+
+/*
+    pp-testi-1-end
+*/
