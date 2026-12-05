@@ -91,6 +91,7 @@ function ppHero1Intro() {
 	};
 
 	var shapes = area.querySelectorAll(".pp-hero-1-shape");
+	var linePath = q(".pp-hero-1-line-path");
 	var sphere = q(".pp-hero-1-sphere");
 	var subtitle = q(".pp-hero-1-subtitle");
 	var title = q(".pp-hero-1-title");
@@ -118,10 +119,16 @@ function ppHero1Intro() {
 	// from-tweens park the parts behind the preloader, afterPreloader plays the timeline
 	var tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
 
+	// the ribbon is hidden by a dash as long as the path, the intro pulls it off
+	var lineLen = linePath ? linePath.getTotalLength() : 0;
+	if (linePath) gsap.set(linePath, { strokeDasharray: lineLen, strokeDashoffset: lineLen });
+
 	// the button and its arrow circle have a css transition: it stays off while they come in, then the inline styles are cleared
 	gsap.set([btn, btnIcon], { transition: "none" });
 
 	tl.from(shapes, { opacity: 0, duration: 1.4, stagger: .12, ease: "power1.out" }, 0)
+		// the white ribbon is drawn along its path, like ink laid down by a press
+		.to(linePath, { strokeDashoffset: 0, duration: 2.8, ease: "power2.inOut", clearProps: "strokeDasharray,strokeDashoffset" }, .2)
 		.from(sphere, { scale: .6, opacity: 0, duration: 1.5 }, .1)
 		.from(arch, { clipPath: "inset(100% 0 0 0)", duration: 1.4, ease: "power3.inOut" }, .1)
 		.from(man, { scale: 1.25, duration: 1.8, ease: "power2.out" }, .1)
@@ -162,33 +169,258 @@ ppHero1Intro();
 
 
 /*
-	service-1 — the cards loop for ever; a card opens (dark, with its button) on hover
+	feature-1 — in view: the cards rise one by one, the corner sparkles grow out of the cards and sway for ever
+*/
+function ppFeature1Intro() {
+
+	var wrap = document.querySelector(".pp-feature-1-wrap");
+	if (!wrap || prefersReducedMotion()) return;
+
+	var items = wrap.querySelectorAll(".pp-feature-1-item");
+	var shapes = wrap.querySelectorAll(".pp-feature-1-shape");
+
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: wrap, start: "top 85%", once: true } })
+		.from(items, { y: 50, opacity: 0, duration: .9, stagger: .15 }, 0)
+		// each sparkle grows out of its card's corner (blue: top-left, orange: bottom-right), then sways for ever
+		.from(shapes, { x: function (i) { return i ? -40 : 40; }, y: function (i) { return i ? -40 : 40; }, scale: 0, opacity: 0, duration: 1, ease: "back.out(1.7)", clearProps: "" }, .6)
+		.add(function () {
+			gsap.to(shapes, { rotation: 14, y: -5, duration: 1.8, ease: "sine.inOut", yoyo: true, repeat: -1, stagger: .5 });
+		});
+}
+
+
+/*
+	service-1 — from 1200px the section pins and the cards slide left as you scroll (a gap on both ends); below, a looping slider; a card opens (dark, with its button) on hover
 */
 function ppService1Slider() {
 
-	if (!document.querySelector(".pp-service-1-slider .swiper-wrapper")) return;
+	var area = document.querySelector(".pp-service-1-area");
+	var slider = area && area.querySelector(".pp-service-1-slider");
+	var track = slider && slider.querySelector(".swiper-wrapper");
+	if (!track) return;
 
-	// 7 cards are too few for a loop this wide: the set is doubled
-	var wrapper = document.querySelector(".pp-service-1-slider .swiper-wrapper");
-	Array.prototype.slice.call(wrapper.children).forEach(function (slide) {
-		var copy = slide.cloneNode(true);
-		copy.setAttribute("aria-hidden", "true");
-		wrapper.appendChild(copy);
-	});
+	gsap.matchMedia().add({ wide: "(min-width: 1200px)", narrow: "(max-width: 1199px)" }, function (ctx) {
 
-	new Swiper(".pp-service-1-slider", {
-		loop: true,
-		initialSlide: 2,
-		centeredSlides: true,
-		slidesPerView: "auto",
-		spaceBetween: 28,
-		speed: 700,
-		grabCursor: true,
-		autoplay: { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }
+		if (ctx.conditions.wide) {
+			if (prefersReducedMotion()) return;
+
+			var dist = function () {
+				// scrollWidth can drop the last card's right margin, so the end is measured from the card itself
+				var last = track.lastElementChild;
+				var end = last.offsetLeft + last.offsetWidth + parseFloat(getComputedStyle(last).marginRight);
+				return Math.max(end - slider.clientWidth, 0);
+			};
+
+			gsap.fromTo(track, { x: 0 }, {
+				x: function () { return -dist(); },
+				ease: "none",
+				scrollTrigger: {
+					trigger: area,
+					// a section taller than the screen pins by its bottom, so the cards stay in view
+					start: function () { return area.offsetHeight > window.innerHeight ? "bottom bottom" : "top top"; },
+					end: function () { return "+=" + dist(); },
+					pin: true,
+					// measured first, so the triggers made before it (the titles below) count its pin space
+					refreshPriority: 1,
+					scrub: 1,
+					anticipatePin: 1,
+					invalidateOnRefresh: true
+				}
+			});
+			return;
+		}
+
+		// 7 cards are too few for a loop this wide: the set is doubled
+		var copies = Array.prototype.slice.call(track.children).map(function (slide) {
+			var copy = slide.cloneNode(true);
+			copy.setAttribute("aria-hidden", "true");
+			track.appendChild(copy);
+			return copy;
+		});
+
+		var swiper = new Swiper(slider, {
+			loop: true,
+			initialSlide: 2,
+			centeredSlides: true,
+			slidesPerView: "auto",
+			spaceBetween: 28,
+			speed: 700,
+			grabCursor: true,
+			autoplay: { delay: 3500, disableOnInteraction: false, pauseOnMouseEnter: true }
+		});
+
+		return function () {
+			swiper.destroy(true, true);
+			copies.forEach(function (copy) { copy.remove(); });
+		};
 	});
 }
 
-ppService1Slider();
+
+/*
+	service-1 — the bg line draws itself when the section comes into view
+*/
+function ppService1BgDraw() {
+
+	var path = document.querySelector(".pp-service-1-bg-path");
+	if (!path || prefersReducedMotion()) return;
+
+	var len = path.getTotalLength();
+	gsap.fromTo(path,
+		{ strokeDasharray: len, strokeDashoffset: -len }, // negative: draws from the path's end back to its start
+		{ strokeDashoffset: 0, duration: 3.2, ease: "power2.inOut", clearProps: "strokeDasharray,strokeDashoffset", scrollTrigger: { trigger: ".pp-service-1-area", start: "top 70%", once: true } }
+	);
+}
+
+/*
+	about-1 — in view: the photos slide in from their sides, the sticker and the 15+ card pop, the splash rises, then the text, the features, the list and the button follow (the title is pp-title-print)
+*/
+function ppAbout1Intro() {
+
+	var area = document.querySelector(".pp-about-1-area");
+	var row = area && area.querySelector(".pp-about-1-row");
+	if (!row || prefersReducedMotion()) return;
+
+	var q = function (selector) {
+		return area.querySelectorAll(selector);
+	};
+
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: row, start: "top 75%", once: true } })
+		.from(q(".pp-about-1-bg"), { opacity: 0, duration: 1.2 }, 0)
+		.from(q(".pp-about-1-splash"), { x: 280, y: 280, scale: .6, transformOrigin: "100% 100%", duration: 1.6, ease: "power2.out" }, .2)
+		.from(q(".pp-about-1-man"), { x: 90, opacity: 0, duration: 1.1 }, .1)
+		.from(q(".pp-about-1-shirts"), { x: -90, opacity: 0, duration: 1.1 }, .3)
+		.from(q(".pp-about-1-exp"), { y: 60, opacity: 0, duration: .9 }, .8)
+		.from(q(".pp-about-1-sticker"), { scale: 0, rotation: -35, opacity: 0, duration: .9, ease: "back.out(2)", transformOrigin: "50% 50%" }, 1)
+		.from(q(".pp-about-1-content .pp-subtitle-1"), { y: 24, opacity: 0, duration: .8 }, .4)
+		.from(q(".pp-about-1-text"), { y: 28, opacity: 0, duration: .9 }, .9)
+		.from(q(".pp-about-1-feature, .pp-about-1-feature-line"), { y: 30, opacity: 0, duration: .8, stagger: .12 }, 1.05)
+		.from(q(".pp-about-1-list-item"), { x: -24, opacity: 0, duration: .7, stagger: .12 }, 1.3)
+		.from(q(".pp-about-1-foot > *"), { y: 26, opacity: 0, duration: .8, stagger: .15 }, 1.6);
+}
+
+/*
+	choose-1 — in view: the picture slides in from the right behind the splash, the tabs follow one by one, the text, the list and the button rise, the logos fade up (the title is pp-title-print)
+*/
+function ppChoose1Intro() {
+
+	var area = document.querySelector(".pp-choose-1-area");
+	var stage = area && area.querySelector(".pp-choose-1-stage");
+	if (!stage || prefersReducedMotion()) return;
+
+	var q = function (selector) {
+		return stage.querySelectorAll(selector);
+	};
+
+	// the tabs and the sticker carry their own css transition / rotate: only opacity and the tab's position are tweened
+	gsap.set(q(".pp-choose-1-tab"), { transition: "none" });
+
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: stage, start: "top 70%", once: true } })
+		.from(q(".pp-choose-1-art-wrap"), { x: 90, opacity: 0, duration: 1.2 }, 0)
+		.from(q(".pp-choose-1-splash"), { scale: .5, opacity: 0, duration: 1.2, ease: "back.out(1.6)" }, .5)
+		.from(q(".pp-choose-1-sticker"), { opacity: 0, duration: .9, clearProps: "opacity" }, 1)
+		.from(q(".pp-choose-1-tab"), { x: 70, opacity: 0, duration: .8, stagger: .12, clearProps: "transform,opacity,transition" }, .6)
+		.from(q(".pp-choose-1-content .pp-subtitle-1"), { y: 24, opacity: 0, duration: .8 }, .2)
+		.from(q(".pp-choose-1-text"), { y: 28, opacity: 0, duration: .9 }, .7)
+		.from(q(".pp-choose-1-list-item"), { x: -24, opacity: 0, duration: .7, stagger: .12 }, .9)
+		.from(q(".pp-choose-1-content .pp-pr-btn-1"), { y: 26, opacity: 0, duration: .8 }, 1.4)
+		.from(q(".pp-choose-1-logos"), { y: 30, opacity: 0, duration: .9 }, 1.2);
+}
+
+/*
+	portfolio-1 — in view: the brush is painted on left to right, its blurred shadow fades up under it
+*/
+function ppPortfolio1Brush() {
+
+	var brush = document.querySelector(".pp-portfolio-1-brush");
+	if (!brush || prefersReducedMotion()) return;
+
+	gsap.timeline({ scrollTrigger: { trigger: brush, start: "top 85%", once: true } })
+		.from(brush.querySelector(".pp-portfolio-1-brush-img"), { clipPath: "inset(0% 100% 0% 0%)", scale: .92, duration: 1.6, ease: "power2.inOut", clearProps: "clipPath,transform" }, 0)
+		.from(brush.querySelector(".pp-portfolio-1-brush-glow"), { opacity: 0, duration: 1.2, ease: "power2.out", clearProps: "opacity" }, .8);
+}
+
+/*
+	step-1 — in view: the arc is drawn from its left tip to the right one, the heading and the cards rise one by one, the icons pop (the title is pp-title-print)
+*/
+function ppStep1Intro() {
+
+	var area = document.querySelector(".pp-step-1-area");
+	var list = area && area.querySelector(".pp-step-1-list");
+	if (!list || prefersReducedMotion()) return;
+
+	var q = function (selector) {
+		return area.querySelectorAll(selector);
+	};
+
+	// the cards have a css transition on everything: it is off while they move
+	gsap.set(q(".pp-step-1-card"), { transition: "none" });
+
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: area, start: "top 60%", once: true } })
+		.fromTo(q(".pp-step-1-bg"), { "--pp-step-a": "0deg" }, { "--pp-step-a": "196deg", duration: 2.4, ease: "power2.inOut", clearProps: "--pp-step-a" }, 0)
+		.from(q(".pp-step-1-head .pp-subtitle-1"), { y: 24, opacity: 0, duration: .8 }, 0)
+		.from(q(".pp-step-1-text"), { y: 28, opacity: 0, duration: .9 }, .5)
+		.from(q(".pp-step-1-card"), { y: 70, opacity: 0, duration: 1, stagger: .18, clearProps: "transform,opacity,transition" }, .7)
+		.from(q(".pp-step-1-icon"), { scale: 0, rotation: -20, duration: .8, stagger: .18, ease: "back.out(2)" }, 1.1)
+		.from(q(".pp-step-1-num"), { scale: 0, opacity: 0, duration: .6, stagger: .18, ease: "back.out(2.4)" }, 1.3);
+}
+
+/*
+	blog-1 — in view: the sticker peels in from the top right and the splash from the left, the heading and the cards rise one by one, the pictures open upward, the button is last (the title is pp-title-print)
+*/
+function ppBlog1Intro() {
+
+	var area = document.querySelector(".pp-blog-1-area");
+	var grid = area && area.querySelector(".pp-blog-1-grid");
+	if (!grid || prefersReducedMotion()) return;
+
+	var q = function (selector) {
+		return area.querySelectorAll(selector);
+	};
+
+	// the cards have a css transition on everything: it is off while they move
+	gsap.set(q(".pp-blog-1-card"), { transition: "none" });
+
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: area, start: "top 60%", once: true } })
+		.from(q(".pp-blog-1-sticker"), { x: 120, y: -90, opacity: 0, duration: 1.3 }, 0)
+		.from(q(".pp-blog-1-splash"), { x: -160, y: 80, opacity: 0, duration: 1.3 }, .2)
+		.from(q(".pp-blog-1-dots"), { opacity: 0, duration: 1.2, clearProps: "opacity" }, .4)
+		.from(q(".pp-blog-1-head .pp-subtitle-1"), { y: 24, opacity: 0, duration: .8 }, 0)
+		.from(q(".pp-blog-1-card"), { y: 80, opacity: 0, duration: 1, stagger: .18, clearProps: "transform,opacity,transition" }, .5)
+		.from(q(".pp-blog-1-pic"), { clipPath: "inset(100% 0% 0% 0%)", duration: 1.1, stagger: .18, ease: "power2.inOut", clearProps: "clipPath" }, .8)
+		.from(q(".pp-blog-1-date"), { y: 20, opacity: 0, duration: .7, stagger: .18 }, 1)
+		.from(q(".pp-blog-1-foot"), { y: 30, opacity: 0, duration: .8 }, 1.5);
+}
+
+
+/*
+	cta-1 — in view: the colour splash grows out of its corner, the words and the button follow, the products grow up from the box edge last
+*/
+function ppCta1Intro() {
+
+	var box = document.querySelector(".pp-cta-1-box");
+	if (!box || prefersReducedMotion()) return;
+
+	var q = function (selector) {
+		return box.querySelectorAll(selector);
+	};
+
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: box, start: "top 80%", once: true } })
+		.from(q(".pp-cta-1-bg-waves"), { scale: 1.15, duration: 1.6 }, 0)
+		.from(q(".pp-cta-1-splash"), { scale: .3, opacity: 0, transformOrigin: "0% 0%", duration: 1.2, ease: "back.out(1.5)" }, .3)
+		.from(q(".pp-cta-1-title"), { y: 36, opacity: 0, duration: .9 }, .5)
+		.from(q(".pp-cta-1-text"), { y: 30, opacity: 0, duration: .9 }, .7)
+		.from(q(".pp-cta-1-btn"), { y: 30, opacity: 0, duration: .8 }, .9)
+		// grows from the box's bottom edge, so it never slides out below the box and gets cut by the footer
+		.from(q(".pp-cta-1-main"), { scale: .75, opacity: 0, transformOrigin: "50% 100%", duration: 1.3 }, .6);
+}
+
+
+
+
+
+
+
 
 
 /*
@@ -317,52 +549,121 @@ ppPortfolio1Drag();
 
 
 /*
-	testi-1 — the small faces switch the testimonial and the big photo
+	testi-1 — the small faces switch the testimonial and the big photo; it also goes to the next one by itself every 4s (paused on hover, off the screen and in a hidden tab)
 */
 function ppTesti1Switch() {
 
 	var links = document.querySelectorAll(".pp-testi-1-thumb");
 	if (!links.length) return;
 
+	var area = document.querySelector(".pp-testi-1-area");
 	var items = document.querySelectorAll(".pp-testi-1-item");
 	var photos = document.querySelectorAll(".pp-testi-1-photo-item");
 	var busy = false;
+	var timer = null;
+	var hovered = false;
+	var visible = false;
+
+	function goTo(id) {
+		if (busy) return;
+		busy = true;
+
+		// the half discs swell once
+		var left = document.querySelector(".pp-testi-1-left");
+		left.classList.remove("is-switch");
+		void left.offsetWidth;
+		left.classList.add("is-switch");
+		setTimeout(function () { left.classList.remove("is-switch"); }, 1100);
+
+		// the old text lifts away first (is-out), then the new one rises
+		items.forEach(function (item) {
+			var on = item.getAttribute("data-index") === id;
+			if (item.classList.contains("is-active")) {
+				item.classList.add("is-out");
+				setTimeout(function () { item.classList.remove("is-out"); }, 350);
+			}
+			item.classList.toggle("is-active", on);
+		});
+
+		photos.forEach(function (photo) {
+			photo.classList.toggle("is-active", photo.getAttribute("data-index") === id);
+		});
+
+		setTimeout(function () { busy = false; }, 1000);
+	}
+
+	function next() {
+		var list = Array.prototype.slice.call(items);
+		var at = list.findIndex(function (item) { return item.classList.contains("is-active"); });
+		goTo(list[(at + 1) % list.length].getAttribute("data-index"));
+	}
+
+	// runs only while the slider is on the screen, the tab is open and the mouse is not over it
+	function sync() {
+		clearInterval(timer);
+		timer = null;
+		if (visible && !hovered && !document.hidden && !prefersReducedMotion()) timer = setInterval(next, 4000);
+	}
 
 	links.forEach(function (link) {
 		link.addEventListener("click", function (e) {
 			e.preventDefault();
-			if (busy) return;
-			busy = true;
-
-			var id = link.getAttribute("data-goto");
-
-			// the half discs swell once
-			var left = document.querySelector(".pp-testi-1-left");
-			left.classList.remove("is-switch");
-			void left.offsetWidth;
-			left.classList.add("is-switch");
-			setTimeout(function () { left.classList.remove("is-switch"); }, 1100);
-
-			// the old text lifts away first (is-out), then the new one rises
-			items.forEach(function (item) {
-				var on = item.getAttribute("data-index") === id;
-				if (item.classList.contains("is-active")) {
-					item.classList.add("is-out");
-					setTimeout(function () { item.classList.remove("is-out"); }, 350);
-				}
-				item.classList.toggle("is-active", on);
-			});
-
-			photos.forEach(function (photo) {
-				photo.classList.toggle("is-active", photo.getAttribute("data-index") === id);
-			});
-
-			setTimeout(function () { busy = false; }, 1000);
+			goTo(link.getAttribute("data-goto"));
+			sync();
 		});
 	});
+
+	if (!area) return;
+
+	area.addEventListener("mouseenter", function () { hovered = true; sync(); });
+	area.addEventListener("mouseleave", function () { hovered = false; sync(); });
+	document.addEventListener("visibilitychange", sync);
+	new IntersectionObserver(function (entries) {
+		visible = entries[0].isIntersecting;
+		sync();
+	}, { threshold: .3 }).observe(area);
 }
 
 ppTesti1Switch();
+
+
+/*
+	sec-title-1 — a section title is letterpress-stamped on scroll: each word drops in with a wet ink blur, then the ink bar is rolled
+*/
+function ppTitlePrint() {
+
+	if (prefersReducedMotion()) return;
+
+	gsap.utils.toArray(".pp-title-print").forEach(function (title) {
+
+		var split = new SplitText(title, { type: "words", wordsClass: "pp-title-print-word" });
+		var bars = title.querySelectorAll(".has-line");
+
+		var tl = gsap.timeline({
+			scrollTrigger: { trigger: title, start: "top 88%", once: true },
+			// plain text comes back, so a resize re-wraps it
+			onComplete: function () {
+				split.revert();
+				gsap.set(bars, { clearProps: "--pp-ink" });
+			}
+		});
+
+		tl.from(split.words, {
+			scale: 1.2,
+			y: "-0.04em",
+			opacity: 0,
+			filter: "blur(7px)",
+			transformOrigin: "50% 60%",
+			duration: .8,
+			stagger: .1,
+			ease: "expo.out"
+		}, 0);
+
+		if (bars.length) tl.fromTo(bars, { "--pp-ink": 0 }, { "--pp-ink": 1, duration: .9, ease: "power2.inOut" }, ">-.4");
+	});
+}
+
+ppTitlePrint();
 
 
 /*
@@ -3431,6 +3732,15 @@ ttAbout2Stats();
 ttOffer2Intro();
 ttPackage2Fan();
 ttFaq2Art();
+ppFeature1Intro();
+ppService1Slider();
+ppAbout1Intro();
+ppChoose1Intro();
+ppPortfolio1Brush();
+ppStep1Intro();
+ppBlog1Intro();
+ppCta1Intro();
+ppService1BgDraw();
 ttAbout1Drift();
 ttAbout1Photos();
 ttAbout1Float();

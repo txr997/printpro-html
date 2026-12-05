@@ -213,6 +213,11 @@
             inset: 10px -10px -10px 10px;
             border: 1px solid #DCDDDE;
             pointer-events: none;
+            animation: pp-about-1-outline 2.6s ease-in-out infinite alternate;
+
+            @media (prefers-reduced-motion: reduce) {
+                animation: none;
+            }
         }
     }
 
@@ -412,7 +417,6 @@
         i {
             flex: none;
             font-size: 24px;
-            line-height: 1;
             color: var(--pp-clr-sd-1);
         }
 
@@ -447,9 +451,29 @@
         height: 52px;
         border: 2px solid #F7F4F0;
         border-radius: 50%;
+        transition: margin .4s cubic-bezier(.34, 1.56, .64, 1), transform .4s cubic-bezier(.34, 1.56, .64, 1);
 
         & + & {
             margin-left: -19px;
+        }
+
+        // rating hover: the faces fan out and hop one after another
+        @media (hover: hover) {
+            .pp-about-1-rating:hover & + & {
+                margin-left: -4px;
+            }
+
+            .pp-about-1-rating:hover & {
+                transform: translateY(-6px) scale(1.08);
+            }
+
+            .pp-about-1-rating:hover &:nth-child(2) {
+                transition-delay: .06s;
+            }
+
+            .pp-about-1-rating:hover &:nth-child(3) {
+                transition-delay: .12s;
+            }
         }
     }
 
@@ -487,6 +511,12 @@
         line-height: 20px;
         color: var(--pp-clr-p-1);
     }
+}
+
+// the outline of the 15+ card slides in and out of the card's corner
+@keyframes pp-about-1-outline {
+    from { transform: translate(0, 0); }
+    to { transform: translate(-10px, -10px); }
 }
 
 /*

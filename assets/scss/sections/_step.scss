@@ -43,6 +43,11 @@
         max-width: 100%;
         transform: translateX(-50%);
         pointer-events: none;
+
+        // drawn from the left tip round to the right one: a conic mask around the arc centre (50% 17.7%) opened by JS; the first 15deg is the left cap
+        --pp-step-a: 196deg;
+        -webkit-mask-image: conic-gradient(from 270deg at 50% 17.7%, #000 0deg 15deg, transparent 15deg calc(360deg - var(--pp-step-a)), #000 calc(360deg - var(--pp-step-a)));
+        mask-image: conic-gradient(from 270deg at 50% 17.7%, #000 0deg 15deg, transparent 15deg calc(360deg - var(--pp-step-a)), #000 calc(360deg - var(--pp-step-a)));
     }
 
     &-head {
@@ -165,6 +170,13 @@
         width: 140px;
         height: 140px;
 
+        // card hover: the icon hops and tilts once
+        @media (hover: hover) {
+            .pp-step-1-card:hover & {
+                animation: pp-step-1-hop .8s ease-in-out;
+            }
+        }
+
         @media #{$xl} {
             width: 120px;
             height: 120px;
@@ -234,6 +246,13 @@
         line-height: 1;
         color: var(--pp-clr-sd-1);
     }
+}
+
+@keyframes pp-step-1-hop {
+    0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+    30% { transform: translateY(-14px) rotate(-8deg) scale(1.12); }
+    60% { transform: translateY(0) rotate(6deg) scale(1.06); }
+    80% { transform: translateY(-5px) rotate(-3deg) scale(1.03); }
 }
 
 /*

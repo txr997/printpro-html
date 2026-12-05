@@ -29,13 +29,40 @@
     color: #fff;
     transition: var(--pp-cube-1);
 
+    overflow: hidden;
+
+    // hover: a halftone screen, the ink dots grow until they merge into solid colour (8px grid, 6px dots touch)
+    &::before {
+        --pp-ht: 0px;
+
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        border-radius: inherit;
+        background: var(--pp-btn-hover-bg);
+        mask-image: radial-gradient(circle at center, #000 var(--pp-ht), transparent calc(var(--pp-ht) + 0.6px));
+        mask-size: 8px 8px;
+        mask-repeat: repeat;
+        transition: --pp-ht 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .text {
+        position: relative;
+        z-index: 1;
+        transition: var(--pp-cube-1);
+    }
+
     .icon {
+        position: relative;
+        z-index: 1;
         display: flex;
         align-items: center;
         justify-content: center;
         flex: none;
         width: var(--pp-btn-disc);
         height: var(--pp-btn-disc);
+        overflow: hidden;
         border-radius: 50%;
         background: #fff;
         font-size: 16px;
@@ -43,22 +70,31 @@
         color: var(--pp-btn-bg);
         transition: var(--pp-cube-1);
 
-        i {
+        i,
+        svg {
             display: block;
-            transition: var(--pp-cube-1);
         }
     }
 
     &:hover {
-        background: var(--pp-btn-hover-bg);
         color: #fff;
+
+        &::before {
+            --pp-ht: 6px;
+        }
+
+        .text {
+            transform: translateX(-2px);
+        }
 
         .icon {
             background: var(--pp-clr-pr-1);
             color: #fff;
 
-            i {
-                transform: translateX(3px);
+            // the arrow leaves to the right and comes back in from the left
+            i,
+            svg {
+                animation: pp-btn-arrow 0.6s cubic-bezier(0.65, 0, 0.35, 1);
             }
         }
     }
@@ -90,6 +126,29 @@
 
         padding-left: 22px;
         font-size: 15px;
+    }
+}
+
+@property --pp-ht {
+    syntax: "<length>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@keyframes pp-btn-arrow {
+    45% {
+        opacity: 0;
+        transform: translateX(150%);
+    }
+
+    46% {
+        opacity: 0;
+        transform: translateX(-150%);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
     }
 }
 
