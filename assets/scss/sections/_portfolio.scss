@@ -181,10 +181,10 @@
         }
     }
 
-    // full screen width, the first card lines up with the container, drag it
+    // full screen width, the first card lines up with the container, the last one stops 20px short of the screen edge, drag it
     &-scroll {
         margin: 0 calc((100% - 100vw) / 2);
-        padding: 0 calc((100vw - 100%) / 2);
+        padding: 0 20px 0 calc((100vw - 100%) / 2);
         overflow: auto hidden;
         cursor: grab;
         scrollbar-width: none;
