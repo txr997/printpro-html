@@ -1,0 +1,456 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-why-1-start
+    1920 x 885: heading, 3 points and a button on the left; on the right a 769 x 764 collage (arched photo, 3 cards) drawn at design size and scaled by --pp-why-s
+*/
+.pp-why-1 {
+    &-area {
+        --pp-why-s: 1;
+
+        position: relative;
+        padding: 121px 0 0;
+        overflow: hidden;
+        background: #fff;
+
+        @media #{$xxl} {
+            --pp-why-s: 0.82;
+
+            padding-top: 110px;
+        }
+
+        @media #{$xl} {
+            --pp-why-s: 0.66;
+
+            padding-top: 100px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            padding: 90px 0;
+        }
+
+        @media #{$lg} {
+            --pp-why-s: 0.85;
+        }
+
+        @media #{$md} {
+            --pp-why-s: 0.9;
+
+            padding: 80px 0;
+        }
+
+        @media #{$sm} {
+            --pp-why-s: 0.7;
+
+            padding: 80px 0;
+        }
+
+        @media #{$xs} {
+            --pp-why-s: 0.38;
+
+            padding: 60px 0;
+        }
+
+        @media (min-width: 361px) and (max-width: 575px) {
+            --pp-why-s: 0.44;
+        }
+
+        @media (min-width: 400px) and (max-width: 575px) {
+            --pp-why-s: 0.5;
+        }
+
+        @media (min-width: 440px) and (max-width: 575px) {
+            --pp-why-s: 0.56;
+        }
+
+        @media (min-width: 500px) and (max-width: 575px) {
+            --pp-why-s: 0.66;
+        }
+    }
+
+    // the swoosh, 1464 x 885 of the design, pinned to the right edge; the line draws itself (main.js)
+    &-bg {
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: 0;
+        width: 1464px;
+        height: 885px;
+        pointer-events: none;
+
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    &-row {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+
+        @media #{$lg,$md,$sm,$xs} {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 64px;
+        }
+
+        @media #{$xs} {
+            gap: 48px;
+        }
+    }
+
+    &-content {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: none;
+        width: 552px;
+
+        .pp-subtitle-1 {
+            margin-bottom: 14px;
+            background: var(--pp-clr-bg-3);
+        }
+
+        @media #{$xxl} {
+            width: 540px;
+        }
+
+        @media #{$xl} {
+            width: 490px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            width: 100%;
+            max-width: 620px;
+        }
+    }
+
+    &-title {
+        margin-bottom: 20px;
+
+        // the blue bar behind the middle words
+        .has-line {
+            position: relative;
+            z-index: 0;
+            display: inline-block;
+            color: var(--pp-clr-sd-1);
+
+            &::before {
+                content: "";
+                position: absolute;
+                right: 0;
+                bottom: 3px;
+                left: 0;
+                z-index: -1;
+                height: 0.3333em;
+                border-radius: 40px;
+                background: rgb(5 107 207 / 24%);
+            }
+        }
+    }
+
+    &-text {
+        margin: 0 0 32px;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+
+        @media #{$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    &-list {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        margin: 0 0 32px;
+        padding: 0;
+        list-style: none;
+    }
+
+    &-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 20px;
+
+        @media #{$xs} {
+            gap: 16px;
+        }
+    }
+
+    // arched top, a blue line under it
+    &-item-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex: none;
+        box-sizing: border-box;
+        width: 84px;
+        height: 84px;
+        border-bottom: 1px solid var(--pp-clr-sd-2);
+        border-radius: 100px 100px 0 0;
+        background: linear-gradient(0deg, #EEF3F9, #fff);
+
+        @media #{$xs} {
+            width: 68px;
+            height: 68px;
+        }
+    }
+
+    &-item-icon-img {
+        width: 60px;
+        height: 60px;
+
+        @media #{$xs} {
+            width: 48px;
+            height: 48px;
+        }
+    }
+
+    &-item-info {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    &-item-title {
+        margin: 0;
+        font-family: var(--pp-font-2);
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 28px;
+        color: var(--pp-clr-h-1);
+
+        @media #{$xs} {
+            font-size: 20px;
+        }
+    }
+
+    &-item-text {
+        margin: 0;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+
+        @media #{$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    // the collage keeps its 769 x 764 and is scaled; the box takes the scaled size
+    &-art {
+        position: relative;
+        flex: none;
+        width: calc(769px * var(--pp-why-s));
+        height: calc(764px * var(--pp-why-s));
+
+        @media #{$lg,$md,$sm,$xs} {
+            margin: 0 auto;
+        }
+    }
+
+    &-art-in {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 769px;
+        height: 764px;
+        transform: scale(var(--pp-why-s));
+        transform-origin: 0 0;
+    }
+
+    // 492 x 754 with a round top; the thin frame sits 10px up and left of it
+    &-photo {
+        position: absolute;
+        top: 10px;
+        left: 129px;
+        width: 492px;
+        height: 754px;
+        border-radius: 1000px 1000px 0 0;
+    }
+
+    &-frame {
+        position: absolute;
+        top: 0;
+        left: 119px;
+        z-index: 1;
+        box-sizing: border-box;
+        width: 492px;
+        height: 754px;
+        border: 1px solid var(--pp-clr-bd-1);
+        border-radius: 1000px 1000px 0 0;
+        pointer-events: none;
+    }
+
+    &-bag {
+        position: absolute;
+        top: 410px;
+        left: 0;
+        z-index: 2;
+        width: 206px;
+        height: 275px;
+        border-radius: 8px;
+    }
+
+    &-stat {
+        position: absolute;
+        top: 90px;
+        left: 555px;
+        z-index: 2;
+        box-sizing: border-box;
+        width: 200px;
+        height: 214px;
+        padding: 16px;
+        border-radius: 8px;
+        background: #fff;
+        box-shadow: 0 0 16px rgb(0 0 0 / 10%);
+    }
+
+    &-stat-icon {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 56px;
+        height: 56px;
+        border-radius: 4px;
+        background: var(--pp-clr-bg-1);
+    }
+
+    &-stat-icon-img {
+        width: 40px;
+        height: 40px;
+    }
+
+    &-stat-num {
+        position: absolute;
+        top: 26px;
+        left: 90px;
+        font-family: var(--pp-font-2);
+        font-size: 32px;
+        font-weight: 700;
+        line-height: 36px;
+        letter-spacing: -0.02em;
+        color: var(--pp-clr-h-1);
+
+        .plus {
+            color: var(--pp-clr-pr-1);
+        }
+    }
+
+    &-stat-title {
+        position: absolute;
+        top: 112px;
+        left: 16px;
+        margin: 0;
+        font-family: var(--pp-font-2);
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 28px;
+        color: var(--pp-clr-h-1);
+    }
+
+    &-stat-text {
+        position: absolute;
+        top: 146px;
+        left: 16px;
+        width: 168px;
+        margin: 0;
+        font-family: var(--pp-font-1);
+        font-size: 15px;
+        line-height: 24px;
+        color: var(--pp-clr-p-1);
+    }
+
+    // the dark editor card: the ui sketch on the left, the product on a cream tile on the right
+    &-editor {
+        position: absolute;
+        top: 510px;
+        left: 373px;
+        z-index: 2;
+        display: flex;
+        gap: 20px;
+        box-sizing: border-box;
+        width: 396px;
+        height: 228px;
+        padding: 16px 16px 16px 20px;
+        border-radius: 8px;
+        background: var(--pp-clr-h-1);
+    }
+
+    // the sketch is 178 wide, 3px out to the left of the 175 column
+    &-editor-ui {
+        flex: none;
+        width: 178px;
+        height: 169px;
+        margin: 14px 0 0 -3px;
+    }
+
+    &-editor-shirt {
+        flex: none;
+        box-sizing: border-box;
+        width: 165px;
+        height: 196px;
+        padding: 4px 16px;
+        border-radius: 6px;
+        background: var(--pp-clr-bg-2);
+    }
+}
+
+// from main.js once the cards are in: the individual translate runs on the compositor and never fights the gsap transform
+.pp-why-1-art.is-float {
+    .pp-why-1-bag,
+    .pp-why-1-stat,
+    .pp-why-1-editor {
+        will-change: translate;
+        animation: pp-why-1-float var(--pp-why-fd) ease-in-out var(--pp-why-fl) infinite alternate;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
+    .pp-why-1-bag {
+        --pp-why-fd: 3.4s;
+        --pp-why-fl: -1s;
+        --pp-why-fx: 8px;
+        --pp-why-fy: -18px;
+    }
+
+    .pp-why-1-stat {
+        --pp-why-fd: 3s;
+        --pp-why-fl: -2.4s;
+        --pp-why-fx: -7px;
+        --pp-why-fy: 16px;
+    }
+
+    .pp-why-1-editor {
+        --pp-why-fd: 3.9s;
+        --pp-why-fl: -0.4s;
+        --pp-why-fx: 7px;
+        --pp-why-fy: -17px;
+    }
+}
+
+@keyframes pp-why-1-float {
+    to {
+        translate: var(--pp-why-fx) var(--pp-why-fy);
+    }
+}
+
+/*
+    pp-why-1-end
+*/

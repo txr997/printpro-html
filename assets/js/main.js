@@ -328,6 +328,60 @@ function ppChoose1Intro() {
 }
 
 /*
+	price-1 — in view: the text and button rise, the t-shirt slides up, the cards rise one by one, the splash slides out from behind the cards (the title is pp-title-print)
+*/
+function ppPrice1Intro() {
+
+	var area = document.querySelector(".pp-price-1-area");
+	var wrap = area && area.querySelector(".pp-price-1-wrap");
+	if (!wrap || prefersReducedMotion()) return;
+
+	var q = function (selector) {
+		return area.querySelectorAll(selector);
+	};
+
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: wrap, start: "top 70%", once: true } })
+		.from(q(".pp-price-1-content .pp-subtitle-1"), { y: 24, opacity: 0, duration: .8 }, 0)
+		.from(q(".pp-price-1-text"), { y: 28, opacity: 0, duration: .9 }, .5)
+		.from(q(".pp-price-1-content .pp-pr-btn-1"), { y: 26, opacity: 0, duration: .8 }, .8)
+		.from(q(".pp-price-1-art"), { y: 80, opacity: 0, duration: 1.1 }, .7)
+		.from(q(".pp-price-1-card"), { y: 70, opacity: 0, duration: 1, stagger: .2 }, .3)
+		.from(q(".pp-price-1-splash"), { x: -220, y: 140, opacity: 0, scale: .7, duration: 1.3, ease: "power3.out" }, 1);
+}
+
+/*
+	why-1 — in view: the swoosh draws itself, the text and the points rise, the photo opens upward, the cards slide in from their sides, then float in css (the title is pp-title-print)
+*/
+function ppWhy1Intro() {
+
+	var area = document.querySelector(".pp-why-1-area");
+	var row = area && area.querySelector(".pp-why-1-row");
+	if (!row || prefersReducedMotion()) return;
+
+	var q = function (selector) {
+		return area.querySelectorAll(selector);
+	};
+
+	var path = area.querySelector(".pp-why-1-bg-path");
+	var len = path.getTotalLength();
+	gsap.fromTo(path,
+		{ strokeDasharray: len, strokeDashoffset: -len },
+		{ strokeDashoffset: 0, duration: 3.2, ease: "power2.inOut", clearProps: "strokeDasharray,strokeDashoffset", scrollTrigger: { trigger: row, start: "top 75%", once: true } }
+	);
+
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: row, start: "top 75%", once: true }, onComplete: function () { area.querySelector(".pp-why-1-art").classList.add("is-float"); } })
+		.from(q(".pp-why-1-content .pp-subtitle-1"), { y: 24, opacity: 0, duration: .8 }, 0)
+		.from(q(".pp-why-1-text"), { y: 28, opacity: 0, duration: .9 }, .5)
+		.from(q(".pp-why-1-item"), { y: 36, opacity: 0, duration: .8, stagger: .15 }, .8)
+		.from(q(".pp-why-1-btn"), { y: 26, opacity: 0, duration: .8 }, 1.3)
+		.from(q(".pp-why-1-photo"), { clipPath: "inset(100% 0% 0% 0%)", duration: 1.3, ease: "power2.inOut", clearProps: "clipPath" }, .2)
+		.from(q(".pp-why-1-frame"), { opacity: 0, duration: 1 }, .8)
+		.from(q(".pp-why-1-bag"), { x: -70, opacity: 0, duration: 1 }, 1)
+		.from(q(".pp-why-1-stat"), { y: 50, opacity: 0, duration: 1 }, 1.2)
+		.from(q(".pp-why-1-editor"), { x: 80, opacity: 0, duration: 1 }, 1.4);
+}
+
+/*
 	portfolio-1 — in view: the brush is painted on left to right, its blurred shadow fades up under it
 */
 function ppPortfolio1Brush() {
@@ -459,20 +513,49 @@ function ppChoose1Tabs() {
 	var panels = document.querySelectorAll(".pp-choose-1-panel");
 	if (!tabs.length) return;
 
-	tabs.forEach(function (tab) {
+	var index = 0;
+	var timer = null;
+	var visible = false;
+
+	function show(i) {
+		index = i;
+		var id = tabs[i].getAttribute("data-tab");
+
+		tabs.forEach(function (other, n) {
+			other.classList.toggle("is-active", n === i);
+		});
+
+		panels.forEach(function (panel) {
+			panel.classList.toggle("is-active", panel.getAttribute("data-panel") === id);
+		});
+	}
+
+	// every 3s the next tab; a click restarts the 3s
+	function play() {
+		clearInterval(timer);
+		timer = null;
+		if (visible && !document.hidden && !prefersReducedMotion()) {
+			timer = setInterval(function () {
+				show((index + 1) % tabs.length);
+			}, 3000);
+		}
+	}
+
+	tabs.forEach(function (tab, i) {
 		tab.addEventListener("click", function (e) {
 			e.preventDefault();
-			var id = tab.getAttribute("data-tab");
-
-			tabs.forEach(function (other) {
-				other.classList.toggle("is-active", other === tab);
-			});
-
-			panels.forEach(function (panel) {
-				panel.classList.toggle("is-active", panel.getAttribute("data-panel") === id);
-			});
+			show(i);
+			play();
 		});
 	});
+
+	// runs only while the section is in view
+	new IntersectionObserver(function (entries) {
+		visible = entries[0].isIntersecting;
+		play();
+	}).observe(document.querySelector(".pp-choose-1-area"));
+
+	document.addEventListener("visibilitychange", play);
 }
 
 ppChoose1Tabs();
@@ -3736,6 +3819,8 @@ ppFeature1Intro();
 ppService1Slider();
 ppAbout1Intro();
 ppChoose1Intro();
+ppPrice1Intro();
+ppWhy1Intro();
 ppPortfolio1Brush();
 ppStep1Intro();
 ppBlog1Intro();

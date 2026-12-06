@@ -1,0 +1,440 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-price-1-start
+    1920 x 921: heading on the left, two cards (440, the dark one 44px taller, overlapping by 20) on the right, the t-shirt bottom left, the paint splash top right
+*/
+.pp-price-1 {
+    &-area {
+        position: relative;
+        padding: 120px 0;
+        overflow: hidden;
+        background: #EEF3F9;
+
+        @media #{$xxl} {
+            padding: 110px 0;
+        }
+
+        @media #{$xl} {
+            padding: 100px 0;
+        }
+
+        @media #{$lg} {
+            padding: 90px 0;
+        }
+
+        @media #{$md,$sm} {
+            padding: 80px 0;
+        }
+
+        @media #{$xs} {
+            padding: 60px 0;
+        }
+    }
+
+    // white petals bleeding off the left edge
+    &-shape {
+        position: absolute;
+        top: 705px;
+        left: -188px;
+        z-index: 0;
+        width: 398px;
+        height: 378px;
+        pointer-events: none;
+
+        @media #{$lg,$md,$sm,$xs} {
+            display: none;
+        }
+    }
+
+    &-wrap {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+
+        @media #{$xxl} {
+            gap: 40px;
+        }
+
+        @media #{$xl} {
+            gap: 32px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 48px;
+        }
+
+        @media #{$xs} {
+            gap: 40px;
+        }
+    }
+
+    // 22px under the top of the taller card
+    &-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        flex: none;
+        width: 418px;
+        padding-top: 22px;
+
+        .pp-subtitle-1 {
+            margin-bottom: 14px;
+            background: var(--pp-clr-bg-3);
+        }
+
+        @media #{$xxl} {
+            width: 400px;
+        }
+
+        @media #{$xl} {
+            width: 380px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            width: 100%;
+            max-width: 480px;
+            padding-top: 0;
+        }
+    }
+
+    &-title {
+        margin-bottom: 20px;
+
+        .has-line {
+            position: relative;
+            z-index: 0;
+            display: inline-block;
+            color: var(--pp-clr-sd-1);
+
+            &::before {
+                content: "";
+                position: absolute;
+                right: 0;
+                bottom: 3px;
+                left: 0;
+                z-index: -1;
+                height: 0.3333em;
+                border-radius: 40px;
+                background: rgb(5 107 207 / 24%);
+            }
+        }
+    }
+
+    &-text {
+        margin: 0 0 32px;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+
+        @media #{$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    // 399 x 431 at x 260 of the 1920, its foot runs past the section end
+    &-art {
+        position: absolute;
+        top: 449px;
+        left: 0;
+        z-index: 1;
+        width: 399px;
+        height: 431px;
+        pointer-events: none;
+
+        @media #{$xl} {
+            width: 340px;
+            height: 367px;
+            top: 440px;
+        }
+
+        @media #{$lg,$md} {
+            top: 0;
+            right: 0;
+            left: auto;
+            width: 280px;
+            height: 302px;
+        }
+
+        @media #{$md} {
+            width: 220px;
+            height: 238px;
+        }
+
+        @media #{$sm,$xs} {
+            position: relative;
+            top: auto;
+            order: 3;
+            width: 260px;
+            height: 281px;
+            margin: 0 auto;
+        }
+
+        @media #{$xs} {
+            width: 220px;
+            height: 238px;
+        }
+    }
+
+    &-cards {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        flex: 0 1 860px;
+        min-width: 0;
+
+        @media #{$lg,$md,$sm,$xs} {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            flex: none;
+        }
+
+        @media #{$sm,$xs} {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &-card {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 440px;
+        padding: 44px;
+        background: #fff;
+
+        &:is(.is-dark) {
+            z-index: 1;
+            margin-left: -20px;
+            background: var(--pp-clr-h-1);
+        }
+
+        @media #{$xl} {
+            padding: 32px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            max-width: none;
+            padding: 32px;
+
+            &:is(.is-dark) {
+                margin-left: 0;
+            }
+        }
+
+        @media #{$sm} {
+            padding: 28px;
+        }
+
+        @media #{$xs} {
+            padding: 24px;
+        }
+    }
+
+    &-card-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        width: 80px;
+        height: 80px;
+        margin-bottom: 20px;
+        padding: 16px;
+        border-radius: 50%;
+        background: var(--pp-clr-bg-3);
+
+        .is-dark & {
+            box-shadow: inset 0 0 8px rgb(0 0 0 / 25%);
+        }
+
+        @media #{$xs} {
+            width: 68px;
+            height: 68px;
+            padding: 12px;
+        }
+    }
+
+    &-card-icon-img {
+        width: 48px;
+        height: 48px;
+    }
+
+    &-card-name {
+        margin: 0 0 20px;
+        font-family: var(--pp-font-2);
+        font-size: 22px;
+        font-weight: 500;
+        line-height: 28px;
+        color: var(--pp-clr-h-1);
+
+        .is-dark & {
+            color: #fff;
+        }
+
+        @media #{$xs} {
+            font-size: 20px;
+        }
+    }
+
+    &-card-price {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        padding-bottom: 30px;
+        margin-bottom: 30px;
+        border-bottom: 1px solid rgb(13 17 32 / 16%);
+
+        .amount {
+            font-family: var(--pp-font-2);
+            font-size: 56px;
+            font-weight: 500;
+            line-height: 60px;
+            letter-spacing: -0.02em;
+            color: var(--pp-clr-h-1);
+
+            @media #{$xl,$lg,$md} {
+                font-size: 48px;
+                line-height: 52px;
+            }
+
+            @media #{$xs} {
+                font-size: 44px;
+                line-height: 48px;
+            }
+        }
+
+        .unit {
+            font-family: var(--pp-font-1);
+            font-size: 16px;
+            line-height: 24px;
+            color: var(--pp-clr-h-1);
+            opacity: 0.8;
+        }
+
+        .is-dark & {
+            border-bottom-color: rgb(255 255 255 / 16%);
+
+            .amount {
+                color: var(--pp-clr-pr-1);
+            }
+
+            .unit {
+                color: #fff;
+            }
+        }
+    }
+
+    &-card-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin: 0 0 28px;
+        padding: 0;
+        list-style: none;
+    }
+
+    &-card-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: rgb(13 17 32 / 80%);
+
+        i {
+            flex: none;
+            font-size: 18px;
+            line-height: 1;
+            color: var(--pp-clr-pr-1);
+        }
+
+        .is-dark & {
+            color: rgb(255 255 255 / 80%);
+        }
+
+        @media #{$xs} {
+            font-size: 16px;
+        }
+    }
+
+    &-card-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 48px;
+        background: var(--pp-clr-h-1);
+        font-family: var(--pp-font-2);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 24px;
+        color: #fff;
+        transition: var(--pp-cube-1);
+
+        &:hover {
+            background: var(--pp-clr-pr-1);
+            color: #fff;
+        }
+
+        .is-dark & {
+            background: var(--pp-clr-bg-3);
+            color: var(--pp-clr-h-1);
+
+            &:hover {
+                background: var(--pp-clr-pr-1);
+                color: #fff;
+            }
+        }
+    }
+
+    // 321 x 401, 51px over the top edge, 72px off the right of the 1920
+    &-splash {
+        position: absolute;
+        top: -171px;
+        right: -188px;
+        z-index: 1;
+        width: 321px;
+        height: 401px;
+        pointer-events: none;
+
+        @media #{$xxl} {
+            right: -120px;
+            width: 280px;
+            height: 350px;
+        }
+
+        @media #{$xl} {
+            right: -72px;
+            width: 220px;
+            height: 275px;
+        }
+
+        @media #{$lg,$md} {
+            display: none;
+        }
+
+        @media #{$sm} {
+            top: -80px;
+            right: -12px;
+            width: 120px;
+            height: 150px;
+        }
+
+        @media #{$xs} {
+            display: none;
+        }
+    }
+}
+
+/*
+    pp-price-1-end
+*/
