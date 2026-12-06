@@ -407,6 +407,218 @@
 
 
 /*
+    pp-header-2-start
+    1920 x 92: no card, laid over the hero; logo left, links in the middle, tools and the cyan button right
+*/
+.pp-header-2 {
+    &-area {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 4;
+        transition: 400ms ease-in-out;
+    }
+
+    &-wrap {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        height: 92px;
+        padding: 0 28px;
+
+        // the links are gone below 1200: logo and tools only
+        @media #{$lg,$md,$sm,$xs} {
+            display: flex;
+            justify-content: space-between;
+            height: 80px;
+            padding: 0 24px;
+        }
+
+        @media #{$xs} {
+            height: 68px;
+            padding: 0 16px;
+        }
+    }
+
+    &-logo-elm {
+        display: block;
+        justify-self: start;
+    }
+
+    &-logo-img {
+        width: 193px;
+        height: 52px;
+
+        @media #{$xl} {
+            width: 160px;
+            height: 43px;
+        }
+
+        @media #{$lg,$md,$sm} {
+            width: 148px;
+            height: 40px;
+        }
+
+        @media #{$xs} {
+            width: 120px;
+            height: 32px;
+        }
+    }
+
+    &-right {
+        display: flex;
+        align-items: center;
+        justify-self: end;
+        gap: 33px;
+
+        @media #{$xl} {
+            gap: 20px;
+        }
+
+        @media #{$xs} {
+            gap: 14px;
+        }
+    }
+
+    &-tools {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+
+        @media #{$xl} {
+            gap: 24px;
+        }
+
+        // the search is the icon only from here down
+        @media #{$xl,$lg,$md,$sm,$xs} {
+            .pp-search-btn-1 .text {
+                display: none;
+            }
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            gap: 22px;
+        }
+    }
+
+    // the bag with the blue count
+    &-cart {
+        position: relative;
+        display: block;
+        width: 35px;
+        height: 31px;
+        color: var(--pp-clr-h-1);
+        transition: var(--pp-cube-1);
+
+        .icon {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+        }
+
+        .count {
+            position: absolute;
+            top: 0;
+            right: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 19px;
+            height: 19px;
+            border: 1px solid #fff;
+            border-radius: 50%;
+            background: var(--pp-clr-sd-1);
+            font-family: var(--pp-font-1);
+            font-size: 11px;
+            font-weight: 500;
+            line-height: 1;
+            color: #fff;
+        }
+
+        &:hover {
+            color: var(--pp-clr-sd-1);
+        }
+
+        @media #{$xs} {
+            width: 31px;
+        }
+    }
+
+    &-btn {
+        @media (max-width: 575px) {
+            display: none;
+        }
+    }
+
+    // the links: ink text, blue chevron, no pill
+    &-area .pp-main-navigation {
+        justify-self: center;
+
+        .navbar-nav {
+            gap: 68px;
+
+            @media #{$xxl} {
+                gap: 44px;
+            }
+
+            @media #{$xl} {
+                gap: 28px;
+            }
+
+            > li > a {
+                height: 24px;
+                padding: 0;
+                border: 0;
+                color: var(--pp-clr-h-1);
+            }
+
+            > li:hover > a {
+                color: #5347FF;
+            }
+
+            .menu-arrow {
+                color: var(--pp-clr-sd-1);
+            }
+
+            .dropdown-menu {
+                top: calc(100% + 28px);
+
+                &::before {
+                    top: -29px;
+                    height: 29px;
+                }
+
+                li a:hover {
+                    color: #5347FF;
+                }
+            }
+        }
+    }
+
+    // the search of this header: the label is the lighter ink
+    &-area .pp-search-btn-1 .text {
+        color: rgb(13 17 32 / 60%);
+    }
+
+    // scrolled: a white bar
+    &-area:is(.wa_sticky) {
+        background: rgb(255 255 255 / 92%);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 6px 24px rgb(13 17 32 / 8%);
+
+        .pp-header-2-wrap {
+            height: 72px;
+        }
+    }
+}
+
+/*
+    pp-header-2-end
+*/
+
+
+/*
     sticky-header-start
     wa-sticky-header (main-common.js): hides on the way down, comes back on the way up
 */

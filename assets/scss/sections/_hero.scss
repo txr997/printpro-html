@@ -356,3 +356,503 @@
 /*
     pp-hero-1-end
 */
+
+
+/*
+    pp-hero-2-start
+    1920 x 1151: text on the left, the press photo (926 x 898, drawn at --pp-hero2-s, pinned to the right edge) and a card of 3 points
+*/
+.pp-hero-2 {
+    &-area {
+        --pp-hero2-s: 1;
+
+        position: relative;
+        padding: 266px 0 82px;
+        overflow: hidden;
+        background: #fff;
+
+        @media #{$xxxl} {
+            --pp-hero2-s: 0.85;
+        }
+
+        @media #{$xxl} {
+            --pp-hero2-s: 0.66;
+
+            padding-top: 230px;
+        }
+
+        @media #{$xl} {
+            --pp-hero2-s: 0.56;
+
+            padding-top: 210px;
+        }
+
+        @media #{$lg} {
+            --pp-hero2-s: 0.75;
+
+            padding: 170px 0 70px;
+        }
+
+        @media #{$md} {
+            --pp-hero2-s: 0.7;
+
+            padding: 150px 0 60px;
+        }
+
+        @media #{$sm} {
+            --pp-hero2-s: 0.55;
+
+            padding: 140px 0 60px;
+        }
+
+        @media #{$xs} {
+            --pp-hero2-s: 0.36;
+
+            padding: 120px 0 50px;
+        }
+
+        @media (min-width: 400px) and (max-width: 575px) {
+            --pp-hero2-s: 0.42;
+        }
+
+        @media (min-width: 460px) and (max-width: 575px) {
+            --pp-hero2-s: 0.5;
+        }
+    }
+
+    // the gradient photo, cut off at the foot by the white wave
+    &-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-position: center top;
+        background-size: cover;
+        background-repeat: no-repeat;
+        pointer-events: none;
+    }
+
+    &-cut {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 0;
+        height: 206px;
+        pointer-events: none;
+
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    // the white wave over the top left, fading out downwards
+    &-top {
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 0;
+        width: 100%;
+        height: max(160px, 21.93vw);
+        pointer-events: none;
+
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+    }
+
+    // soft shapes: x is the design's, measured from the centre of the 1920
+    &-shape {
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+
+        &:is(.is-flower) {
+            top: 202px;
+            left: calc(50% - 777px);
+            width: 154px;
+            height: 146px;
+        }
+
+        &:is(.is-u) {
+            top: 244px;
+            left: calc(50% - 96px);
+            width: 125px;
+            height: 126px;
+        }
+
+        &:is(.is-at) {
+            top: 711px;
+            left: calc(50% - 298px);
+            width: 170px;
+            height: 148px;
+        }
+
+        // the white ribbon on the left edge
+        // the white ribbon on the left edge, drawn 471 x 326 and squeezed to 65% wide to match the design
+        &:is(.is-line) {
+            top: 723px;
+            left: 0;
+            width: 471px;
+            height: 326px;
+            transform: scaleX(0.65);
+            transform-origin: 0 0;
+        }
+
+        &:is(.is-down) {
+            bottom: 0;
+            left: calc(50% - 160px);
+            width: 600px;
+            height: 160px;
+
+            svg {
+                display: block;
+                width: 100%;
+                height: 100%;
+            }
+        }
+
+        @media #{$xxl,$xl} {
+            &:is(.is-u),
+            &:is(.is-at) {
+                display: none;
+            }
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            &:is(.is-flower),
+            &:is(.is-u),
+            &:is(.is-at),
+            &:is(.is-line) {
+                display: none;
+            }
+
+            &:is(.is-down) {
+                left: 50%;
+                width: 480px;
+                height: 128px;
+                margin-left: -240px;
+            }
+        }
+    }
+
+    &-content {
+        position: relative;
+        z-index: 3;
+        max-width: 630px;
+
+        @media #{$xxl} {
+            max-width: 540px;
+        }
+
+        @media #{$xl} {
+            max-width: 480px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            max-width: 100%;
+        }
+    }
+
+    &-subtitle {
+        display: block;
+        margin-bottom: 12px;
+        line-height: 24px;
+    }
+
+    // lines of 76 (a 72 box and 4 between), the first one sits 2px up
+    &-title {
+        margin: -2px 0 18px;
+        line-height: 1.1176;
+
+        @media (max-width: 360px) {
+            font-size: 30px;
+        }
+    }
+
+    &-row {
+        display: block;
+    }
+
+    // the middle line: the word, the 3 round pictures, the gradient word
+    &-line {
+        display: flex;
+        align-items: center;
+        gap: 0.0882em;
+        white-space: nowrap;
+    }
+
+    &-avatars {
+        display: flex;
+        flex: none;
+        filter: drop-shadow(0 0 7px rgb(0 0 0 / 25%));
+    }
+
+    &-avatar {
+        box-sizing: border-box;
+        width: 1.0588em;
+        height: 1.0588em;
+        border: 0.0588em solid #fff;
+        border-radius: 50%;
+        background-position: center;
+        background-repeat: no-repeat;
+        // 100% is cover on the square pictures, more crops in
+        background-size: var(--pp-av-z, 100%);
+
+        &:nth-child(1) {
+            --pp-av-z: 115%;
+        }
+
+        &:nth-child(2) {
+            --pp-av-z: 110%;
+        }
+
+        &:nth-child(3) {
+            --pp-av-z: 135%;
+        }
+
+        & + & {
+            margin-left: -0.5294em;
+        }
+    }
+
+    &-text {
+        max-width: 630px;
+        margin: 0 0 32px;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: rgb(13 17 32 / 80%);
+
+        @media #{$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    // the visual: the wrap takes the scaled size, the stage inside is always 926 x 898 and grows from its top right corner
+    &-visual-wrap {
+        position: absolute;
+        top: 88px;
+        right: 0;
+        z-index: 1;
+        width: calc(926px * var(--pp-hero2-s));
+        height: calc(898px * var(--pp-hero2-s));
+
+        // under the text, centred
+        @media #{$lg,$md,$sm,$xs} {
+            position: relative;
+            top: auto;
+            right: auto;
+            margin: 50px auto 0;
+        }
+
+        @media #{$xs} {
+            margin-top: 36px;
+        }
+    }
+
+    &-visual {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 926px;
+        height: 898px;
+        transform: scale(var(--pp-hero2-s));
+        transform-origin: 100% 0;
+    }
+
+    &-photo {
+        position: absolute;
+        inset: 0;
+    }
+
+    // the orange wave and its white line, on the right edge
+    &-wave {
+        position: absolute;
+        top: 481px;
+        left: 655px;
+        width: 271px;
+        height: 388px;
+        // the foot is cut where the gradient ends (y 945 of the 1920)
+        clip-path: inset(0 0 12px 0);
+    }
+
+    &-wave-line {
+        position: absolute;
+        top: 431px;
+        left: 623px;
+        width: 303px;
+        height: 438px;
+        clip-path: inset(0 0 12px 0);
+    }
+
+    &-splash {
+        position: absolute;
+        top: 416px;
+        left: -70px;
+        width: 203px;
+        height: 253px;
+        transform: rotate(-15deg);
+    }
+
+    // the card of points, 1400 x 180
+    &-feature {
+        position: relative;
+        z-index: 3;
+        box-sizing: border-box;
+        margin-top: 199px;
+        padding: 29px 33px;
+        border: 1px solid var(--pp-clr-bd-1);
+        border-radius: 16px;
+        background: #fff;
+
+        @media #{$xxl} {
+            margin-top: 150px;
+        }
+
+        @media #{$xl} {
+            margin-top: 120px;
+            padding: 29px 24px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            margin-top: 50px;
+            padding: 12px 24px;
+        }
+
+        @media #{$xs} {
+            margin-top: 36px;
+            padding: 8px 18px;
+            border-radius: 12px;
+        }
+    }
+
+    &-feature-row {
+        display: flex;
+        align-items: center;
+        gap: 36px;
+
+        @media #{$xl} {
+            gap: 20px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 0;
+        }
+    }
+
+    &-feature-item {
+        display: flex;
+        align-items: center;
+        flex: 1 1 0;
+        gap: 24px;
+        min-width: 0;
+
+        @media #{$xl} {
+            gap: 14px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            flex: none;
+            padding: 14px 0;
+        }
+
+        @media #{$xs} {
+            gap: 12px;
+            padding: 12px 0;
+        }
+    }
+
+    &-feature-line {
+        flex: none;
+        width: 1px;
+        height: 120px;
+        background: rgb(13 17 32 / 12%);
+
+        @media #{$lg,$md,$sm,$xs} {
+            width: 100%;
+            height: 1px;
+        }
+    }
+
+    // the blob and the icon on it, both centred
+    &-feature-icon {
+        position: relative;
+        flex: none;
+        width: 120px;
+        height: 109px;
+
+        @media #{$xl} {
+            width: 96px;
+            height: 87px;
+        }
+
+        @media #{$xs} {
+            width: 88px;
+            height: 80px;
+        }
+    }
+
+    &-feature-shape {
+        position: absolute;
+        inset: 0;
+    }
+
+    &-feature-icon-img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 56px;
+        height: 56px;
+        margin: -28px 0 0 -28px;
+
+        @media #{$xl,$xs} {
+            width: 44px;
+            height: 44px;
+            margin: -22px 0 0 -22px;
+        }
+    }
+
+    &-feature-info {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        min-width: 0;
+    }
+
+    &-feature-title {
+        margin: 0;
+        font-family: var(--pp-font-2);
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 28px;
+        color: var(--pp-clr-h-1);
+
+        @media #{$xs} {
+            font-size: 18px;
+        }
+    }
+
+    &-feature-text {
+        max-width: 252px;
+        margin: 0;
+        font-family: var(--pp-font-4);
+        font-size: 16px;
+        line-height: 24px;
+        color: var(--pp-clr-p-1);
+
+        @media #{$lg,$md,$sm,$xs} {
+            max-width: none;
+        }
+    }
+}
+
+/*
+    pp-hero-2-end
+*/

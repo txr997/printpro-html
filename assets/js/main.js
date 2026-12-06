@@ -71,6 +71,8 @@ var agHero3First = null;
 var agHero2Swiper = null;
 var ppHero1First = null;
 var ppHero1Floats = [];
+var ppHero2First = null;
+var ppHero2Floats = [];
 var ttHero1First = null;
 var ttHero1Floats = [];
 var ttHero2First = null;
@@ -166,6 +168,48 @@ function ppHero1Intro() {
 }
 
 ppHero1Intro();
+
+
+/*
+	hero-2 (printpro) — after the preloader: the bg and the shapes fade in, the photo opens from the left, the wave and the splash follow, then the words, the button and the card of points; the splash floats for ever
+*/
+function ppHero2Intro() {
+
+	var area = document.querySelector(".pp-hero-2-area");
+	if (!area || prefersReducedMotion()) return;
+
+	var q = function (selector) {
+		return area.querySelector(selector);
+	};
+
+	var btn = q(".pp-hero-2-btn");
+	var splash = q(".pp-hero-2-splash");
+
+	// the button has a css transition: it stays off while the button comes in
+	gsap.set(btn, { transition: "none" });
+
+	var tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+
+	tl.from(area.querySelectorAll(".pp-hero-2-bg, .pp-hero-2-top, .pp-hero-2-cut, .pp-hero-2-shape"), { opacity: 0, duration: 1.4, stagger: .1, ease: "power1.out" }, 0)
+		.from(q(".pp-hero-2-photo"), { clipPath: "inset(0 100% 0 0)", duration: 1.5, ease: "power3.inOut", clearProps: "clipPath" }, .1)
+		.from(q(".pp-hero-2-wave"), { x: 120, opacity: 0, duration: 1.1 }, .9)
+		.from(q(".pp-hero-2-wave-line"), { x: 120, opacity: 0, duration: 1.1 }, 1)
+		.from(splash, { scale: .4, opacity: 0, duration: 1.2, ease: "back.out(1.7)" }, 1.1)
+		.from(q(".pp-hero-2-subtitle"), { y: 24, opacity: 0, duration: .8 }, .3)
+		.from(q(".pp-hero-2-title"), { y: 50, opacity: 0, duration: 1 }, .4)
+		.from(area.querySelectorAll(".pp-hero-2-avatar"), { scale: 0, duration: .6, stagger: .12, ease: "back.out(2)" }, 1)
+		.from(q(".pp-hero-2-text"), { y: 30, opacity: 0, duration: .9 }, .9)
+		.from(btn, { y: 30, opacity: 0, duration: .9, clearProps: "opacity,transform,transition" }, 1.05)
+		.from(q(".pp-hero-2-feature"), { y: 60, opacity: 0, duration: 1 }, 1.2)
+		.from(area.querySelectorAll(".pp-hero-2-feature-item"), { y: 24, opacity: 0, duration: .8, stagger: .15 }, 1.5);
+
+	// the splash floats for ever (yPercent, so it never fights the pop-in)
+	ppHero2Floats.push(gsap.to(splash, { yPercent: -6, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true }));
+
+	ppHero2First = tl;
+}
+
+ppHero2Intro();
 
 
 /*
@@ -325,6 +369,44 @@ function ppChoose1Intro() {
 		.from(q(".pp-choose-1-list-item"), { x: -24, opacity: 0, duration: .7, stagger: .12 }, .9)
 		.from(q(".pp-choose-1-content .pp-pr-btn-1"), { y: 26, opacity: 0, duration: .8 }, 1.4)
 		.from(q(".pp-choose-1-logos"), { y: 30, opacity: 0, duration: .9 }, 1.2);
+}
+
+/*
+	cat-1 (printpro) — the card slider (4 in view from 1200px, arrows, loops back at the end); in view the shapes fade, the heading and the cards rise one by one (the title is pp-title-print)
+*/
+function ppCat1Slider() {
+
+	var area = document.querySelector(".pp-cat-1-area");
+	var slider = area && area.querySelector(".pp-cat-1-slider");
+	if (!slider) return;
+
+	new Swiper(slider, {
+		rewind: true,
+		slidesPerView: 1.2,
+		spaceBetween: 20,
+		speed: 700,
+		grabCursor: true,
+		navigation: { prevEl: area.querySelector(".pp-cat-1-arrow.is-prev"), nextEl: area.querySelector(".pp-cat-1-arrow.is-next") },
+		breakpoints: {
+			576: { slidesPerView: 2, spaceBetween: 20 },
+			768: { slidesPerView: 2, spaceBetween: 30 },
+			992: { slidesPerView: 3, spaceBetween: 30 },
+			1200: { slidesPerView: 4, spaceBetween: 50 }
+		}
+	});
+
+	if (prefersReducedMotion()) return;
+
+	var q = function (selector) {
+		return area.querySelectorAll(selector);
+	};
+
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: area, start: "top 70%", once: true } })
+		.from(q(".pp-cat-1-shape"), { scale: .6, opacity: 0, duration: 1.2, stagger: .2 }, 0)
+		.from(q(".pp-cat-1-head .pp-subtitle-2"), { y: 24, opacity: 0, duration: .8 }, 0)
+		.from(q(".pp-cat-1-desc"), { y: 28, opacity: 0, duration: .9 }, .5)
+		.from(q(".pp-cat-1-card"), { y: 70, opacity: 0, duration: 1, stagger: .15 }, .5)
+		.from(q(".pp-cat-1-arrow"), { scale: 0, opacity: 0, duration: .7, ease: "back.out(2)" }, 1.1);
 }
 
 /*
@@ -3597,6 +3679,10 @@ function afterPreloader() {
 	if (agHero2First) agHero2First.play();
 	if (agHero3First) agHero3First.play();
 	if (ppHero1First) ppHero1First.play();
+	if (ppHero2First) ppHero2First.play();
+	ppHero2Floats.forEach(function (tween) {
+		tween.play();
+	});
 	ppHero1Floats.forEach(function (tween) {
 		tween.play();
 	});
@@ -3821,6 +3907,7 @@ ppAbout1Intro();
 ppChoose1Intro();
 ppPrice1Intro();
 ppWhy1Intro();
+ppCat1Slider();
 ppPortfolio1Brush();
 ppStep1Intro();
 ppBlog1Intro();

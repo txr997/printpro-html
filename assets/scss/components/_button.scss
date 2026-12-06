@@ -439,3 +439,62 @@
 /*
     button-end
 */
+
+
+// home 2: the cyan pill of the header (44 high)
+.pp-cy-btn-1 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    height: 44px;
+    padding: 0 26px;
+    border-radius: 100px;
+    background: #21D3FD;
+    font-family: var(--pp-font-2);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: nowrap;
+    color: var(--pp-clr-h-1);
+    transition: var(--pp-cube-1);
+
+    &:hover {
+        background: #5347FF;
+        color: #fff;
+    }
+}
+
+
+// home 2: the violet to cyan pill of the hero (56 high); the gradient slides on hover
+.pp-gr-btn-1 {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    height: 56px;
+    padding: 0 26px;
+    border-radius: 100px;
+    background: var(--pp-grad-1);
+    background-size: 200% 100%;
+    background-position: 0 0;
+    font-family: var(--pp-font-2);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: nowrap;
+    color: #fff;
+    transition: background-position 0.5s ease, transform 0.4s ease;
+
+    &:hover {
+        background-position: 100% 0;
+        color: #fff;
+        transform: translateY(-2px);
+    }
+
+    @media #{$xs} {
+        height: 50px;
+        padding: 0 22px;
+        font-size: 15px;
+    }
+}

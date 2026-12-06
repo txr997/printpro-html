@@ -1,0 +1,337 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-cat-1-start
+    1920 x 892: centered heading, a row of round category cards (312, 50 apart) with a round arrow on each side; the card under the cursor gets the gradient ring and a play dot
+*/
+.pp-cat-1 {
+    &-area {
+        position: relative;
+        padding: 120px 0;
+        overflow: hidden;
+        background: #fff;
+
+        @media #{$xxl} {
+            padding: 110px 0;
+        }
+
+        @media #{$xl} {
+            padding: 100px 0;
+        }
+
+        @media #{$lg} {
+            padding: 90px 0;
+        }
+
+        @media #{$md,$sm} {
+            padding: 80px 0;
+        }
+
+        @media #{$xs} {
+            padding: 60px 0;
+        }
+    }
+
+    // the leaf (192 x 146) top left and the blob (127 x 98) top right
+    &-shape {
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+
+        &:is(.is-1) {
+            top: 57px;
+            left: calc(50% - 769px);
+            width: 192px;
+            height: 146px;
+        }
+
+        &:is(.is-2) {
+            top: 211px;
+            left: calc(50% + 494px);
+            width: 127px;
+            height: 98px;
+        }
+
+        @media #{$xxl,$xl} {
+            &:is(.is-1) {
+                top: 40px;
+                left: 2%;
+                width: 150px;
+                height: 114px;
+            }
+
+            &:is(.is-2) {
+                top: 170px;
+                right: 2%;
+                left: auto;
+                width: 100px;
+                height: 77px;
+            }
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            &:is(.is-1) {
+                top: 24px;
+                left: 12px;
+                width: 100px;
+                height: 76px;
+            }
+
+            &:is(.is-2) {
+                top: 80px;
+                right: 12px;
+                left: auto;
+                width: 70px;
+                height: 54px;
+            }
+        }
+    }
+
+    &-head {
+        position: relative;
+        z-index: 1;
+        max-width: 761px;
+        margin: 0 auto 48px;
+        text-align: center;
+
+        .pp-subtitle-2 {
+            display: block;
+            margin-bottom: 12px;
+            line-height: 24px;
+        }
+
+        @media #{$lg,$md,$sm} {
+            margin-bottom: 40px;
+        }
+
+        @media #{$xs} {
+            margin-bottom: 32px;
+        }
+    }
+
+    &-title {
+        margin-bottom: 20px;
+    }
+
+    &-desc {
+        margin: 0;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+
+        @media #{$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    &-wrap {
+        position: relative;
+        z-index: 1;
+    }
+
+    // the cards are 312 wide at 1920 (4 x 312 + 3 x 50 = the 1398 slider)
+    &-card {
+        display: block;
+        text-align: center;
+        color: inherit;
+    }
+
+    // the round frame: the pale ring, the photo 26px inside it, the pill over its foot
+    &-ring {
+        position: relative;
+        width: 100%;
+        max-width: 312px;
+        aspect-ratio: 1;
+        margin: 0 auto 36px;
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+        }
+
+        &::before {
+            border: 4px solid #E9F2FD;
+        }
+
+        // the gradient ring, a 4px band cut out of a disc; fades in on hover
+        &::after {
+            background: linear-gradient(150deg, #8F73FF 0%, #5347FF 38%, #21D3FD 100%);
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+            mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+            opacity: 0;
+            transition: var(--pp-cube-1);
+        }
+    }
+
+    &-photo {
+        position: absolute;
+        top: 8.3333%;
+        left: 8.3333%;
+        z-index: 1;
+        width: 83.3333%;
+        height: 83.3333%;
+        border-radius: 50%;
+        transition: filter 400ms ease;
+    }
+
+    // the white curve, dash and dot on the photo's right foot
+    &-arc {
+        position: absolute;
+        top: 8.3333%;
+        left: 8.3333%;
+        z-index: 2;
+        width: 83.3333%;
+        height: 83.3333%;
+        pointer-events: none;
+    }
+
+    &-play {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        z-index: 3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 68px;
+        height: 68px;
+        margin: -34px 0 0 -34px;
+        border-radius: 50%;
+        background: #fff;
+        opacity: 0;
+        transform: scale(0.6);
+        transition: 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    &-pill {
+        position: absolute;
+        bottom: -16px;
+        left: 50%;
+        z-index: 4;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        height: 44px;
+        padding: 0 21px;
+        border-radius: 80px;
+        background: #E9F2FD;
+        transform: translateX(-50%);
+        font-family: var(--pp-font-1);
+        font-size: 16px;
+        line-height: 24px;
+        white-space: nowrap;
+        color: var(--pp-clr-p-1);
+        transition: var(--pp-cube-1);
+
+        b {
+            font-weight: 500;
+            color: var(--pp-clr-h-1);
+            transition: var(--pp-cube-1);
+        }
+    }
+
+    &-name {
+        margin: 0 0 12px;
+        font-family: var(--pp-font-2);
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 28px;
+        color: var(--pp-clr-h-1);
+    }
+
+    &-text {
+        margin: 0;
+        font-family: var(--pp-font-1);
+        font-size: 16px;
+        line-height: 24px;
+        color: var(--pp-clr-p-1);
+    }
+
+    &-card:is(:hover, :focus-visible) {
+        .pp-cat-1-ring::after {
+            opacity: 1;
+        }
+
+        .pp-cat-1-photo {
+            filter: grayscale(1) brightness(0.78);
+        }
+
+        .pp-cat-1-play {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .pp-cat-1-pill {
+            background: var(--pp-grad-1);
+            color: #fff;
+
+            b {
+                color: #fff;
+            }
+        }
+    }
+
+    // 48px white disc, half over the first and last card
+    &-arrow {
+        position: absolute;
+        top: 148px;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 4px 20px rgb(13 17 32 / 10%);
+        color: var(--pp-clr-h-1);
+        transition: var(--pp-cube-1);
+
+        &:is(.is-prev) {
+            left: -25px;
+        }
+
+        &:is(.is-next) {
+            right: -25px;
+        }
+
+        &:hover {
+            background: var(--pp-clr-pr-1);
+            color: #fff;
+        }
+
+        // the ring is as wide as its card: the arrows sit at its middle
+        @media #{$xxl} {
+            top: 119px;
+        }
+
+        @media #{$xl} {
+            top: 97px;
+        }
+
+        @media #{$lg} {
+            top: 122px;
+        }
+
+        @media #{$md} {
+            top: 132px;
+        }
+
+        // touch: swipe
+        @media #{$sm,$xs} {
+            display: none;
+        }
+    }
+}
+
+/*
+    pp-cat-1-end
+*/

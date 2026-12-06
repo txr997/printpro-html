@@ -153,6 +153,50 @@
 }
 
 
+// home 2 hero title, Manrope semibold 68/72; has-grad is the violet to cyan word (bold)
+.pp-hero-title-2 {
+    font-family: var(--pp-font-2);
+    font-weight: 600;
+    font-size: 68px;
+    line-height: 1.0588;
+    letter-spacing: -0.02em;
+    color: var(--pp-clr-h-1);
+    margin-bottom: 0;
+
+    .has-grad {
+        font-weight: 700;
+        background: var(--pp-grad-1);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    @media #{$xxl} {
+        font-size: 56px;
+    }
+
+    @media #{$xl} {
+        font-size: 48px;
+    }
+
+    @media #{$lg} {
+        font-size: 56px;
+    }
+
+    @media #{$md} {
+        font-size: 50px;
+    }
+
+    @media #{$sm} {
+        font-size: 44px;
+    }
+
+    @media #{$xs} {
+        font-size: 34px;
+    }
+}
+
+
 // home 1 hero title, Manrope semibold 72/76; has-line is the word with the blue bar under it
 .pp-hero-title-1 {
     font-family: var(--pp-font-2);
