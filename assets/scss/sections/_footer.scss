@@ -1,5 +1,8 @@
 @use '../abstracts/variables' as *;
 
+// registered so the footer logo reveal can animate it
+@property --pp-ft-rv { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+
 
 /*
     pp-footer-1-start
@@ -378,4 +381,532 @@
 
 /*
     pp-footer-1-end
+*/
+
+
+/*
+    pp-footer-2-start
+    1920 x 873: dark footer under a 126 high wave, newsletter + 4 link columns (line at 519), then the 741 x 200 logo with its copyright and 4 social rows (448)
+*/
+.pp-footer-2 {
+    &-area {
+        --pp-ft-wave: 126px;
+        position: relative;
+        padding: calc(var(--pp-ft-wave) + 64px) 0 53px;
+        overflow: hidden;
+        background: #fff;
+
+        @media #{$xxl,$xl} {
+            --pp-ft-wave: 110px;
+        }
+
+        @media #{$lg} {
+            --pp-ft-wave: 90px;
+        }
+
+        @media #{$md} {
+            --pp-ft-wave: 72px;
+        }
+
+        @media #{$sm,$xs} {
+            --pp-ft-wave: 48px;
+        }
+
+        @media #{$xs} {
+            padding-bottom: 40px;
+        }
+    }
+
+    &-wave {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: var(--pp-ft-wave);
+        pointer-events: none;
+
+        svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+    }
+
+    // the dark body starts 1px under the wave top edge so no seam shows
+    &-bg {
+        position: absolute;
+        top: calc(var(--pp-ft-wave) - 1px);
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: #0D1120;
+        pointer-events: none;
+    }
+
+    // the printer photo at 20%, 561 high along the foot
+    &-photo {
+        position: absolute;
+        top: 186px;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background-position: center bottom;
+        background-repeat: no-repeat;
+        background-size: cover;
+
+        @media #{$md,$sm,$xs} {
+            top: 0;
+        }
+    }
+
+    &-top {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 40px;
+
+        @media #{$lg,$md,$sm,$xs} {
+            flex-direction: column;
+            gap: 48px;
+        }
+    }
+
+    &-news {
+        flex: none;
+        width: 431px;
+        max-width: 100%;
+
+        @media #{$xxl} {
+            width: 390px;
+        }
+
+        @media #{$xl} {
+            width: 340px;
+        }
+    }
+
+    &-news-title {
+        margin: 0 0 52px;
+        font-family: var(--pp-font-2);
+        font-weight: 500;
+        font-size: 32px;
+        line-height: 36px;
+        letter-spacing: 1px;
+        color: #fff;
+
+        @media #{$xl,$lg,$md,$sm,$xs} {
+            margin-bottom: 28px;
+        }
+
+        @media #{$xs} {
+            font-size: 28px;
+            line-height: 32px;
+        }
+    }
+
+    &-news-text {
+        margin: 0 0 20px;
+        font-size: 16px;
+        line-height: 24px;
+        color: rgb(255 255 255 / 80%);
+    }
+
+    // 431 x 52 pill, the button sits 8 from the right
+    &-form {
+        position: relative;
+        display: flex;
+        align-items: center;
+        height: 52px;
+        padding: 0 8px 0 24px;
+        border: 1px solid rgb(255 255 255 / 32%);
+        border-radius: 130px;
+        transition: var(--pp-cube-1);
+
+        &:focus-within {
+            border-color: rgb(255 255 255 / 64%);
+        }
+    }
+
+    &-input {
+        flex: 1;
+        min-width: 0;
+        height: 100%;
+        padding: 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        font-family: var(--pp-font-1);
+        font-size: 15px;
+        line-height: 24px;
+        color: #fff;
+
+        &::placeholder {
+            color: rgb(255 255 255 / 60%);
+            opacity: 1;
+        }
+    }
+
+    // 121 x 39, cyan to ink fill (the export has no visible stroke)
+    &-submit {
+        position: relative;
+        flex: none;
+        height: 39px;
+        padding: 0 24px;
+        border: 0;
+        border-radius: 100px;
+        background: linear-gradient(180deg, #21D3FD 0%, #050E16 100%);
+        font-family: var(--pp-font-2);
+        font-weight: 600;
+        font-size: 15px;
+        line-height: 24px;
+        color: #fff;
+        cursor: pointer;
+        transition: var(--pp-cube-1);
+
+        &:hover {
+            box-shadow: 0 0 18px rgb(33 211 253 / 45%);
+            transform: translateY(-1px);
+        }
+    }
+
+    // 4 columns 107 / 144 / 130 / 209, 80 apart
+    &-cols {
+        display: flex;
+        align-items: flex-start;
+        gap: 80px;
+
+        @media #{$xxl} {
+            gap: 60px;
+        }
+
+        @media #{$xl} {
+            gap: 40px;
+        }
+
+        @media #{$lg,$md} {
+            justify-content: space-between;
+            gap: 24px;
+            width: 100%;
+        }
+
+        @media #{$sm,$xs} {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 36px 24px;
+            width: 100%;
+        }
+    }
+
+    &-col {
+        @media #{$xs} {
+            &.is-contact {
+                grid-column: 1 / -1;
+            }
+        }
+    }
+
+    // gradient heading, 32 above the list
+    &-title {
+        margin: 0 0 32px;
+        font-family: var(--pp-font-2);
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 22px;
+
+        // the gradient text is as wide as the word
+        display: table;
+
+        @media #{$sm,$xs} {
+            margin-bottom: 20px;
+        }
+    }
+
+    &-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        a {
+            font-size: 18px;
+            line-height: 28px;
+            color: #fff;
+            white-space: nowrap;
+            transition: var(--pp-cube-1);
+
+            &:hover {
+                color: var(--pp-clr-pr-1);
+            }
+        }
+    }
+
+    &-info {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .label {
+            font-family: var(--pp-font-2);
+            font-weight: 500;
+            font-size: 14px;
+            line-height: 20px;
+            color: rgb(255 255 255 / 48%);
+        }
+
+        .value {
+            font-size: 18px;
+            line-height: 28px;
+            color: #fff;
+        }
+
+        a.value:hover {
+            color: var(--pp-clr-pr-1);
+        }
+    }
+
+    // the line at 519: 59 under the columns, the logo row 81 under it
+    &-down {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 40px;
+        margin-top: 59px;
+        padding-top: 81px;
+        border-top: 1px solid rgb(255 255 255 / 16%);
+
+        @media #{$xxl,$xl} {
+            margin-top: 52px;
+            padding-top: 64px;
+        }
+
+        @media #{$lg} {
+            margin-top: 48px;
+            padding-top: 56px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            flex-direction: column;
+            gap: 40px;
+            margin-top: 48px;
+            padding-top: 48px;
+        }
+
+        @media #{$xs} {
+            margin-top: 40px;
+            padding-top: 36px;
+        }
+    }
+
+    // logo 741 x 200, the copyright under it starts at the word (x 187)
+    &-brand {
+        flex: none;
+        width: 741px;
+        max-width: 100%;
+
+        @media #{$xxl} {
+            width: 620px;
+        }
+
+        @media #{$xl} {
+            width: 520px;
+        }
+
+        @media #{$lg} {
+            width: 470px;
+        }
+
+        @media #{$md,$sm} {
+            width: 520px;
+        }
+    }
+
+    &-logo {
+        position: relative;
+        display: block;
+        width: 100%;
+        aspect-ratio: 741 / 200;
+        // wow caches this animation name at init and restores it on scroll: printed top to bottom under a glowing cyan line
+        animation: pp-footer-2-logo-in 1.6s cubic-bezier(.45, .05, .25, 1) both;
+        clip-path: inset(0 0 calc(100% - var(--pp-ft-rv)) 0);
+
+        &.animated::after {
+            content: "";
+            position: absolute;
+            top: calc(var(--pp-ft-rv) - 3px);
+            right: 0;
+            left: 0;
+            height: 3px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, rgb(33 211 253 / 0%), #21D3FD 20%, #fff 50%, #21D3FD 80%, rgb(33 211 253 / 0%));
+            box-shadow: 0 0 16px 2px rgb(33 211 253 / 70%);
+            animation: pp-footer-2-logo-line 1.6s linear both;
+            pointer-events: none;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+            clip-path: none;
+
+            &::after {
+                display: none;
+            }
+        }
+    }
+
+    &-copy {
+        margin: -8px 0 0;
+        padding-left: 25.2%;
+        font-size: 18px;
+        line-height: 28px;
+        letter-spacing: 2px;
+        color: rgb(255 255 255 / 72%);
+
+        .name {
+            color: #21D3FD;
+        }
+
+        @media #{$xxl,$xl,$lg} {
+            font-size: 15px;
+            line-height: 24px;
+            letter-spacing: 1.5px;
+        }
+
+        @media #{$md,$sm} {
+            font-size: 16px;
+            letter-spacing: 1.5px;
+        }
+
+        // no indent here, so the text drops under the icon instead of overlapping it
+        @media #{$xs} {
+            margin-top: 12px;
+            padding-left: 0;
+            font-size: 14px;
+            line-height: 22px;
+            letter-spacing: 1px;
+        }
+    }
+
+    &-social {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        flex: none;
+        width: 448px;
+        max-width: 100%;
+
+        @media #{$xl} {
+            width: 380px;
+        }
+
+        @media #{$lg} {
+            width: 340px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            width: 100%;
+        }
+    }
+
+    &-soc {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 14px;
+        border-bottom: 1px solid rgb(255 255 255 / 24%);
+        transition: var(--pp-cube-1);
+
+        .text {
+            font-size: 20px;
+            line-height: 28px;
+            color: rgb(255 255 255 / 72%);
+            transition: var(--pp-cube-1);
+
+            @media #{$xs} {
+                font-size: 18px;
+            }
+        }
+
+        .arrow {
+            display: flex;
+            width: 24px;
+            height: 24px;
+            color: #fff;
+            transition: var(--pp-cube-1);
+
+            svg {
+                width: 100%;
+                height: 100%;
+            }
+
+            .l {
+                stroke: #fff;
+                opacity: 0.4;
+            }
+
+            .r {
+                stroke: currentcolor;
+            }
+        }
+
+        // Twitter is the lit row in the design; the others light up on hover
+        &:hover,
+        &.is-active {
+            border-bottom-color: var(--pp-clr-pr-1);
+
+            .text {
+                font-weight: 500;
+                color: #fff;
+            }
+
+            .arrow {
+                color: var(--pp-clr-pr-1);
+            }
+        }
+    }
+}
+
+@keyframes pp-footer-2-logo-in {
+    from {
+        --pp-ft-rv: 0%;
+    }
+
+    to {
+        --pp-ft-rv: 100%;
+    }
+}
+
+@keyframes pp-footer-2-logo-line {
+    0% {
+        opacity: 0;
+    }
+
+    10%,
+    85% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/*
+    pp-footer-2-end
 */

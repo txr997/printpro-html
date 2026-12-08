@@ -451,3 +451,259 @@
 /*
     pp-testi-1-end
 */
+
+
+/*
+    pp-testi-2-start
+    1920 x 1072: wavy colour bg, centered heading, 5 white cards in a 1400 grid (4 cols 556/272/276/272, gap 8): the first is 2 rows with a photo, the 2nd and 5th span 2 cols
+*/
+.pp-testi-2 {
+    &-area {
+        position: relative;
+        padding: 140px 0;
+        overflow: hidden;
+
+        @media #{$xxl} {
+            padding: 120px 0;
+        }
+
+        @media #{$xl} {
+            padding: 110px 0;
+        }
+
+        @media #{$lg} {
+            padding: 100px 0;
+        }
+
+        @media #{$md,$sm} {
+            padding: 90px 0;
+        }
+
+        @media #{$xs} {
+            padding: 70px 0;
+        }
+    }
+
+    // the png carries the wave cut, so it is stretched to the section
+    &-bg {
+        position: absolute;
+        inset: 0;
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        pointer-events: none;
+    }
+
+    // the faint loop 211 x 214 top right, the green burst 259 x 285 bottom left
+    &-shape {
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+        animation: pp-testi-2-float var(--pp-fd, 7s) ease-in-out infinite;
+
+        &.is-1 {
+            --pp-fd: 7s;
+            top: 7%;
+            right: 6.875%;
+            width: 211px;
+            height: 214px;
+        }
+
+        &.is-2 {
+            --pp-fd: 9s;
+            bottom: 2.7%;
+            left: 6.25%;
+            width: 259px;
+            height: 285px;
+            animation-delay: -3s;
+        }
+
+        @media #{$xxl} {
+            &.is-1 {
+                width: 170px;
+                height: 172px;
+            }
+
+            &.is-2 {
+                width: 210px;
+                height: 231px;
+            }
+        }
+
+        @media #{$xl,$lg} {
+            &.is-1 {
+                width: 130px;
+                height: 132px;
+            }
+
+            &.is-2 {
+                width: 160px;
+                height: 176px;
+            }
+        }
+
+        @media #{$md,$sm,$xs} {
+            display: none;
+        }
+    }
+
+    &-head {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        max-width: 661px;
+        margin: 0 auto 48px;
+        text-align: center;
+
+        @media #{$xs} {
+            margin-bottom: 32px;
+        }
+    }
+
+    &-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: 556fr 272fr 276fr 272fr;
+        gap: 8px;
+
+        @media #{$md,$sm} {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        @media #{$xs} {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+
+    &-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 46px;
+        padding: 32px;
+        border-radius: 12px;
+        background: #fff;
+
+        &.is-1 {
+            grid-row: span 2;
+            justify-content: flex-start;
+            padding-top: 40px;
+        }
+
+        &.is-2,
+        &.is-5 {
+            grid-column: span 2;
+        }
+
+        // the two narrow cards are 224 wide inside
+        &.is-3,
+        &.is-4 {
+            padding-inline: 24px;
+        }
+
+        @media #{$lg} {
+            padding: 24px;
+        }
+
+        @media #{$md,$sm} {
+            &.is-1,
+            &.is-2,
+            &.is-5 {
+                grid-column: 1 / -1;
+                grid-row: auto;
+            }
+        }
+
+        @media #{$xs} {
+            padding: 24px 20px;
+
+            &.is-1,
+            &.is-2,
+            &.is-5 {
+                grid-column: auto;
+                grid-row: auto;
+            }
+        }
+    }
+
+    // stars + quote, then the author 40 below
+    &-body {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin-bottom: -6px;
+    }
+
+    &-stars {
+        display: flex;
+        gap: 2px;
+        font-size: 16px;
+        line-height: 16px;
+        color: var(--pp-clr-pr-1);
+    }
+
+    &-text {
+        margin: 0;
+        font-family: var(--pp-font-2);
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 28px;
+        color: var(--pp-clr-h-1);
+
+        @media #{$xs} {
+            font-size: 17px;
+        }
+    }
+
+    &-author {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    &-avatar {
+        flex: none;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+    }
+
+    &-name {
+        margin: 0 0 2px;
+        font-family: var(--pp-font-2);
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 28px;
+        color: var(--pp-clr-h-1);
+    }
+
+    &-role {
+        display: block;
+        font-family: var(--pp-font-1);
+        font-size: 16px;
+        line-height: 24px;
+        color: #595A5B;
+        opacity: 0.68;
+    }
+
+    // 492 x 270 under the author
+    &-photo {
+        width: 100%;
+        aspect-ratio: 492 / 270;
+        border-radius: 10px;
+        margin-top: auto;
+    }
+}
+
+@keyframes pp-testi-2-float {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    50% { translate: 0 -14px; rotate: 4deg; }
+}
+
+/*
+    pp-testi-2-end
+*/

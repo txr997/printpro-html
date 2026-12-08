@@ -1,0 +1,424 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-discount-2-start
+    1920 x 918: gradient-bordered box 1460 x 650 (radius 32), title and button sit on its top line, a slider of 335 x 472 cards (4 in view, 20 apart), dots under it
+*/
+.pp-discount-2 {
+    &-area {
+        padding: 120px 0;
+
+        @media #{$xxl} {
+            padding: 110px 0;
+        }
+
+        @media #{$xl} {
+            padding: 100px 0;
+        }
+
+        @media #{$lg} {
+            padding: 90px 0;
+        }
+
+        @media #{$md,$sm} {
+            padding: 80px 0;
+        }
+
+        @media #{$xs} {
+            padding: 60px 0;
+        }
+    }
+
+    // the border is the gradient, painted under a white padding box
+    &-box {
+        position: relative;
+        margin: 28px -30px 0;
+        padding: 74px 30px 28px;
+        border: 2px solid transparent;
+        border-radius: 32px;
+        background: linear-gradient(#fff, #fff) padding-box, var(--pp-grad-1) border-box;
+
+        @media #{$xxl,$xl,$lg} {
+            margin-inline: 0;
+            padding-inline: 24px;
+        }
+
+        @media #{$md,$sm} {
+            margin-inline: 0;
+            padding: 72px 20px 28px;
+        }
+
+        @media #{$xs} {
+            margin-inline: 0;
+            padding: 24px 14px 24px;
+            border-radius: 24px;
+        }
+    }
+
+    // title and button on the line, each with a white pad that cuts it
+    &-head {
+        position: absolute;
+        top: -28px;
+        right: 60px;
+        left: 60px;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+
+        @media #{$xxl,$xl,$lg} {
+            right: 40px;
+            left: 40px;
+        }
+
+        @media #{$md,$sm} {
+            right: 24px;
+            left: 24px;
+        }
+
+        @media #{$xs} {
+            position: static;
+            flex-direction: column;
+            gap: 16px;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+    }
+
+    &-title-wrap,
+    &-btn-wrap {
+        padding: 0 16px;
+        background: #fff;
+
+        @media #{$xs} {
+            padding: 0;
+        }
+    }
+
+    &-title {
+        margin: 0;
+        white-space: nowrap;
+
+        @media #{$lg,$md} {
+            font-size: 40px;
+            line-height: 48px;
+        }
+
+        @media #{$sm} {
+            font-size: 32px;
+            line-height: 40px;
+        }
+
+        @media #{$xs} {
+            font-size: 30px;
+            line-height: 38px;
+            white-space: normal;
+        }
+    }
+
+    &-slider {
+        overflow: hidden;
+        // room for the hover shadow
+        margin: -12px;
+        padding: 12px;
+    }
+
+    &-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        height: 100%;
+        container-type: inline-size;
+        padding: 21px 2px 2px;
+        border: 1px solid #E5ECF4;
+        border-radius: 12px;
+        background: #EEF3F9;
+        transition: var(--pp-cube-1);
+
+        &:hover {
+            box-shadow: 0 8px 24px rgb(13 17 32 / 16%);
+        }
+    }
+
+    &-offer {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        z-index: 3;
+        padding: 8px 10px;
+        border-radius: 5.6px;
+        background: #FE6462;
+        font-family: var(--pp-font-4);
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 12px;
+        letter-spacing: 0.01em;
+        color: #fff;
+    }
+
+    // the three buttons appear on hover
+    &-actions {
+        position: absolute;
+        top: 16px;
+        right: 12px;
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        opacity: 0;
+        transform: translateX(10px);
+        transition: var(--pp-cube-1);
+
+        .pp-discount-2-card:hover & {
+            opacity: 1;
+            transform: none;
+        }
+
+        @media (hover: none) {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    &-action {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+        background: #fff;
+        font-size: 20px;
+        color: var(--pp-clr-h-1);
+        transition: var(--pp-cube-1);
+
+        &:hover {
+            background: var(--pp-clr-pr-1);
+            color: #fff;
+        }
+    }
+
+    &-thumb {
+        width: 257px;
+        max-width: 100%;
+        margin-inline: auto;
+        aspect-ratio: 1;
+    }
+
+    // 4 round counters over the lower edge of the photo; --u is 60px at the 335px card and shrinks with it
+    &-time {
+        --u: min(60px, 17.91cqw);
+        display: flex;
+        justify-content: center;
+        gap: calc(var(--u) * 0.1167);
+        margin: calc(-22px - var(--u) * 0.9167) 0 calc(var(--u) * -0.0833);
+        position: relative;
+        z-index: 2;
+    }
+
+    &-unit {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: var(--u);
+        height: var(--u);
+        border-radius: 50%;
+        background: linear-gradient(180deg, #fff 0%, #EEF3F9 100%);
+
+        b {
+            font-family: var(--pp-font-2);
+            font-size: calc(var(--u) * 0.3333);
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+            color: var(--pp-clr-sd-1);
+        }
+
+        span {
+            margin-top: calc(var(--u) * -0.0333);
+            font-family: var(--pp-font-1);
+            font-size: calc(var(--u) * 0.25);
+            line-height: 1.6;
+            letter-spacing: -0.02em;
+            color: #595A5B;
+            opacity: 0.8;
+        }
+    }
+
+    &-info {
+        width: 100%;
+        padding: 16px;
+        border-radius: 9px;
+        background: #fff;
+    }
+
+    &-meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 4px;
+    }
+
+    &-tag {
+        font-family: var(--pp-font-1);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 20px;
+        letter-spacing: 0.01em;
+        color: var(--pp-clr-sd-1);
+    }
+
+    &-rating {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        font-family: var(--pp-font-4);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 16px;
+        letter-spacing: 0.01em;
+        color: var(--pp-clr-p-2);
+
+        i {
+            font-size: 16px;
+            line-height: 1;
+            color: var(--pp-clr-ac-2);
+        }
+    }
+
+    // 2 lines tall, so the rows of all cards line up
+    &-name {
+        min-height: 56px;
+        margin: 0 0 20px;
+        font-family: var(--pp-font-2);
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 28px;
+        color: var(--pp-clr-h-1);
+
+        a {
+            color: inherit;
+            transition: var(--pp-cube-1);
+
+            &:hover {
+                color: var(--pp-clr-pr-1);
+            }
+        }
+    }
+
+    &-buy {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 10px 12px;
+    }
+
+    &-price {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+
+        .now {
+            font-family: var(--pp-font-1);
+            font-size: 20px;
+            font-weight: 500;
+            line-height: 1;
+            color: var(--pp-clr-h-1);
+        }
+
+        .old {
+            font-family: var(--pp-font-1);
+            font-size: 15px;
+            line-height: 1;
+            color: var(--pp-clr-p-2);
+        }
+    }
+
+    &-cart {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 36px;
+        padding: 0 14px;
+        border: 1px solid var(--pp-clr-pr-1);
+        border-radius: 8px;
+        font-family: var(--pp-font-2);
+        font-size: 15px;
+        font-weight: 600;
+        line-height: 1;
+        color: var(--pp-clr-pr-1);
+        transition: var(--pp-cube-1);
+
+        i {
+            font-size: 18px;
+            line-height: 1;
+        }
+
+        &:hover {
+            background: var(--pp-clr-pr-1);
+            color: #fff;
+        }
+
+        @media #{$xl} {
+            gap: 6px;
+            padding: 0 10px;
+            font-size: 14px;
+        }
+    }
+
+    // 6 dots, the active one is a 24px ring around the blue dot
+    &-dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        height: 24px;
+        margin-top: 48px;
+
+        @media #{$xs} {
+            margin-top: 28px;
+        }
+    }
+
+    &-dot {
+        position: relative;
+        flex: none;
+        width: 6px;
+        height: 6px;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: rgb(13 17 32 / 32%);
+        cursor: pointer;
+        transition: var(--pp-cube-1);
+
+        &.is-active {
+            width: 24px;
+            height: 24px;
+            border: 1px solid var(--pp-clr-sd-1);
+            background: transparent;
+
+            &::after {
+                content: "";
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--pp-clr-sd-1);
+                transform: translate(-50%, -50%);
+            }
+        }
+    }
+}
+
+/*
+    pp-discount-2-end
+*/

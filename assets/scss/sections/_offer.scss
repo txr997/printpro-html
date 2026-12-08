@@ -1,0 +1,230 @@
+@use 'sass:math';
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-offer-2-start
+    1920 x 453: two 684 x 348 cards (32 apart); the picture, the patch and the text scale with the card (cqw of 684)
+*/
+.pp-offer-2 {
+    &-area {
+        padding: 105px 0 0;
+        background: #fff;
+
+        @media #{$xs} {
+            padding-top: 60px;
+        }
+    }
+
+    &-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+
+        @media #{$lg,$md,$sm,$xs} {
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+    }
+
+    &-card {
+        --pp-of-bg: #97CFDA;
+        --pp-of-sub: #03748B;
+        --pp-of-btn: #41818D;
+        position: relative;
+        aspect-ratio: 684 / 348;
+        overflow: hidden;
+        border-radius: 16px;
+        background: var(--pp-of-bg);
+        container-type: inline-size;
+
+        &:is(.is-gold) {
+            --pp-of-bg: #D6BF6B;
+            --pp-of-sub: #fff;
+            --pp-of-btn: #917405;
+        }
+
+        @media #{$lg,$md,$sm} {
+            max-width: 684px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 575px) {
+            aspect-ratio: auto;
+            min-height: 420px;
+            border-radius: 12px;
+        }
+    }
+
+    // 792 x 396 over the card's right, 24 above its top; the gold one starts at the card top
+    &-img {
+        position: absolute;
+        top: percentage(math.div(-24, 348));
+        left: percentage(math.div(144, 684));
+        width: percentage(math.div(792, 684));
+        height: percentage(math.div(396, 348));
+        pointer-events: none;
+
+        .is-gold & {
+            top: 0;
+            left: percentage(math.div(128, 684));
+            width: percentage(math.div(696, 684));
+            height: 100%;
+        }
+
+        @media (max-width: 575px) {
+            top: auto;
+            bottom: 0;
+            left: 12%;
+            width: 120%;
+            height: auto;
+            aspect-ratio: 2 / 1;
+
+            .is-gold & {
+                top: auto;
+                left: 12%;
+                width: 120%;
+                height: auto;
+            }
+        }
+    }
+
+    // the card colour fades out over the picture's left edge (158 wide)
+    &-patch {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: percentage(math.div(128, 684));
+        width: percentage(math.div(158, 684));
+        background: linear-gradient(90deg, var(--pp-of-bg) 0%, transparent 100%);
+        pointer-events: none;
+
+        @media (max-width: 575px) {
+            display: none;
+        }
+    }
+
+    &-content {
+        position: absolute;
+        inset: 0 auto 0 7.31cqw;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 4.678cqw;
+
+        @media (max-width: 575px) {
+            inset: 32px auto auto 24px;
+            justify-content: flex-start;
+            gap: 24px;
+        }
+    }
+
+    &-head {
+        display: flex;
+        flex-direction: column;
+        gap: 0.877cqw;
+
+        @media (max-width: 575px) {
+            gap: 6px;
+        }
+    }
+
+    &-sub {
+        font-family: var(--pp-font-3);
+        font-size: 2.632cqw;
+        line-height: 2.924cqw;
+        color: var(--pp-of-sub);
+
+        @media (max-width: 575px) {
+            font-size: 16px;
+            line-height: 20px;
+        }
+    }
+
+    &-title {
+        margin: 0;
+        font-family: var(--pp-font-2);
+        font-size: 5.263cqw;
+        font-weight: 600;
+        line-height: 5.848cqw;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        color: var(--pp-clr-h-1);
+
+        @media (max-width: 575px) {
+            font-size: 28px;
+            line-height: 32px;
+        }
+    }
+
+    &-price {
+        display: flex;
+        align-items: center;
+        gap: 1.9cqw;
+        // 28 under the title, the content gap is 32
+        margin-top: -0.584cqw;
+        font-family: var(--pp-font-2);
+        font-weight: 500;
+        color: var(--pp-clr-h-1);
+
+        @media (max-width: 575px) {
+            gap: 10px;
+            margin-top: -8px;
+        }
+    }
+
+    &-from {
+        font-size: 2.339cqw;
+        line-height: 3.509cqw;
+        opacity: 0.68;
+
+        @media (max-width: 575px) {
+            font-size: 14px;
+            line-height: 22px;
+        }
+    }
+
+    &-amount {
+        font-size: 3.8cqw;
+        line-height: 3.509cqw;
+
+        @media (max-width: 575px) {
+            font-size: 22px;
+            line-height: 22px;
+        }
+    }
+
+    &-btn {
+        display: inline-flex;
+        align-items: center;
+        height: max(34px, 5.848cqw);
+        padding: 0 max(18px, 3.216cqw);
+        border-radius: 100px;
+        background: #fff;
+        font-family: var(--pp-font-2);
+        font-size: max(14px, 2.339cqw);
+        font-weight: 500;
+        line-height: 1.5;
+        color: var(--pp-of-btn);
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+        &:hover {
+            color: var(--pp-of-btn);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgb(13 17 32 / 14%);
+        }
+
+        @media (max-width: 575px) {
+            height: 40px;
+            padding: 0 22px;
+            font-size: 16px;
+        }
+    }
+}
+
+/*
+    pp-offer-2-end
+*/

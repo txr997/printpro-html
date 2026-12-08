@@ -1,0 +1,325 @@
+@use 'sass:math';
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-team-2-start
+    1920 x 1061: from 1200px the 1400 x 821 wrap is drawn at scale (heading, text and the four staggered cards placed in % / cqw of it); below, the cards run in a grid
+*/
+@mixin pp-team-2-box($x, $y, $w, $h) {
+    left: percentage(math.div($x, 1400));
+    top: percentage(math.div($y, 821));
+    width: percentage(math.div($w, 1400));
+    height: percentage(math.div($h, 821));
+}
+
+// registered so the hover colours animate (the cover gradient follows the bg)
+@property --pp-tm-bg { syntax: "<color>"; inherits: true; initial-value: #E0E9F4; }
+@property --pp-tm-name { syntax: "<color>"; inherits: true; initial-value: #0D1120; }
+@property --pp-tm-role { syntax: "<color>"; inherits: true; initial-value: #595A5B; }
+@property --pp-tm-mark { syntax: "<number>"; inherits: true; initial-value: 0.8; }
+
+.pp-team-2 {
+    &-area {
+        position: relative;
+        padding: 120px 0;
+        overflow: hidden;
+        background: #fff;
+
+        @media #{$xxl} {
+            padding: 100px 0;
+        }
+
+        @media #{$xl} {
+            padding: 90px 0;
+        }
+
+        @media #{$lg} {
+            padding: 80px 0;
+        }
+
+        @media #{$md,$sm} {
+            padding: 70px 0;
+        }
+
+        @media #{$xs} {
+            padding: 60px 0;
+        }
+    }
+
+    &-wrap {
+        position: relative;
+
+        @media (min-width: 1200px) {
+            aspect-ratio: 1400 / 821;
+            container-type: inline-size;
+        }
+    }
+
+    // the leaf 79 x 65 and the faint orange splash 227 x 210 (the 6% is in the png)
+    &-shape {
+        position: absolute;
+        z-index: 0;
+        pointer-events: none;
+
+        &:is(.is-leaf) {
+            @include pp-team-2-box(839, 17, 79, 65);
+        }
+
+        &:is(.is-flower) {
+            @include pp-team-2-box(1237, 595, 227, 210);
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            &:is(.is-leaf) {
+                top: 0;
+                right: 12px;
+                left: auto;
+                width: 56px;
+                height: 46px;
+            }
+
+            &:is(.is-flower) {
+                top: auto;
+                right: -40px;
+                bottom: -30px;
+                left: auto;
+                width: 140px;
+                height: 130px;
+            }
+        }
+    }
+
+    &-head {
+        position: relative;
+        z-index: 2;
+
+        .pp-subtitle-2 {
+            display: block;
+            margin-bottom: 12px;
+            line-height: 24px;
+        }
+
+        @media (min-width: 1200px) {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 60%;
+
+            .pp-subtitle-2 {
+                margin-bottom: 0.857cqw;
+            }
+        }
+    }
+
+    &-title {
+        margin: 0;
+
+        @media (min-width: 1200px) {
+            font-size: 3.4286cqw;
+            line-height: 4cqw;
+        }
+    }
+
+    // the text and the button, 492 wide, right of the first card
+    &-more {
+        position: relative;
+        z-index: 2;
+        max-width: 560px;
+        margin-top: 20px;
+
+        .pp-gr-btn-1 {
+            margin-top: 28px;
+        }
+
+        @media (min-width: 1200px) {
+            position: absolute;
+            left: percentage(math.div(362, 1400));
+            top: percentage(math.div(180, 821));
+            width: percentage(math.div(492, 1400));
+            max-width: none;
+            margin-top: 0;
+
+            .pp-gr-btn-1 {
+                height: max(44px, 4cqw);
+                margin-top: 2.286cqw;
+                padding: 0 max(20px, 1.857cqw);
+                font-size: max(14px, 1.143cqw);
+            }
+        }
+    }
+
+    &-desc {
+        margin: 0;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+
+        @media (min-width: 1200px) {
+            font-size: 1.2857cqw;
+            line-height: 2cqw;
+        }
+
+        @media #{$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    // below 1200 the cards sit in a grid, up to 332 wide
+    &-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 332px));
+        justify-content: center;
+        gap: 24px;
+        margin-top: 48px;
+
+        @media (min-width: 1200px) {
+            display: contents;
+        }
+
+        @media #{$xs} {
+            margin-top: 36px;
+        }
+    }
+
+    // 332 x 437; everything inside is in cqw of the card (1px = 0.3012cqw)
+    &-card {
+        --pp-tm-bg: #E0E9F4;
+        --pp-tm-name: var(--pp-clr-h-1);
+        --pp-tm-role: var(--pp-clr-p-1);
+        --pp-tm-mark: 0.8;
+        position: relative;
+        z-index: 1;
+        aspect-ratio: 332 / 437;
+        overflow: hidden;
+        border-radius: 20px;
+        background: var(--pp-tm-bg);
+        container-type: inline-size;
+        transition: --pp-tm-bg 0.4s ease, --pp-tm-name 0.4s ease, --pp-tm-role 0.4s ease, --pp-tm-mark 0.4s ease;
+
+        &:hover {
+            --pp-tm-bg: #056BCF;
+            --pp-tm-name: #fff;
+            --pp-tm-role: rgb(255 255 255 / 72%);
+            --pp-tm-mark: 0.32;
+        }
+
+        @media (min-width: 1200px) {
+            position: absolute;
+            width: percentage(math.div(332, 1400));
+
+            &:is(.is-1) {
+                left: 0;
+                top: percentage(math.div(259, 821));
+            }
+
+            &:is(.is-2) {
+                left: percentage(math.div(356, 1400));
+                top: percentage(math.div(384, 821));
+            }
+
+            &:is(.is-3) {
+                left: percentage(math.div(712, 1400));
+                top: percentage(math.div(280, 821));
+            }
+
+            &:is(.is-4) {
+                left: percentage(math.div(1068, 1400));
+                top: percentage(math.div(116, 821));
+            }
+        }
+    }
+
+    // the faded PRINTPRO behind the head
+    &-mark {
+        position: absolute;
+        top: 2.7cqw;
+        left: 8.133cqw;
+        width: 83.735cqw;
+        font-family: var(--pp-font-2);
+        font-size: 16.867cqw;
+        font-weight: 700;
+        line-height: 15.663cqw;
+        text-align: right;
+        text-transform: uppercase;
+        white-space: nowrap;
+        opacity: var(--pp-tm-mark);
+        background: linear-gradient(180deg, #fff 0%, rgb(255 255 255 / 0%) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        pointer-events: none;
+    }
+
+    // the white disc 280, its centre on the card's 197 line
+    &-disc {
+        position: absolute;
+        top: 17.169cqw;
+        left: 7.831cqw;
+        width: 84.337cqw;
+        height: 84.337cqw;
+        border-radius: 50%;
+        background: #fff;
+    }
+
+    &-photo {
+        position: absolute;
+        top: 3.313cqw;
+        left: 9.036cqw;
+        width: 81.928cqw;
+        height: 106.928cqw;
+    }
+
+    // the card colour below the 197 line with the disc cut out: the body is cropped by the disc, the head stays free
+    &-cover {
+        position: absolute;
+        top: 59.337cqw;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        background: radial-gradient(circle 42.169cqw at 50% 0, transparent calc(42.169cqw - 0.5px), var(--pp-tm-bg) 42.169cqw);
+    }
+
+    &-info {
+        position: absolute;
+        top: 108.133cqw;
+        right: 0;
+        left: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.205cqw;
+        text-align: center;
+    }
+
+    &-name {
+        margin: 0;
+        font-family: var(--pp-font-2);
+        font-size: 6.024cqw;
+        font-weight: 600;
+        line-height: 8.434cqw;
+        color: var(--pp-tm-name);
+
+        a {
+            color: inherit;
+
+            &:hover {
+                color: inherit;
+                text-decoration: underline;
+            }
+        }
+    }
+
+    &-role {
+        font-family: var(--pp-font-1);
+        font-size: 4.819cqw;
+        line-height: 7.229cqw;
+        color: var(--pp-tm-role);
+    }
+}
+
+/*
+    pp-team-2-end
+*/

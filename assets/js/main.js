@@ -171,7 +171,7 @@ ppHero1Intro();
 
 
 /*
-	hero-2 (printpro) — after the preloader: the bg and the shapes fade in, the photo opens from the left, the wave and the splash follow, then the words, the button and the card of points; the splash floats for ever
+	hero-2 (printpro) — after the preloader: the bg and the shapes fade in, the photo slides in from the right, the wave and the splash follow, then the words (the pictures in the title open their room last) and the button (the card of points stays still); the splash and three shapes float for ever
 */
 function ppHero2Intro() {
 
@@ -191,20 +191,27 @@ function ppHero2Intro() {
 	var tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
 
 	tl.from(area.querySelectorAll(".pp-hero-2-bg, .pp-hero-2-top, .pp-hero-2-cut, .pp-hero-2-shape"), { opacity: 0, duration: 1.4, stagger: .1, ease: "power1.out" }, 0)
-		.from(q(".pp-hero-2-photo"), { clipPath: "inset(0 100% 0 0)", duration: 1.5, ease: "power3.inOut", clearProps: "clipPath" }, .1)
+		.from(q(".pp-hero-2-photo"), { x: 240, opacity: 0, duration: 1.4, ease: "power3.out", clearProps: "transform,opacity" }, .1)
 		.from(q(".pp-hero-2-wave"), { x: 120, opacity: 0, duration: 1.1 }, .9)
 		.from(q(".pp-hero-2-wave-line"), { x: 120, opacity: 0, duration: 1.1 }, 1)
 		.from(splash, { scale: .4, opacity: 0, duration: 1.2, ease: "back.out(1.7)" }, 1.1)
 		.from(q(".pp-hero-2-subtitle"), { y: 24, opacity: 0, duration: .8 }, .3)
 		.from(q(".pp-hero-2-title"), { y: 50, opacity: 0, duration: 1 }, .4)
-		.from(area.querySelectorAll(".pp-hero-2-avatar"), { scale: 0, duration: .6, stagger: .12, ease: "back.out(2)" }, 1)
+		// the two words sit close first; the room for the pictures opens between them, then the pictures pop in
+		.from(q(".pp-hero-2-avatars"), { width: 0, duration: 1, ease: "power3.inOut", clearProps: "width" }, 1.2)
+		.from(area.querySelectorAll(".pp-hero-2-avatar"), { scale: 0, duration: .6, stagger: .12, ease: "back.out(2)" }, 1.7)
 		.from(q(".pp-hero-2-text"), { y: 30, opacity: 0, duration: .9 }, .9)
-		.from(btn, { y: 30, opacity: 0, duration: .9, clearProps: "opacity,transform,transition" }, 1.05)
-		.from(q(".pp-hero-2-feature"), { y: 60, opacity: 0, duration: 1 }, 1.2)
-		.from(area.querySelectorAll(".pp-hero-2-feature-item"), { y: 24, opacity: 0, duration: .8, stagger: .15 }, 1.5);
+		.from(btn, { y: 30, opacity: 0, duration: .9, clearProps: "opacity,transform,transition" }, 1.05);
 
 	// the splash floats for ever (yPercent, so it never fights the pop-in)
 	ppHero2Floats.push(gsap.to(splash, { yPercent: -6, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true }));
+
+	// the flower, the u doodle and the @ shape drift for ever
+	ppHero2Floats.push(
+		gsap.to(q(".pp-hero-2-shape.is-flower"), { y: 22, x: 10, rotation: 18, duration: 4.2, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true }),
+		gsap.to(q(".pp-hero-2-shape.is-u"), { y: -20, x: 14, rotation: -10, duration: 3.6, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true }),
+		gsap.to(q(".pp-hero-2-shape.is-at"), { y: 18, x: -16, rotation: 12, duration: 4.8, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true })
+	);
 
 	ppHero2First = tl;
 }
@@ -223,7 +230,7 @@ function ppFeature1Intro() {
 	var items = wrap.querySelectorAll(".pp-feature-1-item");
 	var shapes = wrap.querySelectorAll(".pp-feature-1-shape");
 
-	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: wrap, start: "top 85%", once: true } })
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: wrap, start: "top 85%", toggleActions: "play none none none" } })
 		.from(items, { y: 50, opacity: 0, duration: .9, stagger: .15 }, 0)
 		// each sparkle grows out of its card's corner (blue: top-left, orange: bottom-right), then sways for ever
 		.from(shapes, { x: function (i) { return i ? -40 : 40; }, y: function (i) { return i ? -40 : 40; }, scale: 0, opacity: 0, duration: 1, ease: "back.out(1.7)", clearProps: "" }, .6)
@@ -312,7 +319,7 @@ function ppService1BgDraw() {
 	var len = path.getTotalLength();
 	gsap.fromTo(path,
 		{ strokeDasharray: len, strokeDashoffset: -len }, // negative: draws from the path's end back to its start
-		{ strokeDashoffset: 0, duration: 3.2, ease: "power2.inOut", clearProps: "strokeDasharray,strokeDashoffset", scrollTrigger: { trigger: ".pp-service-1-area", start: "top 70%", once: true } }
+		{ strokeDashoffset: 0, duration: 3.2, ease: "power2.inOut", clearProps: "strokeDasharray,strokeDashoffset", scrollTrigger: { trigger: ".pp-service-1-area", start: "top 70%", toggleActions: "play none none none" } }
 	);
 }
 
@@ -329,7 +336,7 @@ function ppAbout1Intro() {
 		return area.querySelectorAll(selector);
 	};
 
-	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: row, start: "top 75%", once: true } })
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: row, start: "top 75%", toggleActions: "play none none none" } })
 		.from(q(".pp-about-1-bg"), { opacity: 0, duration: 1.2 }, 0)
 		.from(q(".pp-about-1-splash"), { x: 280, y: 280, scale: .6, transformOrigin: "100% 100%", duration: 1.6, ease: "power2.out" }, .2)
 		.from(q(".pp-about-1-man"), { x: 90, opacity: 0, duration: 1.1 }, .1)
@@ -359,7 +366,7 @@ function ppChoose1Intro() {
 	// the tabs and the sticker carry their own css transition / rotate: only opacity and the tab's position are tweened
 	gsap.set(q(".pp-choose-1-tab"), { transition: "none" });
 
-	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: stage, start: "top 70%", once: true } })
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: stage, start: "top 70%", toggleActions: "play none none none" } })
 		.from(q(".pp-choose-1-art-wrap"), { x: 90, opacity: 0, duration: 1.2 }, 0)
 		.from(q(".pp-choose-1-splash"), { scale: .5, opacity: 0, duration: 1.2, ease: "back.out(1.6)" }, .5)
 		.from(q(".pp-choose-1-sticker"), { opacity: 0, duration: .9, clearProps: "opacity" }, 1)
@@ -372,7 +379,250 @@ function ppChoose1Intro() {
 }
 
 /*
-	cat-1 (printpro) — the card slider (4 in view from 1200px, arrows, loops back at the end); in view the shapes fade, the heading and the cards rise one by one (the title is pp-title-print)
+	about-2 — in view: the bg fades, the paint and waves slide in from the corners, the photo opens from the left, the shapes and the sticker pop, then the text, the list and the button follow (the title is pp-title-print)
+*/
+function ppAbout2Intro() {
+
+	var area = document.querySelector(".pp-about-2-area");
+	if (!area || prefersReducedMotion()) return;
+
+	var q = function (selector) {
+		return area.querySelectorAll(selector);
+	};
+
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: area, start: "top 65%", toggleActions: "play none none none" } })
+		.from(q(".pp-about-2-bg"), { opacity: 0, duration: 1.2 }, 0)
+		.from(q(".pp-about-2-paint"), { x: -160, y: 160, opacity: 0, duration: 1.4, ease: "power2.out" }, .2)
+		.from(q(".pp-about-2-wave"), { x: 160, y: 120, opacity: 0, duration: 1.4, ease: "power2.out", stagger: .15 }, .3)
+		.from(q(".pp-about-2-photo"), { x: -90, opacity: 0, duration: 1.1 }, .1)
+		.from(q(".pp-about-2-glass, .pp-about-2-leaf, .pp-about-2-curl, .pp-about-2-drop"), { scale: .6, opacity: 0, duration: 1, stagger: .1 }, .3)
+		.from(q(".pp-about-2-swoosh"), { x: -60, opacity: 0, duration: .9 }, .8)
+		.from(q(".pp-about-2-ring"), { scale: 0, opacity: 0, duration: .7, ease: "back.out(2)", stagger: .15 }, .9)
+		.from(q(".pp-about-2-cap"), { y: 70, opacity: 0, duration: 1 }, .9)
+		.from(q(".pp-about-2-sticker"), { scale: 0, rotation: -35, opacity: 0, duration: .9, ease: "back.out(2)", transformOrigin: "50% 50%" }, 1.1)
+		.from(q(".pp-about-2-head .pp-subtitle-2"), { y: 24, opacity: 0, duration: .8 }, .4)
+		.from(q(".pp-about-2-desc"), { y: 28, opacity: 0, duration: .9 }, .9)
+		.from(q(".pp-about-2-item"), { x: 40, opacity: 0, duration: .8, stagger: .15 }, 1.1)
+		.from(q(".pp-about-2-bottom > *"), { y: 26, opacity: 0, duration: .8, stagger: .15 }, 1.6);
+}
+
+/*
+	product-2 — the card slider (4 in view from 1200px, arrows, loops back at the end); the orange mark under it follows the slider
+*/
+function ppProduct2Slider() {
+
+	var area = document.querySelector(".pp-product-2-area");
+	var slider = area && area.querySelector(".pp-product-2-slider");
+	if (!slider) return;
+
+	var mark = area.querySelector(".pp-product-2-thumb-bar");
+
+	// the mark is 31.08% of the line, it travels the rest
+	var follow = function (swiper) {
+		if (mark) mark.style.left = (swiper.progress * (100 - 31.08)) + "%";
+	};
+
+	new Swiper(slider, {
+		rewind: true,
+		slidesPerView: 1.2,
+		spaceBetween: 20,
+		speed: 700,
+		grabCursor: true,
+		navigation: { prevEl: area.querySelector(".pp-product-2-arrow.is-prev"), nextEl: area.querySelector(".pp-product-2-arrow.is-next") },
+		breakpoints: {
+			576: { slidesPerView: 2, spaceBetween: 20 },
+			768: { slidesPerView: 2, spaceBetween: 20 },
+			992: { slidesPerView: 3, spaceBetween: 20 },
+			1200: { slidesPerView: 4, spaceBetween: 20 }
+		},
+		on: {
+			progress: follow,
+			init: follow,
+			// the slides slide by css transition, so the mark gets the same time (0 while dragging)
+			setTransition: function (swiper, duration) {
+				if (mark) mark.style.transition = "left " + duration + "ms ease";
+			}
+		}
+	});
+}
+
+/*
+	portfolio-2 — scrubbed with the scroll (from 1200px): the squares start piled up and tilted, row 2 up over row 1, and settle into the grid as it comes into view
+*/
+function ppPortfolio2Cards() {
+
+	var grid = document.querySelector(".pp-portfolio-2-grid");
+	if (!grid || prefersReducedMotion() || !window.matchMedia("(min-width: 1200px)").matches) return;
+
+	// start offsets in % of a square: x, y, rotation
+	var from = [
+		[-5, 0, -15],
+		[-51, -7, -4],
+		[-84, -11, -2],
+		[114, -86, 7],
+		[64, -81, 8],
+		[9, -68, 18]
+	];
+
+	var tl = gsap.timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: grid, start: "top bottom", end: "top 20%", scrub: .6, invalidateOnRefresh: true } });
+
+	gsap.utils.toArray(".pp-portfolio-2-card", grid).forEach(function (card, i) {
+		var f = from[i] || [0, 0, 0];
+
+		// explicit end values: the settled state never depends on a cleared inline style
+		tl.fromTo(card, { xPercent: f[0], yPercent: f[1], rotation: f[2], scale: .9 }, { xPercent: 0, yPercent: 0, rotation: 0, scale: 1, immediateRender: true }, 0);
+	});
+
+	// fonts and pictures move the grid: measure the trigger again
+	var measure = function () {
+		ScrollTrigger.refresh();
+	};
+
+	window.addEventListener("load", measure);
+	if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+}
+
+/*
+	cta-2 — while the collage is in view, every 3s two random pictures fade out, trade places and fade back in
+*/
+function ppCta2Pics() {
+
+	var pics = Array.prototype.slice.call(document.querySelectorAll(".pp-cta-2-pic"));
+	if (pics.length < 2 || prefersReducedMotion()) return;
+
+	var box = document.querySelector(".pp-cta-2-pics");
+	var busy = false;
+	var last = "";
+
+	// in view = any part of the collage is on screen (checked on each tick)
+	var inView = function () {
+		var r = box.getBoundingClientRect();
+		return r.bottom > 0 && r.top < window.innerHeight;
+	};
+
+	setInterval(function () {
+		if (busy || document.hidden || !inView()) return;
+
+		// two different slots, never the same pair twice in a row
+		var a, b, key;
+		do {
+			a = Math.floor(Math.random() * pics.length);
+			b = Math.floor(Math.random() * pics.length);
+			key = Math.min(a, b) + "-" + Math.max(a, b);
+		} while (a === b || key === last);
+		last = key;
+
+		var imgA = pics[a].querySelector("img");
+		var imgB = pics[b].querySelector("img");
+		var srcA = imgA.getAttribute("src");
+		var srcB = imgB.getAttribute("src");
+		busy = true;
+
+		// one slot at a time: fade out, change src, fade in
+		var change = function (im, src) {
+			im.style.transition = "opacity .45s ease-in, transform .45s ease-in";
+			im.style.opacity = 0;
+			im.style.transform = "scale(1.1)";
+			setTimeout(function () {
+				im.setAttribute("src", src);
+				im.style.transition = "none";
+				im.offsetWidth;
+				im.style.transition = "opacity .7s ease-out, transform .7s ease-out";
+				im.style.opacity = 1;
+				im.style.transform = "scale(1)";
+			}, 460);
+			setTimeout(function () { im.style.cssText = ""; }, 1200);
+		};
+
+		change(imgA, srcB);
+		setTimeout(function () { change(imgB, srcA); }, 1300);
+		setTimeout(function () { busy = false; }, 2600);
+	}, 3500);
+}
+
+/*
+	discount-2 — autoplay slider with 6 dots, shared countdown (04d 10h 32m 40s from load)
+*/
+function ppDiscount2() {
+
+	var area = document.querySelector(".pp-discount-2-area");
+	var slider = area && area.querySelector(".pp-discount-2-slider");
+	if (!slider) return;
+
+	new Swiper(slider, {
+		rewind: true,
+		slidesPerView: 1.2,
+		spaceBetween: 20,
+		speed: 700,
+		grabCursor: true,
+		autoplay: { delay: 3000, disableOnInteraction: false },
+		pagination: { el: area.querySelector(".pp-discount-2-dots"), clickable: true, bulletClass: "pp-discount-2-dot", bulletActiveClass: "is-active" },
+		breakpoints: {
+			576: { slidesPerView: 2, spaceBetween: 20 },
+			768: { slidesPerView: 2, spaceBetween: 20 },
+			992: { slidesPerView: 3, spaceBetween: 20 },
+			1200: { slidesPerView: 4, spaceBetween: 20 }
+		}
+	});
+
+	var end = Date.now() + (((4 * 24 + 10) * 60 + 32) * 60 + 40) * 1000;
+	var cells = area.querySelectorAll("[data-pp-count]");
+	var pad = function (n) { return n < 10 ? "0" + n : "" + n; };
+	var tick = function () {
+		var t = Math.max(0, Math.floor((end - Date.now()) / 1000));
+		var v = { d: Math.floor(t / 86400), h: Math.floor(t % 86400 / 3600), m: Math.floor(t % 3600 / 60), s: t % 60 };
+		Array.prototype.forEach.call(cells, function (c) { c.textContent = pad(v[c.getAttribute("data-pp-count")]); });
+	};
+	tick();
+	setInterval(tick, 1000);
+
+}
+
+/*
+	testimonial-2 — in view: the heading, then the cards rise one by one
+*/
+function ppTesti2Intro() {
+
+	var area = document.querySelector(".pp-testi-2-area");
+	if (!area || prefersReducedMotion()) return;
+
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: area, start: "top 65%", toggleActions: "play none none none" } })
+		.from(area.querySelector(".pp-testi-2-head .pp-subtitle-2"), { y: 24, opacity: 0, duration: .8 }, 0)
+		.from(area.querySelectorAll(".pp-testi-2-card"), { y: 60, opacity: 0, duration: 1, stagger: .12 }, .4);
+}
+
+/*
+	faq-2 — one answer open at a time (the first is open), the contact card slides in from the left
+*/
+function ppFaq2() {
+
+	var area = document.querySelector(".pp-faq-2-area");
+	if (!area) return;
+
+	var items = area.querySelectorAll(".pp-faq-2-item");
+
+	Array.prototype.forEach.call(items, function (item) {
+		item.querySelector(".pp-faq-2-q").addEventListener("click", function () {
+			var open = !item.classList.contains("is-open");
+			Array.prototype.forEach.call(items, function (it) {
+				it.classList.remove("is-open");
+				it.querySelector(".pp-faq-2-q").setAttribute("aria-expanded", "false");
+			});
+			if (open) {
+				item.classList.add("is-open");
+				item.querySelector(".pp-faq-2-q").setAttribute("aria-expanded", "true");
+			}
+		});
+	});
+
+	if (prefersReducedMotion()) return;
+
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: area.querySelector(".pp-faq-2-wrap"), start: "top 80%", toggleActions: "play none none none" } })
+		.from(area.querySelector(".pp-faq-2-contact"), { x: -60, opacity: 0, duration: 1 }, 0);
+}
+
+/*
+	cat-1 (printpro) — the card slider (4 in view from 1200px, arrows, loops back at the end); in view the shapes fade, the heading and the cards rise one by one, the shapes drift for ever (the title is pp-title-print)
 */
 function ppCat1Slider() {
 
@@ -401,12 +651,68 @@ function ppCat1Slider() {
 		return area.querySelectorAll(selector);
 	};
 
-	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: area, start: "top 70%", once: true } })
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: area, start: "top 70%", toggleActions: "play none none none" } })
 		.from(q(".pp-cat-1-shape"), { scale: .6, opacity: 0, duration: 1.2, stagger: .2 }, 0)
 		.from(q(".pp-cat-1-head .pp-subtitle-2"), { y: 24, opacity: 0, duration: .8 }, 0)
 		.from(q(".pp-cat-1-desc"), { y: 28, opacity: 0, duration: .9 }, .5)
 		.from(q(".pp-cat-1-card"), { y: 70, opacity: 0, duration: 1, stagger: .15 }, .5)
-		.from(q(".pp-cat-1-arrow"), { scale: 0, opacity: 0, duration: .7, ease: "back.out(2)" }, 1.1);
+		.from(q(".pp-cat-1-arrow"), { scale: 0, opacity: 0, duration: .7, ease: "back.out(2)" }, 1.1)
+		// the two shapes drift for ever once they are in
+		.add(function () {
+			gsap.to(area.querySelector(".pp-cat-1-shape.is-1"), { y: 22, x: 12, rotation: 14, duration: 4.4, ease: "sine.inOut", yoyo: true, repeat: -1 });
+			gsap.to(area.querySelector(".pp-cat-1-shape.is-2"), { y: -18, x: -14, rotation: -12, duration: 3.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
+		});
+}
+
+/*
+	offer-2 (printpro) — in view: the two cards slide in from their own sides, the pictures settle from a zoom, the text and the button rise one by one
+*/
+function ppOffer2Intro() {
+
+	var area = document.querySelector(".pp-offer-2-area");
+	if (!area || prefersReducedMotion()) return;
+
+	var cards = area.querySelectorAll(".pp-offer-2-card");
+
+	cards.forEach(function (card, i) {
+		var q = function (selector) {
+			return card.querySelectorAll(selector);
+		};
+
+		gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: card, start: "top 85%", toggleActions: "play none none none" } })
+			.from(card, { x: i % 2 ? 90 : -90, opacity: 0, duration: 1.1 }, 0)
+			.from(q(".pp-offer-2-img"), { scale: 1.18, duration: 1.6 }, 0)
+			.from(q(".pp-offer-2-patch"), { opacity: 0, duration: 1 }, .3)
+			.from(q(".pp-offer-2-sub, .pp-offer-2-title, .pp-offer-2-price"), { y: 30, opacity: 0, duration: .8, stagger: .12 }, .45)
+			// the button has a css transform transition: it stays off while the button comes in
+			.from(q(".pp-offer-2-btn"), { y: 30, opacity: 0, duration: .8, clearProps: "transform,opacity,transition" }, .81);
+
+		gsap.set(card.querySelector(".pp-offer-2-btn"), { transition: "none" });
+	});
+}
+
+/*
+	team-2 (printpro) — in view: the cards rise one by one from left to right
+*/
+function ppTeam2Cards() {
+
+	var wrap = document.querySelector(".pp-team-2-wrap");
+	if (!wrap || prefersReducedMotion()) return;
+
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: wrap, start: "top 70%", toggleActions: "play none none none" } })
+		.from(wrap.querySelectorAll(".pp-team-2-card"), { y: 90, scale: .92, opacity: 0, duration: 1, stagger: .18 }, 0);
+}
+
+/*
+	team-2 (printpro) — the leaf and the flower drift for ever
+*/
+function ppTeam2Shapes() {
+
+	var area = document.querySelector(".pp-team-2-area");
+	if (!area || prefersReducedMotion()) return;
+
+	gsap.to(area.querySelector(".pp-team-2-shape.is-leaf"), { y: 14, x: 8, rotation: 16, duration: 3.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
+	gsap.to(area.querySelector(".pp-team-2-shape.is-flower"), { y: -22, x: -12, rotation: -9, duration: 4.8, ease: "sine.inOut", yoyo: true, repeat: -1 });
 }
 
 /*
@@ -422,7 +728,7 @@ function ppPrice1Intro() {
 		return area.querySelectorAll(selector);
 	};
 
-	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: wrap, start: "top 70%", once: true } })
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: wrap, start: "top 70%", toggleActions: "play none none none" } })
 		.from(q(".pp-price-1-content .pp-subtitle-1"), { y: 24, opacity: 0, duration: .8 }, 0)
 		.from(q(".pp-price-1-text"), { y: 28, opacity: 0, duration: .9 }, .5)
 		.from(q(".pp-price-1-content .pp-pr-btn-1"), { y: 26, opacity: 0, duration: .8 }, .8)
@@ -448,10 +754,10 @@ function ppWhy1Intro() {
 	var len = path.getTotalLength();
 	gsap.fromTo(path,
 		{ strokeDasharray: len, strokeDashoffset: -len },
-		{ strokeDashoffset: 0, duration: 3.2, ease: "power2.inOut", clearProps: "strokeDasharray,strokeDashoffset", scrollTrigger: { trigger: row, start: "top 75%", once: true } }
+		{ strokeDashoffset: 0, duration: 3.2, ease: "power2.inOut", clearProps: "strokeDasharray,strokeDashoffset", scrollTrigger: { trigger: row, start: "top 75%", toggleActions: "play none none none" } }
 	);
 
-	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: row, start: "top 75%", once: true }, onComplete: function () { area.querySelector(".pp-why-1-art").classList.add("is-float"); } })
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: row, start: "top 75%", toggleActions: "play none none none" }, onComplete: function () { area.querySelector(".pp-why-1-art").classList.add("is-float"); } })
 		.from(q(".pp-why-1-content .pp-subtitle-1"), { y: 24, opacity: 0, duration: .8 }, 0)
 		.from(q(".pp-why-1-text"), { y: 28, opacity: 0, duration: .9 }, .5)
 		.from(q(".pp-why-1-item"), { y: 36, opacity: 0, duration: .8, stagger: .15 }, .8)
@@ -471,7 +777,7 @@ function ppPortfolio1Brush() {
 	var brush = document.querySelector(".pp-portfolio-1-brush");
 	if (!brush || prefersReducedMotion()) return;
 
-	gsap.timeline({ scrollTrigger: { trigger: brush, start: "top 85%", once: true } })
+	gsap.timeline({ scrollTrigger: { trigger: brush, start: "top 85%", toggleActions: "play none none none" } })
 		.from(brush.querySelector(".pp-portfolio-1-brush-img"), { clipPath: "inset(0% 100% 0% 0%)", scale: .92, duration: 1.6, ease: "power2.inOut", clearProps: "clipPath,transform" }, 0)
 		.from(brush.querySelector(".pp-portfolio-1-brush-glow"), { opacity: 0, duration: 1.2, ease: "power2.out", clearProps: "opacity" }, .8);
 }
@@ -492,7 +798,7 @@ function ppStep1Intro() {
 	// the cards have a css transition on everything: it is off while they move
 	gsap.set(q(".pp-step-1-card"), { transition: "none" });
 
-	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: area, start: "top 60%", once: true } })
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: area, start: "top 60%", toggleActions: "play none none none" } })
 		.fromTo(q(".pp-step-1-bg"), { "--pp-step-a": "0deg" }, { "--pp-step-a": "196deg", duration: 2.4, ease: "power2.inOut", clearProps: "--pp-step-a" }, 0)
 		.from(q(".pp-step-1-head .pp-subtitle-1"), { y: 24, opacity: 0, duration: .8 }, 0)
 		.from(q(".pp-step-1-text"), { y: 28, opacity: 0, duration: .9 }, .5)
@@ -517,7 +823,7 @@ function ppBlog1Intro() {
 	// the cards have a css transition on everything: it is off while they move
 	gsap.set(q(".pp-blog-1-card"), { transition: "none" });
 
-	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: area, start: "top 60%", once: true } })
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: area, start: "top 60%", toggleActions: "play none none none" } })
 		.from(q(".pp-blog-1-sticker"), { x: 120, y: -90, opacity: 0, duration: 1.3 }, 0)
 		.from(q(".pp-blog-1-splash"), { x: -160, y: 80, opacity: 0, duration: 1.3 }, .2)
 		.from(q(".pp-blog-1-dots"), { opacity: 0, duration: 1.2, clearProps: "opacity" }, .4)
@@ -541,7 +847,7 @@ function ppCta1Intro() {
 		return box.querySelectorAll(selector);
 	};
 
-	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: box, start: "top 80%", once: true } })
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: "transform,opacity" }, scrollTrigger: { trigger: box, start: "top 80%", toggleActions: "play none none none" } })
 		.from(q(".pp-cta-1-bg-waves"), { scale: 1.15, duration: 1.6 }, 0)
 		.from(q(".pp-cta-1-splash"), { scale: .3, opacity: 0, transformOrigin: "0% 0%", duration: 1.2, ease: "back.out(1.5)" }, .3)
 		.from(q(".pp-cta-1-title"), { y: 36, opacity: 0, duration: .9 }, .5)
@@ -805,7 +1111,7 @@ function ppTitlePrint() {
 		var bars = title.querySelectorAll(".has-line");
 
 		var tl = gsap.timeline({
-			scrollTrigger: { trigger: title, start: "top 88%", once: true },
+			scrollTrigger: { trigger: title, start: "top 88%", toggleActions: "play none none none" },
 			// plain text comes back, so a resize re-wraps it
 			onComplete: function () {
 				split.revert();
@@ -1243,7 +1549,7 @@ function ttDesti2Balloon() {
 			duration: 1.6,
 			ease: "back.out(1.4)",
 			clearProps: "transform,opacity",
-			scrollTrigger: { trigger: balloon, start: "top 88%", once: true },
+			scrollTrigger: { trigger: balloon, start: "top 88%", toggleActions: "play none none none" },
 			onComplete: function () {
 				shown = true;
 				if (view.isActive) floats.forEach(function (t) { t.play(); });
@@ -1285,7 +1591,7 @@ function ttShapeIn(shape, n) {
 		duration: 1.6,
 		ease: "back.out(1.4)",
 		clearProps: "opacity",
-		scrollTrigger: { trigger: shape, start: "top 88%", once: true },
+		scrollTrigger: { trigger: shape, start: "top 88%", toggleActions: "play none none none" },
 		onComplete: function () {
 			shown = true;
 			if (view.isActive) floats.forEach(function (t) { t.play(); });
@@ -1363,7 +1669,7 @@ function ttFaq2Art() {
 				duration: 2.2,
 				ease: "power2.out",
 				clearProps: "opacity",
-				scrollTrigger: { trigger: cloud, start: "top 90%", once: true },
+				scrollTrigger: { trigger: cloud, start: "top 90%", toggleActions: "play none none none" },
 				onComplete: function () {
 					shown = true;
 					if (view.isActive) floats.forEach(function (t) { t.play(); });
@@ -1379,7 +1685,7 @@ function ttFaq2Art() {
 
 		// the island is the one that blends (darken), so it is the one that moves; its own foot-fade stays where it is
 		if (island) {
-			gsap.from(island, { scale: .55, opacity: 0, transformOrigin: "50% 100%", duration: 1.8, ease: "power3.out", clearProps: "opacity", scrollTrigger: { trigger: area.querySelector(".tt-faq-2-island"), start: "top 92%", once: true } });
+			gsap.from(island, { scale: .55, opacity: 0, transformOrigin: "50% 100%", duration: 1.8, ease: "power3.out", clearProps: "opacity", scrollTrigger: { trigger: area.querySelector(".tt-faq-2-island"), start: "top 92%", toggleActions: "play none none none" } });
 		}
 
 		if (tree) {
@@ -1406,7 +1712,7 @@ function ttFaq2Art() {
 				duration: 1.8,
 				ease: "power3.out",
 				clearProps: "opacity",
-				scrollTrigger: { trigger: tree, start: "top 88%", once: true },
+				scrollTrigger: { trigger: tree, start: "top 88%", toggleActions: "play none none none" },
 				// the sway starts with the entry (rotation and x do not clash), so it comes in swaying
 				onStart: function () {
 					shown = true;
@@ -1447,7 +1753,7 @@ function ttAbout2Imgs() {
 		ease: "back.out(1.4)",
 		clearProps: "transform,opacity",
 		invalidateOnRefresh: true,
-		scrollTrigger: { trigger: media, start: "top 80%", once: true }
+		scrollTrigger: { trigger: media, start: "top 80%", toggleActions: "play none none none" }
 	});
 }
 
@@ -1467,7 +1773,7 @@ function ttPackage2Fan() {
 	// the tilt (rotate -13 / 13) comes from the css and is put back by clearProps; the sides start flat, behind the middle one (31px from it)
 	var open = { rotation: 0, scale: .8, opacity: 0, duration: 1, ease: "back.out(1.6)", clearProps: "transform,opacity" };
 
-	gsap.timeline({ scrollTrigger: { trigger: fan, start: "top 90%", once: true } })
+	gsap.timeline({ scrollTrigger: { trigger: fan, start: "top 90%", toggleActions: "play none none none" } })
 		.from(main, { scale: .6, y: 12, opacity: 0, duration: .7, ease: "back.out(1.6)", clearProps: "transform,opacity" }, 0)
 		.from(left, Object.assign({ x: 31 }, open), .3)
 		.from(right, Object.assign({ x: -30 }, open), .3);
@@ -1492,7 +1798,7 @@ function ttAbout2Stats() {
 		ease: "power3.out",
 		clearProps: "transform",
 		invalidateOnRefresh: true,
-		scrollTrigger: { trigger: stats, start: "top 80%", once: true }
+		scrollTrigger: { trigger: stats, start: "top 80%", toggleActions: "play none none none" }
 	});
 }
 
@@ -1514,7 +1820,7 @@ function ttOffer2Intro() {
 	// the photos turn about their corner by the css (rotate): only position and size are tweened, and the transform is put back by clearProps
 	var clear = "transform,opacity";
 
-	gsap.timeline({ defaults: { ease: "power3.out", clearProps: clear }, scrollTrigger: { trigger: box, start: "top 78%", once: true } })
+	gsap.timeline({ defaults: { ease: "power3.out", clearProps: clear }, scrollTrigger: { trigger: box, start: "top 78%", toggleActions: "play none none none" } })
 		.from(box, { y: 60, opacity: 0, duration: .9 }, 0)
 		.from(q(".tt-offer-2-blob.is-left"), { x: -90, opacity: 0, duration: 1.2 }, .1)
 		.from(q(".tt-offer-2-blob.is-right"), { x: 90, opacity: 0, duration: 1.2 }, .1)
@@ -1617,7 +1923,7 @@ function ttDesti1Lines() {
 	// one vars object per tween, GSAP keeps state in it
 	var land = function () { return { x: 0, duration: 1.3, ease: "power3.out", clearProps: "x" }; };
 
-	gsap.timeline({ scrollTrigger: { trigger: foot, start: "top 92%", once: true } })
+	gsap.timeline({ scrollTrigger: { trigger: foot, start: "top 92%", toggleActions: "play none none none" } })
 		.fromTo(left, { x: "-100%" }, land(), 0)
 		.fromTo(right, { x: "100%" }, land(), 0);
 }
@@ -1661,7 +1967,7 @@ function ttAbout1Photos() {
 		var dy = (b.top + b.height / 2 - a.top - a.height / 2) / 2;
 		var spread = { duration: 1.2, ease: "back.out(1.5)", clearProps: "transform" };
 
-		gsap.timeline({ scrollTrigger: { trigger: p1, start: "top 85%", once: true } })
+		gsap.timeline({ scrollTrigger: { trigger: p1, start: "top 85%", toggleActions: "play none none none" } })
 			.from([p1, p2], { opacity: 0, duration: 0.4, ease: "power2.out", clearProps: "opacity" }, 0)
 			.from(p1, Object.assign({ x: "+=" + dx, y: "+=" + dy, rotation: 0 }, spread), 0.3)
 			.from(p2, Object.assign({ x: "-=" + dx, y: "-=" + dy }, spread), 0.3);
@@ -2245,7 +2551,7 @@ function ttAbout2Counters() {
 		ScrollTrigger.create({
 			trigger: el,
 			start: "top 90%",
-			once: true,
+			toggleActions: "play none none none",
 			onEnter: function () {
 				gsap.to(state, {
 					n: to,
@@ -2318,7 +2624,7 @@ function ttCta1Intro() {
 
 	var tl = gsap.timeline({
 		defaults: { ease: "power3.out" },
-		scrollTrigger: { trigger: area, start: "top 65%", once: true },
+		scrollTrigger: { trigger: area, start: "top 65%", toggleActions: "play none none none" },
 		onComplete: function () {
 			gsap.set(moved, { clearProps: "transition" });
 		}
@@ -2351,7 +2657,7 @@ function ttFoot3Intro() {
 			x: from[i][0], y: from[i][1], rotation: "+=" + from[i][2],
 			scale: 0.6, opacity: 0, duration: 1.1, ease: "back.out(1.4)", delay: i * 0.22,
 			clearProps: "transform,opacity",
-			scrollTrigger: { trigger: collage, start: "top 88%", once: true }
+			scrollTrigger: { trigger: collage, start: "top 88%", toggleActions: "play none none none" }
 		});
 	});
 }
@@ -2377,7 +2683,7 @@ function ttFoot1Intro() {
 	gsap.set(plane, { xPercent: -50 });
 
 	gsap.timeline({
-		scrollTrigger: { trigger: wrap, start: "top 92%", once: true },
+		scrollTrigger: { trigger: wrap, start: "top 92%", toggleActions: "play none none none" },
 		onComplete: function () {
 			gsap.set(word, { clearProps: "clipPath" });
 		}
@@ -2429,7 +2735,7 @@ function ttFoot2Intro() {
 	gsap.set(chars, { opacity: 0, y: "0.4em", rotationX: -90, transformPerspective: 700, transformOrigin: "50% 100%" });
 
 	var tl = gsap.timeline({
-		scrollTrigger: { trigger: word, start: "top 98%", once: true },
+		scrollTrigger: { trigger: word, start: "top 98%", toggleActions: "play none none none" },
 		onComplete: function () {
 			split.forEach(function (s) { s.revert(); });
 			// revert leaves style="null" behind
@@ -3082,7 +3388,7 @@ function agAbout1Lines() {
 		ease: "power3.out",
 		stagger: .18,
 		clearProps: "transform,opacity",
-		scrollTrigger: { trigger: area, start: "top 75%", once: true }
+		scrollTrigger: { trigger: area, start: "top 75%", toggleActions: "play none none none" }
 	});
 }
 
@@ -3139,7 +3445,7 @@ function agClient1Lines() {
 
 	var tl = gsap.timeline({
 		defaults: { duration: 1.6, ease: "power2.inOut" },
-		scrollTrigger: { trigger: row, start: "top 85%", once: true },
+		scrollTrigger: { trigger: row, start: "top 85%", toggleActions: "play none none none" },
 		onComplete: function () {
 			gsap.set(lines, { clearProps: "transform" });
 		}
@@ -3238,7 +3544,7 @@ function agProject1In() {
 			ease: "power3.out",
 			stagger: .2,
 			clearProps: "transform,opacity",
-			scrollTrigger: { trigger: head, start: "top 85%", once: true }
+			scrollTrigger: { trigger: head, start: "top 85%", toggleActions: "play none none none" }
 		});
 	}
 
@@ -3250,7 +3556,7 @@ function agProject1In() {
 			duration: 1.8,
 			ease: "power3.out",
 			clearProps: "transform,opacity",
-			scrollTrigger: { trigger: bg, start: "top 90%", once: true }
+			scrollTrigger: { trigger: bg, start: "top 90%", toggleActions: "play none none none" }
 		});
 	}
 
@@ -3266,7 +3572,7 @@ function agProject1In() {
 			ease: "power3.out",
 			stagger: .08,
 			clearProps: "transform,opacity,transition",
-			scrollTrigger: { trigger: tabsBox, start: "top 92%", once: true }
+			scrollTrigger: { trigger: tabsBox, start: "top 92%", toggleActions: "play none none none" }
 		});
 	}
 }
@@ -3288,7 +3594,7 @@ function agContact1In() {
 	if (lines.length) {
 		var linesTl = gsap.timeline({
 			defaults: { duration: 1.6, ease: "power2.inOut" },
-			scrollTrigger: { trigger: area, start: "top 75%", once: true },
+			scrollTrigger: { trigger: area, start: "top 75%", toggleActions: "play none none none" },
 			onComplete: function () {
 				gsap.set(lines, { clearProps: "transform" });
 			}
@@ -3302,7 +3608,7 @@ function agContact1In() {
 	if (big && words.length) {
 		var wipe = { clipPath: "inset(0 100% 0 0)", x: -60, ease: "power3.out" };
 		var bigTl = gsap.timeline({
-			scrollTrigger: { trigger: big, start: "top 92%", once: true },
+			scrollTrigger: { trigger: big, start: "top 92%", toggleActions: "play none none none" },
 			onComplete: function () {
 				gsap.set(words.concat(card || []), { clearProps: "clipPath,transform" });
 			}
@@ -3334,7 +3640,7 @@ function agTeam1In() {
 			duration: .8,
 			ease: "power3.out",
 			clearProps: "transform,opacity",
-			scrollTrigger: { trigger: subtitle, start: "top 90%", once: true }
+			scrollTrigger: { trigger: subtitle, start: "top 90%", toggleActions: "play none none none" }
 		});
 	}
 
@@ -3347,7 +3653,7 @@ function agTeam1In() {
 			delay: (i % 3) * .15,
 			ease: "power3.out",
 			clearProps: "transform,clipPath",
-			scrollTrigger: { trigger: card, start: "top 90%", once: true }
+			scrollTrigger: { trigger: card, start: "top 90%", toggleActions: "play none none none" }
 		});
 	});
 
@@ -3359,7 +3665,7 @@ function agTeam1In() {
 			ease: "power3.out",
 			stagger: .2,
 			clearProps: "transform,opacity",
-			scrollTrigger: { trigger: side, start: "top 90%", once: true }
+			scrollTrigger: { trigger: side, start: "top 90%", toggleActions: "play none none none" }
 		});
 	}
 }
@@ -3389,7 +3695,7 @@ function agProcess1Steps() {
 		ease: "power3.out",
 		stagger: .2,
 		clearProps: "transform,opacity",
-		scrollTrigger: { trigger: area, start: "top 70%", once: true }
+		scrollTrigger: { trigger: area, start: "top 70%", toggleActions: "play none none none" }
 	});
 
 	var mm = gsap.matchMedia();
@@ -3451,7 +3757,7 @@ function agProcess1Steps() {
 				duration: 1,
 				ease: "power3.out",
 				clearProps: "transform",
-				scrollTrigger: { trigger: step, start: "top 88%", once: true }
+				scrollTrigger: { trigger: step, start: "top 88%", toggleActions: "play none none none" }
 			});
 		});
 	});
@@ -3475,7 +3781,7 @@ function agChoose1In() {
 		var img = box.querySelector("img");
 
 		gsap.timeline({
-			scrollTrigger: { trigger: trigger || box, start: "top 85%", once: true },
+			scrollTrigger: { trigger: trigger || box, start: "top 85%", toggleActions: "play none none none" },
 			onComplete: function () {
 				gsap.set([box, img], { clearProps: "clipPath,transform" });
 			}
@@ -3496,7 +3802,7 @@ function agChoose1In() {
 			duration: 1.3,
 			ease: "power3.out",
 			clearProps: "transform",
-			scrollTrigger: { trigger: building.parentNode, start: "top 85%", once: true }
+			scrollTrigger: { trigger: building.parentNode, start: "top 85%", toggleActions: "play none none none" }
 		});
 	}
 }
@@ -3857,7 +4163,7 @@ function agFaq2Cta() {
 		duration: 1.2,
 		ease: "power3.out",
 		clearProps: "transform",
-		scrollTrigger: { trigger: media, start: "top 45%", once: true }
+		scrollTrigger: { trigger: media, start: "top 45%", toggleActions: "play none none none" }
 	});
 }
 
@@ -3874,7 +4180,7 @@ function agGallery3In() {
 		delay: .3,
 		ease: "back.out(1.6)",
 		clearProps: "transform",
-		scrollTrigger: { trigger: sticker, start: "top 85%", once: true }
+		scrollTrigger: { trigger: sticker, start: "top 85%", toggleActions: "play none none none" }
 	});
 }
 
@@ -3904,10 +4210,20 @@ ttFaq2Art();
 ppFeature1Intro();
 ppService1Slider();
 ppAbout1Intro();
+ppAbout2Intro();
 ppChoose1Intro();
 ppPrice1Intro();
 ppWhy1Intro();
 ppCat1Slider();
+ppOffer2Intro();
+ppTeam2Cards();
+ppTeam2Shapes();
+ppProduct2Slider();
+ppPortfolio2Cards();
+ppCta2Pics();
+ppDiscount2();
+ppTesti2Intro();
+ppFaq2();
 ppPortfolio1Brush();
 ppStep1Intro();
 ppBlog1Intro();

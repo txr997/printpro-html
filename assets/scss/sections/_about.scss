@@ -1,3 +1,4 @@
+@use 'sass:math';
 @use '../abstracts/variables' as *;
 
 
@@ -521,4 +522,562 @@
 
 /*
     pp-about-1-end
+*/
+
+
+/*
+    pp-about-2-start
+    1920 x 1036: the visual (887 x 648, every part placed in % of it) on the left, the text column (640) on the right
+*/
+@mixin pp-about-2-box($x, $y, $w, $h) {
+    left: percentage(math.div($x, 887));
+    top: percentage(math.div($y, 648));
+    width: percentage(math.div($w, 887));
+    height: percentage(math.div($h, 648));
+}
+
+.pp-about-2 {
+    &-area {
+        position: relative;
+        padding: 164px 0;
+        overflow: hidden;
+        background: #fff;
+
+        @media #{$xxl} {
+            padding: 140px 0;
+        }
+
+        @media #{$xl} {
+            padding: 120px 0;
+        }
+
+        @media #{$lg} {
+            padding: 100px 0;
+        }
+
+        @media #{$md,$sm} {
+            padding: 80px 0;
+        }
+
+        @media #{$xs} {
+            padding: 60px 0;
+        }
+    }
+
+    // the blue wash, white wave cut at the top and bottom
+    &-bg {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        pointer-events: none;
+    }
+
+    // paint splash 321 x 401, mostly off the bottom left corner
+    &-paint {
+        position: absolute;
+        left: -182px;
+        bottom: -110px;
+        z-index: 1;
+        width: 321px;
+        height: 401px;
+        pointer-events: none;
+
+        @media #{$xl,$lg} {
+            left: -130px;
+            bottom: -80px;
+            width: 240px;
+            height: 300px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            left: -90px;
+            bottom: -60px;
+            width: 160px;
+            height: 200px;
+        }
+    }
+
+    // the two waves 315 x 218 / 279 x 195 on the bottom right
+    &-wave {
+        position: absolute;
+        right: 0;
+        z-index: 1;
+        pointer-events: none;
+
+        &:is(.is-white) {
+            bottom: 43px;
+            width: 315px;
+            height: 218px;
+        }
+
+        &:is(.is-blue) {
+            bottom: 41px;
+            width: 279px;
+            height: 195px;
+        }
+
+        @media #{$xl,$lg} {
+            &:is(.is-white) {
+                width: 240px;
+                height: 166px;
+            }
+
+            &:is(.is-blue) {
+                width: 212px;
+                height: 148px;
+            }
+        }
+
+        @media #{$md,$sm,$xs} {
+            bottom: 0;
+
+            &:is(.is-white) {
+                width: 160px;
+                height: 111px;
+            }
+
+            &:is(.is-blue) {
+                width: 142px;
+                height: 99px;
+            }
+        }
+    }
+
+    // centred on the section, 30px left of its middle
+    &-visual {
+        position: absolute;
+        top: calc(50% - 46px);
+        right: calc(50% + 30px);
+        z-index: 2;
+        width: min(887px, calc(50vw - 54px));
+        aspect-ratio: 887 / 648;
+        transform: translateY(-50%);
+        container-type: inline-size;
+
+        @media #{$md,$sm,$xs} {
+            position: relative;
+            top: auto;
+            right: auto;
+            width: calc(100% - 48px);
+            max-width: 887px;
+            margin: 0 auto 56px;
+            transform: none;
+        }
+
+        @media #{$xs} {
+            width: calc(100% - 32px);
+            margin-bottom: 44px;
+        }
+    }
+
+    &-leaf,
+    &-glass,
+    &-swoosh,
+    &-curl,
+    &-drop,
+    &-ring,
+    &-photo,
+    &-cap {
+        position: absolute;
+        pointer-events: none;
+    }
+
+    &-leaf {
+        @include pp-about-2-box(408, 50, 285, 285);
+    }
+
+    &-glass {
+        @include pp-about-2-box(55, 25, 822, 602);
+    }
+
+    &-swoosh {
+        @include pp-about-2-box(505, 589, 139, 59);
+    }
+
+    &-curl {
+        @include pp-about-2-box(0, 27, 109, 127);
+    }
+
+    &-drop {
+        @include pp-about-2-box(740, 157, 147, 72);
+    }
+
+    &-ring {
+        &:is(.is-orange) {
+            @include pp-about-2-box(711, 87, 41, 41);
+        }
+
+        // 6px stroke of the 40 ring, scaled with the visual
+        &:is(.is-blue) {
+            box-sizing: border-box;
+            border: 6px solid var(--pp-clr-sd-1);
+            border-width: 0.676cqw;
+            border-radius: 50%;
+            @include pp-about-2-box(-3, 450, 40, 40);
+        }
+    }
+
+    &-photo {
+        @include pp-about-2-box(23, 0, 855, 614);
+    }
+
+    // slow drift; translate / rotate stay apart from the GSAP transform of the intro
+    &-leaf,
+    &-curl,
+    &-drop,
+    &-swoosh,
+    &-ring,
+    &-cap {
+        animation: pp-about-2-float var(--pp-fd, 6s) ease-in-out infinite;
+        animation-delay: var(--pp-fdl, 0s);
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
+    &-leaf {
+        --pp-fd: 7s;
+        --pp-fx: 6px;
+        --pp-fy: -10px;
+        --pp-fr: 3deg;
+    }
+
+    &-curl {
+        --pp-fd: 6s;
+        --pp-fdl: -2s;
+        --pp-fx: -5px;
+        --pp-fy: 8px;
+        --pp-fr: -3deg;
+    }
+
+    &-drop {
+        --pp-fd: 5.5s;
+        --pp-fdl: -1s;
+        --pp-fx: 4px;
+        --pp-fy: -8px;
+        --pp-fr: 4deg;
+    }
+
+    &-swoosh {
+        --pp-fd: 6.5s;
+        --pp-fdl: -3s;
+        --pp-fx: 8px;
+        --pp-fy: -6px;
+        --pp-fr: -2deg;
+    }
+
+    &-ring {
+        --pp-fd: 5s;
+        --pp-fx: 3px;
+        --pp-fy: -9px;
+        --pp-fr: 0deg;
+
+        &:is(.is-blue) {
+            --pp-fdl: -2.5s;
+            --pp-fy: 9px;
+        }
+    }
+
+    &-cap {
+        --pp-fd: 6s;
+        --pp-fdl: -1.5s;
+        --pp-fx: 0px;
+        --pp-fy: -10px;
+        --pp-fr: 2deg;
+    }
+
+    &-cap {
+        @include pp-about-2-box(271, 574, 248, 181);
+    }
+
+    // 160 white disc: 1px ring, the turning text, the 68 dark core; sizes in % / cqw of the disc
+    &-sticker {
+        position: absolute;
+        left: percentage(math.div(702, 887));
+        top: percentage(math.div(98, 648));
+        width: percentage(math.div(160, 887));
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #fff;
+        container-type: inline-size;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 6.25%;
+            border: 1px solid var(--pp-clr-h-1);
+            border-radius: 50%;
+        }
+
+        &-text {
+            position: absolute;
+            inset: 15%;
+            animation: pp-about-2-spin 18s linear infinite;
+
+            @media (prefers-reduced-motion: reduce) {
+                animation: none;
+            }
+        }
+
+        &-core {
+            position: absolute;
+            inset: 28.75%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--pp-clr-h-1);
+            color: #fff;
+
+            b {
+                font-family: var(--pp-font-2);
+                font-size: 17.5cqw;
+                font-weight: 800;
+                line-height: 0.85;
+            }
+
+            span {
+                margin-top: 2.5cqw;
+                font-family: var(--pp-font-2);
+                font-size: 10cqw;
+                font-weight: 500;
+                line-height: 1;
+            }
+        }
+
+        @media #{$xs} {
+            left: 72%;
+            width: 28%;
+        }
+    }
+
+    // 640 wide, never past the middle of the page
+    &-content {
+        position: relative;
+        z-index: 2;
+        width: min(640px, calc(50vw - 72px));
+        margin-left: auto;
+
+        @media #{$md,$sm,$xs} {
+            width: 100%;
+            margin-left: 0;
+        }
+    }
+
+    &-head {
+        .pp-subtitle-2 {
+            display: block;
+            margin-bottom: 12px;
+            line-height: 24px;
+        }
+    }
+
+    &-title {
+        margin-bottom: 20px;
+    }
+
+    &-desc {
+        margin: 0;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+
+        @media #{$lg} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+
+        @media #{$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    &-list {
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        margin-top: 36px;
+
+        @media #{$xs} {
+            gap: 24px;
+            margin-top: 30px;
+        }
+    }
+
+    &-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 28px;
+
+        @media #{$lg} {
+            gap: 20px;
+        }
+
+        @media #{$xs} {
+            gap: 16px;
+        }
+    }
+
+    &-icon {
+        flex: none;
+        width: 68px;
+        height: 68px;
+
+        @media #{$lg} {
+            width: 56px;
+            height: 56px;
+        }
+
+        @media #{$xs} {
+            width: 52px;
+            height: 52px;
+        }
+    }
+
+    &-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    &-item-title {
+        margin: 0 0 8px;
+        font-family: var(--pp-font-2);
+        font-size: 22px;
+        font-weight: 600;
+        line-height: 28px;
+        color: var(--pp-clr-h-1);
+
+        @media #{$lg,$xs} {
+            font-size: 20px;
+            line-height: 26px;
+        }
+    }
+
+    &-item-text {
+        margin: 0;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+
+        @media #{$lg,$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    // button and rating sit under the text column (96 = the icon and its gap)
+    &-bottom {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 24px 66px;
+        margin-top: 32px;
+        padding-left: 96px;
+
+        @media #{$lg} {
+            gap: 24px 40px;
+            padding-left: 76px;
+        }
+
+        @media #{$xs} {
+            gap: 24px 32px;
+            padding-left: 0;
+        }
+    }
+
+    &-rating {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &-avatars {
+        display: flex;
+        flex: none;
+    }
+
+    &-avatar {
+        width: 52px;
+        height: 52px;
+        border: 2px solid #F7F4F0;
+        border-radius: 50%;
+        transition: transform .4s cubic-bezier(.34, 1.56, .64, 1);
+
+        & + & {
+            margin-left: -19px;
+        }
+
+        // rating hover: the faces hop one after another; transform only, so nothing around them moves
+        @media (hover: hover) {
+            .pp-about-2-rating:hover & {
+                transform: translateY(-6px) scale(1.08);
+            }
+
+            .pp-about-2-rating:hover &:nth-child(2) {
+                transition-delay: .06s;
+            }
+
+            .pp-about-2-rating:hover &:nth-child(3) {
+                transition-delay: .12s;
+            }
+        }
+    }
+
+    &-rating-info {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    &-stars {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        .stars {
+            display: flex;
+            gap: 1px;
+            font-size: 14px;
+            line-height: 1;
+            color: var(--pp-clr-pr-1);
+        }
+
+        .score {
+            font-family: var(--pp-font-2);
+            font-size: 20px;
+            font-weight: 600;
+            line-height: 14px;
+            color: var(--pp-clr-h-1);
+        }
+    }
+
+    &-rating-text {
+        font-family: var(--pp-font-1);
+        font-size: 16px;
+        line-height: 20px;
+        color: var(--pp-clr-p-1);
+    }
+}
+
+// shapes drift up and back
+@keyframes pp-about-2-float {
+    0%, 100% { translate: 0 0; rotate: 0deg; }
+    50% { translate: var(--pp-fx, 0) var(--pp-fy, -10px); rotate: var(--pp-fr, 2deg); }
+}
+
+// the sticker text turns round the core
+@keyframes pp-about-2-spin {
+    to { transform: rotate(360deg); }
+}
+
+/*
+    pp-about-2-end
 */

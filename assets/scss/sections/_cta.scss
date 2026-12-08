@@ -246,3 +246,327 @@
 /*
     pp-cta-1-end
 */
+
+
+/*
+    pp-cta-2-start
+    1920 x 1146: white to light blue, the printer photo (with its wave top) along the bottom, a 1060 x 906 quote card over it: the picture collage (348) and the form (592)
+*/
+.pp-cta-2 {
+    &-area {
+        position: relative;
+        padding: 120px 0;
+        overflow: hidden;
+        background: linear-gradient(180deg, #fff, var(--pp-clr-bg-1));
+
+        @media #{$xxl} {
+            padding: 110px 0;
+        }
+
+        @media #{$xl} {
+            padding: 100px 0;
+        }
+
+        @media #{$lg} {
+            padding: 90px 0;
+        }
+
+        @media #{$md,$sm} {
+            padding: 80px 0;
+        }
+
+        @media #{$xs} {
+            padding: 60px 0;
+        }
+    }
+
+    // 527 high at 1920
+    &-bg {
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 0;
+        height: 527px;
+        background-position: center top;
+        background-size: cover;
+        background-repeat: no-repeat;
+        pointer-events: none;
+
+        @media #{$xl,$lg} {
+            height: 420px;
+        }
+
+        @media #{$md,$sm} {
+            height: 320px;
+        }
+
+        @media #{$xs} {
+            height: 240px;
+        }
+    }
+
+    // the blob 166 x 128 behind the card's top right corner
+    &-shape {
+        position: absolute;
+        top: 64px;
+        left: calc(50% + 438px);
+        z-index: 1;
+        width: 166px;
+        height: 128px;
+        pointer-events: none;
+
+        @media #{$xl,$lg} {
+            top: 40px;
+            right: 3%;
+            left: auto;
+            width: 120px;
+            height: 92px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            top: 24px;
+            right: 12px;
+            left: auto;
+            width: 80px;
+            height: 62px;
+        }
+    }
+
+    &-card {
+        position: relative;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: 348px 1fr;
+        gap: 40px;
+        max-width: 1060px;
+        margin: 0 auto;
+        padding: 20px 60px 20px 20px;
+        border-radius: 20px;
+        background: #fff;
+        box-shadow: 0 0 32px rgb(0 0 0 / 25%);
+
+        @media #{$lg} {
+            grid-template-columns: 300px 1fr;
+            gap: 32px;
+            padding-right: 36px;
+        }
+
+        @media #{$md,$sm,$xs} {
+            grid-template-columns: 1fr;
+            gap: 28px;
+            padding: 16px;
+        }
+
+        @media #{$xs} {
+            border-radius: 14px;
+        }
+    }
+
+    // 4 pictures, 4 apart: 348 x 381, 2 x (172 x 232), 348 x 245
+    &-pics {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 4px;
+        align-self: start;
+
+        @media #{$md,$sm} {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+
+    &-pic {
+        border-radius: 8px;
+        background: var(--pp-clr-bg-1);
+
+        &:is(.is-1) {
+            grid-column: span 2;
+            aspect-ratio: 348 / 381;
+        }
+
+        &:is(.is-2, .is-3) {
+            aspect-ratio: 172 / 232;
+        }
+
+        &:is(.is-4) {
+            grid-column: span 2;
+            aspect-ratio: 348 / 245;
+        }
+
+        @media #{$md,$sm} {
+            &:is(.is-1, .is-2, .is-3, .is-4) {
+                grid-column: auto;
+                aspect-ratio: 3 / 4;
+            }
+        }
+
+        @media #{$xs} {
+            &:is(.is-1, .is-4) {
+                grid-column: span 2;
+                aspect-ratio: 16 / 9;
+            }
+
+            &:is(.is-2, .is-3) {
+                aspect-ratio: 1;
+            }
+        }
+    }
+
+    // 60 from the card's top and bottom
+    &-content {
+        min-width: 0;
+        padding: 40px 0;
+
+        @media #{$md,$sm,$xs} {
+            padding: 0 8px 12px;
+        }
+    }
+
+    &-head {
+        margin-bottom: 40px;
+
+        .pp-subtitle-2 {
+            display: block;
+            margin-bottom: 12px;
+            line-height: 24px;
+        }
+
+        @media #{$xs} {
+            margin-bottom: 28px;
+        }
+    }
+
+    &-title {
+        margin: 0 0 20px;
+    }
+
+    &-desc {
+        margin: 0;
+        font-family: var(--pp-font-1);
+        font-size: 18px;
+        line-height: 28px;
+        color: var(--pp-clr-p-1);
+
+        @media #{$lg,$xs} {
+            font-size: 16px;
+            line-height: 26px;
+        }
+    }
+
+    &-form {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    &-row {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px 12px;
+
+        @media (max-width: 575px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        min-width: 0;
+    }
+
+    &-label {
+        font-family: var(--pp-font-2);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 20px;
+        text-transform: uppercase;
+        color: var(--pp-clr-h-1);
+
+        span {
+            color: var(--pp-clr-pr-1);
+        }
+    }
+
+    &-field {
+        display: block;
+        width: 100%;
+        height: 52px;
+        padding: 0 20px;
+        border: 1px solid rgb(13 17 32 / 16%);
+        border-radius: 8px;
+        background: #fff;
+        font-family: var(--pp-font-1);
+        font-size: 16px;
+        line-height: 24px;
+        color: var(--pp-clr-h-1);
+        transition: var(--pp-cube-1);
+
+        &::placeholder {
+            color: rgb(89 90 91 / 52%);
+        }
+
+        &:focus {
+            outline: 0;
+            border-color: var(--pp-clr-sd-1);
+        }
+
+        &:is(textarea) {
+            height: 140px;
+            padding: 14px 20px;
+            resize: none;
+        }
+
+        &:is(select) {
+            appearance: none;
+            padding-right: 52px;
+            cursor: pointer;
+
+            &:invalid {
+                color: rgb(89 90 91 / 52%);
+            }
+
+            option {
+                color: var(--pp-clr-h-1);
+            }
+        }
+    }
+
+    &-select {
+        position: relative;
+
+        .flaticon {
+            position: absolute;
+            top: 50%;
+            right: 16px;
+            font-size: 20px;
+            color: var(--pp-clr-h-1);
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+    }
+
+    &-submit {
+        width: 100%;
+        height: 56px;
+        margin-top: 2px;
+        border: 0;
+        border-radius: 8px;
+        background: var(--pp-clr-h-1);
+        font-family: var(--pp-font-2);
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1.5;
+        color: #fff;
+        transition: var(--pp-cube-1);
+
+        &:hover {
+            background: var(--pp-clr-sd-1);
+        }
+    }
+}
+
+/*
+    pp-cta-2-end
+*/

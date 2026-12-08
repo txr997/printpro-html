@@ -22,6 +22,8 @@
 @use './sections/feature';
 @use './sections/service';
 @use './sections/about';
+@use './sections/offer';
+@use './sections/team';
 @use './sections/product';
 @use './sections/choose';
 @use './sections/price';
@@ -30,8 +32,10 @@
 @use './sections/portfolio';
 @use './sections/step';
 @use './sections/testi';
+@use './sections/faq';
 @use './sections/blog';
 @use './sections/cta';
+@use './sections/discount';
 @use './sections/footer';
 /*
     pages

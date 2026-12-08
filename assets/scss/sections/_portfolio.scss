@@ -424,3 +424,205 @@
 /*
     pp-portfolio-1-end
 */
+
+
+/*
+    pp-portfolio-2-start
+    1920 x 1281: the big faded word, the 3 x 2 grid of 496 squares (12 apart) over its lower edge; the hovered square turns navy and a caption rises (sizes in cqw of the square)
+*/
+.pp-portfolio-2 {
+    &-area {
+        position: relative;
+        padding: 120px 0 0;
+        overflow: hidden;
+        background: #fff;
+
+        @media #{$xxl} {
+            padding-top: 110px;
+        }
+
+        @media #{$xl} {
+            padding-top: 100px;
+        }
+
+        @media #{$lg} {
+            padding-top: 90px;
+        }
+
+        @media #{$md,$sm} {
+            padding-top: 80px;
+        }
+
+        @media #{$xs} {
+            padding-top: 60px;
+        }
+    }
+
+    // 8% of #0D1120, 47px of it is under the grid; 0.33em of padding puts it 33px left of the middle
+    &-word {
+        position: relative;
+        z-index: 0;
+        margin-bottom: -0.255em;
+        padding-right: 0.33em;
+        opacity: 0.08;
+        text-align: center;
+        white-space: nowrap;
+        pointer-events: none;
+    }
+
+    // 1512 wide
+    &-wrap {
+        position: relative;
+        z-index: 1;
+        max-width: 1536px;
+        margin: 0 auto;
+        padding: 0 12px;
+    }
+
+    &-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+
+        @media #{$sm} {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media (max-width: 575px) {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    &-card {
+        position: relative;
+        display: block;
+        aspect-ratio: 1;
+        overflow: hidden;
+        border-radius: 16px;
+        background: var(--pp-clr-h-1);
+        container-type: inline-size;
+    }
+
+    &-thumb {
+        position: absolute;
+        inset: 0;
+    }
+
+    // the navy: colour of #0D1120 over the picture's light (the design's luminosity blend)
+    &-shade {
+        position: absolute;
+        inset: 0;
+        background: var(--pp-clr-h-1);
+        mix-blend-mode: color;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+    }
+
+    // 436 x 96, 30 from the sides and 24 from the bottom
+    &-cap {
+        position: absolute;
+        right: 6.048cqw;
+        bottom: 4.839cqw;
+        left: 6.048cqw;
+        height: 19.355cqw;
+        opacity: 0;
+        transform: translateY(24px);
+        transition: opacity 0.4s ease, transform 0.5s cubic-bezier(.18, .82, .41, 1);
+    }
+
+    &-card:hover &-shade {
+        opacity: 1;
+    }
+
+    &-card:hover &-cap {
+        opacity: 1;
+        transform: none;
+    }
+
+    // touch has no hover: the caption stays
+    @media (hover: none) {
+        &-cap {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    &-tag {
+        position: absolute;
+        top: 0;
+        left: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36.29cqw;
+        height: 5.04cqw;
+        border-radius: 140px 140px 0 0;
+        background: var(--pp-grad-1);
+        font-family: var(--pp-font-1);
+        font-size: max(11px, 2.823cqw);
+        font-weight: 500;
+        line-height: 1;
+        white-space: nowrap;
+        color: #fff;
+        transform: translateX(-50%);
+    }
+
+    // black base, the gradient edge 22 in, the white face 32 in
+    &-bar {
+        position: absolute;
+        top: 5.04cqw;
+        right: 0;
+        left: 0;
+        height: 14.315cqw;
+        border-radius: 0 0 140px 140px;
+        background: var(--pp-clr-h-1);
+
+        &::before,
+        &::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            border-radius: 0 0 140px 140px;
+        }
+
+        &::before {
+            right: 4.435cqw;
+            left: 4.435cqw;
+            height: 12.097cqw;
+            background: var(--pp-grad-1);
+        }
+
+        &::after {
+            right: 6.452cqw;
+            left: 6.452cqw;
+            height: 11.29cqw;
+            background: #fff;
+        }
+    }
+
+    &-name {
+        position: absolute;
+        top: 0;
+        right: 6.452cqw;
+        left: 6.452cqw;
+        z-index: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 11.29cqw;
+        margin: 0;
+        overflow: hidden;
+        font-family: var(--pp-font-2);
+        font-size: max(12px, 4.435cqw);
+        font-weight: 600;
+        line-height: 1.2;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        color: var(--pp-clr-h-1);
+    }
+}
+
+/*
+    pp-portfolio-2-end
+*/

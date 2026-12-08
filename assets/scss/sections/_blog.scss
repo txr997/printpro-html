@@ -363,3 +363,317 @@
 /*
     pp-blog-1-end
 */
+
+
+/*
+    pp-blog-2-start
+    1920 x 1038: heading and button on one baseline, 3 cards (448 x 602, gap 28): the photo 448 x 316, the glass date box over its foot, the text block padded 40
+*/
+.pp-blog-2 {
+    &-area {
+        padding: 120px 0;
+        overflow: hidden;
+        background: #fff;
+
+        @media #{$xxl} {
+            padding: 110px 0;
+        }
+
+        @media #{$xl} {
+            padding: 100px 0;
+        }
+
+        @media #{$lg} {
+            padding: 90px 0;
+        }
+
+        @media #{$md,$sm} {
+            padding: 80px 0;
+        }
+
+        @media #{$xs} {
+            padding: 60px 0;
+        }
+    }
+
+    &-head {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+
+        @media #{$xs} {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 24px;
+        }
+    }
+
+    &-title {
+        max-width: 640px;
+        margin: 12px 0 0;
+
+        br {
+            @media #{$md,$sm,$xs} {
+                display: none;
+            }
+        }
+    }
+
+    &-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px;
+        margin-top: 48px;
+
+        @media #{$lg} {
+            gap: 20px;
+        }
+
+        @media #{$md} {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        @media #{$sm,$xs} {
+            grid-template-columns: minmax(0, 448px);
+            justify-content: center;
+            margin-top: 40px;
+        }
+    }
+
+    &-card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid rgb(13 17 32 / 16%);
+        border-radius: 10px;
+        background: #fff;
+        transition: var(--pp-cube-1);
+
+        &:hover {
+            border-color: rgb(13 17 32 / 32%);
+            box-shadow: 0 16px 40px rgb(13 17 32 / 8%);
+            transform: translateY(-4px);
+        }
+
+        // the odd third card sits centred under the two
+        @media #{$md} {
+            &:last-child {
+                grid-column: 1 / -1;
+                justify-self: center;
+                width: calc(50% - 14px);
+            }
+        }
+    }
+
+    &-top {
+        position: relative;
+    }
+
+    &-pic {
+        display: block;
+        aspect-ratio: 448 / 316;
+        border-radius: 9px 9px 0 0;
+    }
+
+    // the photo zooms slowly while its card is hovered
+    &-pic-in {
+        width: 100%;
+        height: 100%;
+        transition: transform 0.8s cubic-bezier(.22, .61, .36, 1);
+    }
+
+    &-card:hover .pp-blog-2-pic-in {
+        transform: scale(1.08);
+    }
+
+    // 87 x 100: the frosted back sheet (+7, +9) under the 80 x 91 glass box, 33 below the photo's foot
+    &-date {
+        position: absolute;
+        bottom: -33px;
+        left: 40px;
+        z-index: 1;
+        width: 87px;
+        height: 100px;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 9px;
+            left: 7px;
+            width: 80px;
+            height: 91px;
+            border-radius: 8px;
+            background: rgb(255 255 255 / 12%);
+            backdrop-filter: blur(12px);
+            box-shadow: -12px 12px 64px rgb(0 0 0 / 12%);
+        }
+
+        @media #{$xxl,$xl,$lg} {
+            left: 28px;
+        }
+
+        @media #{$xs} {
+            left: 24px;
+        }
+    }
+
+    &-date-in {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        width: 80px;
+        height: 91px;
+        border-radius: 8px;
+        background: rgb(255 255 255 / 88%);
+        backdrop-filter: blur(12px);
+        box-shadow: -12px 12px 64px rgb(0 0 0 / 12%);
+        font-family: var(--pp-font-1);
+        font-weight: 600;
+
+        .day {
+            font-size: 36px;
+            line-height: 30px;
+            color: var(--pp-clr-h-1);
+        }
+
+        // padding balances the trailing letter-spacing
+        .month {
+            padding-left: 8px;
+            font-size: 15px;
+            line-height: 24px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--pp-clr-p-1);
+            opacity: 0.72;
+        }
+    }
+
+    &-body {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        padding: 57px 40px 40px;
+
+        @media #{$xxl,$xl,$lg} {
+            padding: 50px 28px 32px;
+        }
+
+        @media #{$xs} {
+            padding: 46px 24px 28px;
+        }
+    }
+
+    // blue dot + tag
+    &-cat {
+        display: inline-flex;
+        align-items: center;
+        align-self: flex-start;
+        gap: 8px;
+        font-family: var(--pp-font-1);
+        font-weight: 600;
+        font-size: 14px;
+        line-height: 24px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--pp-clr-sd-1);
+
+        &::before {
+            content: "";
+            flex: none;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: currentcolor;
+        }
+
+        &:hover {
+            color: var(--pp-clr-pr-1);
+        }
+    }
+
+    &-name {
+        margin: 12px 0 20px;
+        font-family: var(--pp-font-2);
+        font-weight: 600;
+        font-size: 22px;
+        line-height: 32px;
+        color: var(--pp-clr-h-1);
+
+        a:hover {
+            color: var(--pp-clr-pr-1);
+        }
+
+        .dots {
+            color: var(--pp-clr-pr-1);
+        }
+
+        @media #{$xl,$lg,$xs} {
+            font-size: 20px;
+            line-height: 28px;
+        }
+    }
+
+    &-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-top: auto;
+        padding-top: 20px;
+        border-top: 1px solid rgb(13 17 32 / 12%);
+
+        @media #{$xs} {
+            flex-wrap: wrap;
+        }
+    }
+
+    &-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    &-avatar {
+        flex: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+    }
+
+    &-by,
+    &-read {
+        font-family: var(--pp-font-1);
+        font-size: 16px;
+        line-height: 24px;
+        letter-spacing: 1px;
+    }
+
+    &-by {
+        color: rgb(3 27 32 / 80%);
+    }
+
+    // orange dot + time
+    &-read {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        white-space: nowrap;
+        color: #575E60;
+
+        &::before {
+            content: "";
+            flex: none;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--pp-clr-pr-1);
+        }
+    }
+}
+
+/*
+    pp-blog-2-end
+*/

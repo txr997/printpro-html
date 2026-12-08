@@ -799,9 +799,14 @@
         }
     }
 
+    // the blob wobbles like jelly once when its item is hovered
     &-feature-shape {
         position: absolute;
         inset: 0;
+    }
+
+    &-feature-item:hover .pp-hero-2-feature-shape {
+        animation: pp-hero-2-jelly 0.9s ease-out;
     }
 
     &-feature-icon-img {
@@ -856,3 +861,26 @@
 /*
     pp-hero-2-end
 */
+
+@keyframes pp-hero-2-jelly {
+    0%,
+    100% {
+        transform: scale(1, 1);
+    }
+
+    25% {
+        transform: scale(1.18, 0.82);
+    }
+
+    45% {
+        transform: scale(0.88, 1.12);
+    }
+
+    65% {
+        transform: scale(1.07, 0.95);
+    }
+
+    82% {
+        transform: scale(0.97, 1.03);
+    }
+}
