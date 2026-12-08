@@ -288,10 +288,21 @@
         left: 0;
         z-index: 0;
         height: 527px;
-        background-position: center top;
-        background-size: cover;
-        background-repeat: no-repeat;
+        // the png is the wavy top edge, the video plays through it
+        mask-position: center top;
+        mask-size: cover;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center top;
+        -webkit-mask-size: cover;
+        -webkit-mask-repeat: no-repeat;
         pointer-events: none;
+
+        video {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
         @media #{$xl,$lg} {
             height: 420px;

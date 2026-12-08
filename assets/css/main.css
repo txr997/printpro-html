@@ -2293,7 +2293,10 @@ input:focus::placeholder, textarea:focus::placeholder {
   pointer-events: none;
 }
 .pp-gr-btn-1:hover {
-  color: #fff;
+  color: #000;
+}
+.pp-gr-btn-1:hover::after {
+  background: #21D3FD;
 }
 .pp-gr-btn-1:hover::before {
   opacity: 1;
@@ -4052,20 +4055,6 @@ html.pp-preloading {
   background-repeat: no-repeat;
   pointer-events: none;
 }
-.pp-hero-2-cut {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 0;
-  height: 206px;
-  pointer-events: none;
-}
-.pp-hero-2-cut svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 .pp-hero-2-top {
   position: absolute;
   top: 0;
@@ -4111,17 +4100,6 @@ html.pp-preloading {
   transform: scaleX(0.65);
   transform-origin: 0 0;
 }
-.pp-hero-2-shape:is(.is-down) {
-  bottom: 0;
-  left: calc(50% - 160px);
-  width: 600px;
-  height: 160px;
-}
-.pp-hero-2-shape:is(.is-down) svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 @media only screen and (min-width: 1400px) and (max-width: 1599px), only screen and (min-width: 1200px) and (max-width: 1399px) {
   .pp-hero-2-shape:is(.is-u), .pp-hero-2-shape:is(.is-at) {
     display: none;
@@ -4130,12 +4108,6 @@ html.pp-preloading {
 @media only screen and (min-width: 992px) and (max-width: 1199px), only screen and (min-width: 768px) and (max-width: 991px), only screen and (min-width: 576px) and (max-width: 767px), (max-width: 767px) {
   .pp-hero-2-shape:is(.is-flower), .pp-hero-2-shape:is(.is-u), .pp-hero-2-shape:is(.is-at), .pp-hero-2-shape:is(.is-line) {
     display: none;
-  }
-  .pp-hero-2-shape:is(.is-down) {
-    left: 50%;
-    width: 480px;
-    height: 128px;
-    margin-left: -240px;
   }
 }
 .pp-hero-2-content {
@@ -4262,7 +4234,7 @@ html.pp-preloading {
   left: 655px;
   width: 271px;
   height: 388px;
-  clip-path: inset(0 0 12px 0);
+  clip-path: polygon(0 0, 100% 0, 100% 356px, 78% 357px, 56% 359px, 34% 364px, 11% 371px, 0 375px);
 }
 .pp-hero-2-wave-line {
   position: absolute;
@@ -4270,7 +4242,7 @@ html.pp-preloading {
   left: 623px;
   width: 303px;
   height: 438px;
-  clip-path: inset(0 0 12px 0);
+  clip-path: polygon(0 0, 100% 0, 100% 406px, 80% 407px, 60% 409px, 41% 414px, 21% 421px, 11% 425px, 0 432px);
 }
 .pp-hero-2-splash {
   position: absolute;
@@ -11521,10 +11493,19 @@ html.pp-preloading {
   left: 0;
   z-index: 0;
   height: 527px;
-  background-position: center top;
-  background-size: cover;
-  background-repeat: no-repeat;
+  mask-position: center top;
+  mask-size: cover;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center top;
+  -webkit-mask-size: cover;
+  -webkit-mask-repeat: no-repeat;
   pointer-events: none;
+}
+.pp-cta-2-bg video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 @media only screen and (min-width: 1200px) and (max-width: 1399px), only screen and (min-width: 992px) and (max-width: 1199px) {
   .pp-cta-2-bg {
@@ -11906,8 +11887,8 @@ html.pp-preloading {
 }
 .pp-discount-2-slider {
   overflow: hidden;
-  margin: -12px;
-  padding: 12px;
+  margin: -16px -24px -36px;
+  padding: 16px 24px 36px;
 }
 .pp-discount-2-card {
   position: relative;

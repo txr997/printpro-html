@@ -420,7 +420,7 @@
         }
     }
 
-    // the gradient photo, cut off at the foot by the white wave
+    // the gradient photo, its foot wave is baked in the png
     &-bg {
         position: absolute;
         inset: 0;
@@ -429,22 +429,6 @@
         background-size: cover;
         background-repeat: no-repeat;
         pointer-events: none;
-    }
-
-    &-cut {
-        position: absolute;
-        right: 0;
-        bottom: 0;
-        left: 0;
-        z-index: 0;
-        height: 206px;
-        pointer-events: none;
-
-        svg {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
     }
 
     // the white wave over the top left, fading out downwards
@@ -502,19 +486,6 @@
             transform-origin: 0 0;
         }
 
-        &:is(.is-down) {
-            bottom: 0;
-            left: calc(50% - 160px);
-            width: 600px;
-            height: 160px;
-
-            svg {
-                display: block;
-                width: 100%;
-                height: 100%;
-            }
-        }
-
         @media #{$xxl,$xl} {
             &:is(.is-u),
             &:is(.is-at) {
@@ -528,13 +499,6 @@
             &:is(.is-at),
             &:is(.is-line) {
                 display: none;
-            }
-
-            &:is(.is-down) {
-                left: 50%;
-                width: 480px;
-                height: 128px;
-                margin-left: -240px;
             }
         }
     }
@@ -677,8 +641,8 @@
         left: 655px;
         width: 271px;
         height: 388px;
-        // the foot is cut where the gradient ends (y 945 of the 1920)
-        clip-path: inset(0 0 12px 0);
+        // the foot follows the bg png wave edge (y 944 to 925)
+        clip-path: polygon(0 0, 100% 0, 100% 356px, 78% 357px, 56% 359px, 34% 364px, 11% 371px, 0 375px);
     }
 
     &-wave-line {
@@ -687,7 +651,7 @@
         left: 623px;
         width: 303px;
         height: 438px;
-        clip-path: inset(0 0 12px 0);
+        clip-path: polygon(0 0, 100% 0, 100% 406px, 80% 407px, 60% 409px, 41% 414px, 21% 421px, 11% 425px, 0 432px);
     }
 
     &-splash {

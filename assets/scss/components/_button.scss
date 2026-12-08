@@ -513,7 +513,11 @@
     }
 
     &:hover {
-        color: #fff;
+        color: #000;
+
+        &::after {
+            background: #21D3FD;
+        }
 
         &::before {
             opacity: 1;

@@ -120,9 +120,9 @@
 
     &-slider {
         overflow: hidden;
-        // room for the hover shadow
-        margin: -12px;
-        padding: 12px;
+        // room for the hover shadow (0 8px 24px): 16 top, 24 sides, 32 foot
+        margin: -16px -24px -36px;
+        padding: 16px 24px 36px;
     }
 
     &-card {
