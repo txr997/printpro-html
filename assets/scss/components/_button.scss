@@ -532,3 +532,100 @@
         font-size: 15px;
     }
 }
+
+
+// home 3: the green pill with a double chevron (52 high); is-white is the light one; blobs are injected by main.js
+.pp-gn-btn-1 {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex: none;
+    height: 52px;
+    padding: 0 24px;
+    border-radius: 60px;
+    overflow: hidden;
+    background: var(--pp-clr-ac-1);
+    font-family: var(--pp-font-2);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: nowrap;
+    color: #fff;
+    transition: var(--pp-cube-1);
+
+    &-inner {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        border-radius: inherit;
+        pointer-events: none;
+    }
+
+    &-blobs {
+        position: absolute;
+        inset: 0;
+
+        .blob {
+            position: absolute;
+            top: 5px;
+            width: 25%;
+            height: 100%;
+            border-radius: 999px;
+            background: var(--pp-clr-h-1);
+
+            &:nth-child(1) { left: 0; }
+            &:nth-child(2) { left: 30%; }
+            &:nth-child(3) { left: 60%; }
+            &:nth-child(4) { left: 90%; }
+        }
+    }
+
+    .text,
+    .icon {
+        position: relative;
+        z-index: 1;
+    }
+
+    .icon {
+        flex: none;
+        transition: var(--pp-cube-1);
+    }
+
+    &:hover {
+        color: #fff;
+
+        .icon {
+            transform: translateX(3px);
+        }
+    }
+
+    &:not(.is-blob):hover {
+        background: var(--pp-clr-h-1);
+    }
+
+    &:is(.is-white) {
+        background: #fff;
+        color: var(--pp-clr-ac-1);
+
+        .pp-gn-btn-1-blobs .blob {
+            background: var(--pp-clr-ac-1);
+        }
+
+        &:hover {
+            color: #fff;
+        }
+
+        &:not(.is-blob):hover {
+            background: var(--pp-clr-ac-1);
+        }
+    }
+
+    @media #{$xs} {
+        height: 48px;
+        padding: 0 20px;
+        font-size: 15px;
+    }
+}

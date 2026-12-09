@@ -1,0 +1,205 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-deal-3-start
+    1920 x 548: green band, the centred offer (508) between two product mockups that bleed off the edges (932 x 708 at -248 / -32 left; 1141 x 868 right, its shadow baked in, at -308 / -134)
+*/
+.pp-deal-3 {
+    &-area {
+        --pp-deal-s: 1;
+
+        position: relative;
+        padding: 93px 0;
+        background: #007E54;
+
+        @media #{$xxl} {
+            --pp-deal-s: 0.8;
+        }
+
+        @media #{$xl} {
+            --pp-deal-s: 0.62;
+        }
+
+        @media #{$lg} {
+            --pp-deal-s: 0.5;
+        }
+
+        @media #{$md,$sm,$xs} {
+            padding: 80px 0;
+        }
+
+        @media #{$xs} {
+            padding: 60px 0;
+        }
+    }
+
+    &-img {
+        position: absolute;
+        top: 0;
+        pointer-events: none;
+
+        &:is(.is-left) {
+            top: calc(-32px * var(--pp-deal-s));
+            left: calc(-248px * var(--pp-deal-s));
+            width: calc(932px * var(--pp-deal-s));
+            height: calc(708px * var(--pp-deal-s));
+        }
+
+        &:is(.is-right) {
+            top: calc(-134px * var(--pp-deal-s));
+            right: calc(-308px * var(--pp-deal-s));
+            width: calc(1141px * var(--pp-deal-s));
+            height: calc(868px * var(--pp-deal-s));
+        }
+
+        // behind the text from here down
+        @media #{$md,$sm,$xs} {
+            opacity: 0.18;
+        }
+    }
+
+    &-content {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 508px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    &-title {
+        margin: 12px 0 24px;
+        font-family: var(--pp-font-2);
+        font-size: 52px;
+        font-weight: 800;
+        line-height: 56px;
+        letter-spacing: -0.02em;
+        color: #fff;
+
+        @media #{$xl,$lg} {
+            font-size: 46px;
+            line-height: 50px;
+        }
+
+        @media #{$md,$sm} {
+            font-size: 40px;
+            line-height: 46px;
+        }
+
+        @media #{$xs} {
+            font-size: 32px;
+            line-height: 38px;
+        }
+    }
+
+    // four glass pills, a pair of dots between them
+    &-time {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        margin-bottom: 24px;
+
+        @media #{$xs} {
+            gap: 5px;
+        }
+    }
+
+    &-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        width: 74px;
+        height: 112px;
+        padding-top: 21px;
+        border-radius: 59px;
+        background: rgb(255 255 255 / 16%);
+        color: #fff;
+
+        .num {
+            font-family: var(--pp-font-2);
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 36px;
+        }
+
+        .unit {
+            font-family: var(--pp-font-1);
+            font-size: 16px;
+            line-height: 24px;
+            opacity: 0.8;
+        }
+
+        @media #{$xs} {
+            width: 60px;
+            height: 92px;
+            padding-top: 16px;
+            gap: 6px;
+
+            .num {
+                font-size: 26px;
+                line-height: 30px;
+            }
+
+            .unit {
+                font-size: 14px;
+            }
+        }
+    }
+
+    &-sep {
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        flex: none;
+
+        &::before,
+        &::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #fff;
+            opacity: 0.72;
+        }
+
+        @media #{$xs} {
+            gap: 16px;
+
+            &::before,
+            &::after {
+                width: 6px;
+                height: 6px;
+            }
+        }
+    }
+
+    &-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 54px;
+        padding: 0 30px;
+        border-radius: 50px;
+        background: #fff;
+        box-shadow: 0 0 15px rgb(0 0 0 / 25%);
+        font-family: var(--pp-font-2);
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--pp-clr-ac-1);
+        transition: var(--pp-cube-1);
+
+        &:hover {
+            background: var(--pp-clr-h-1);
+            color: #fff;
+        }
+    }
+}
+
+/*
+    pp-deal-3-end
+*/

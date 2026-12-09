@@ -910,3 +910,133 @@
 /*
     pp-footer-2-end
 */
+
+
+// home 3: the glass card over the printer photo, the big green word under it (1920 x 778)
+.pp-footer-1-area.is-3 {
+    padding: 120px 0;
+    background: #0D1120;
+
+    @media #{$md,$sm,$xs} {
+        padding: 80px 0;
+    }
+
+    @media #{$xs} {
+        padding: 50px 0;
+    }
+
+    .pp-footer-1-bg {
+        position: absolute;
+        inset: 0;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        opacity: 0.45;
+        pointer-events: none;
+    }
+
+    .pp-footer-1-word {
+        position: absolute;
+        bottom: -7.76vw;
+        left: -0.26vw;
+        font-family: var(--pp-font-2);
+        font-size: 25.8vw;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        color: var(--pp-clr-ac-1);
+        pointer-events: none;
+    }
+
+    .pp-footer-1-card {
+        position: relative;
+        z-index: 1;
+        padding: 60px;
+        border: 1px solid rgb(255 255 255 / 16%);
+        border-radius: 20px;
+        background: rgb(255 255 255 / 8%);
+        backdrop-filter: blur(54px);
+
+        @media #{$lg,$md,$sm} {
+            padding: 44px 36px;
+        }
+
+        @media #{$xs} {
+            padding: 32px 20px;
+        }
+    }
+
+    .pp-footer-1-main {
+        gap: 94px;
+
+        @media #{$xxl} {
+            gap: 70px;
+        }
+
+        @media #{$xl} {
+            gap: 50px;
+        }
+
+        @media #{$lg,$md,$sm,$xs} {
+            gap: 48px;
+        }
+    }
+
+    .pp-footer-1-logo-img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .pp-footer-1-social-link {
+        background: rgb(255 255 255 / 12%);
+
+        &:hover,
+        &:is(.is-active) {
+            background: var(--pp-clr-ac-1);
+        }
+
+        &:is(.is-active) {
+            box-shadow: none;
+        }
+    }
+
+    .pp-footer-1-bottom {
+        min-height: 60px;
+        padding: 0 24px;
+        backdrop-filter: blur(54px);
+        margin-top: 60px;
+        border: 1px solid rgb(255 255 255 / 16%);
+        border-radius: 7px;
+
+        &::before {
+            display: none;
+        }
+
+        &::after {
+            background: rgb(13 17 32 / 26%);
+            box-shadow: none;
+        }
+    }
+}
+
+// home 3: the columns keep their own width (107 / 207 / 213, 100 apart), so no link wraps
+@media #{$xxxl,$over} {
+    .pp-footer-1-area.is-3 {
+        .pp-footer-1-cols {
+            gap: 100px;
+        }
+
+        .pp-footer-1-col {
+            flex: none;
+
+            &:is(.is-contact) {
+                width: 213px;
+            }
+        }
+
+        .pp-footer-1-list.is-contact {
+            max-width: none;
+        }
+    }
+}

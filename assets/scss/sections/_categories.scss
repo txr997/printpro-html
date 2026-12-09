@@ -335,3 +335,19 @@
 /*
     pp-cat-1-end
 */
+
+
+// home 3: the ring and the pill of the hovered card are green
+.pp-cat-1-area.is-3 {
+    .pp-cat-1-ring::after {
+        background: var(--pp-clr-ac-1);
+    }
+
+    .pp-cat-1-card:is(:hover, :focus-visible) .pp-cat-1-pill {
+        background: var(--pp-clr-ac-1);
+    }
+
+    .pp-cat-1-arrow:hover {
+        background: var(--pp-clr-ac-1);
+    }
+}
