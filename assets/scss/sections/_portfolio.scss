@@ -458,6 +458,31 @@
         }
     }
 
+    // index-3: space under the grid, mirrors the top padding
+    &-area-gap {
+        padding-bottom: 120px;
+
+        @media #{$xxl} {
+            padding-bottom: 110px;
+        }
+
+        @media #{$xl} {
+            padding-bottom: 100px;
+        }
+
+        @media #{$lg} {
+            padding-bottom: 90px;
+        }
+
+        @media #{$md,$sm} {
+            padding-bottom: 80px;
+        }
+
+        @media #{$xs} {
+            padding-bottom: 60px;
+        }
+    }
+
     // 8% of #0D1120, 47px of it is under the grid; 0.33em of padding puts it 33px left of the middle
     &-word {
         position: relative;

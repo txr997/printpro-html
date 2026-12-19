@@ -1335,30 +1335,31 @@
         opacity: 0.6;
     }
 
-    // the colour picker: a white tab with 4 dots and the pen over its left foot
+    // the colour picker: 212 x 62 white card, 24 x 14 notch under it, the pen over its left foot
     &-palette {
         position: absolute;
         top: 712px;
         left: 502px;
+        z-index: 1;
         display: flex;
+        align-items: center;
         gap: 16px;
         width: 212px;
-        height: 73px;
-        z-index: 1;
-        padding: 12px 18px 0;
+        height: 62px;
+        padding: 0 18px;
         border-radius: 5px;
         background: #fff;
         box-shadow: 0 0 16px rgb(0 0 0 / 20%);
 
+        // the notch flares into the card edge, its tip rounded
         &::after {
             content: "";
             position: absolute;
-            bottom: -8px;
-            left: 62px;
-            width: 16px;
-            height: 16px;
-            transform: rotate(45deg);
-            background: #fff;
+            top: 100%;
+            left: 91.68px;
+            width: 28.315px;
+            height: 11.85px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28.315 11.85'%3E%3Cpath d='M17.976 9.4843C15.979 11.8466 12.337 11.8466 10.34 9.4844L3.818 1.7716C2.868.6481 1.471 0 0 0H28.315C26.844 0 25.447.6481 24.497 1.7718L17.976 9.4843Z' fill='%23fff'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
         }
 
         .dot {
@@ -1368,29 +1369,31 @@
             border-radius: 50%;
 
             &:is(.is-red) {
-                background: #F5141E;
+                background: #F30406;
             }
 
             &:is(.is-orange) {
-                background: #F9A51B;
+                background: #FBAF06;
             }
 
             &:is(.is-violet) {
-                background: #9B5DF9;
+                background: #9867FF;
             }
 
             &:is(.is-green) {
-                background: #4DB57F;
+                background: #5BBB81;
             }
         }
     }
 
+    // the png is the pen already tilted, drawn at its own 126 x 106
     &-pen {
         position: absolute;
-        top: 702px;
-        left: 482px;
-        width: 89px;
-        height: 89px;
+        top: 704px;
+        left: 419px;
+        z-index: 2;
+        width: 126px;
+        height: 106px;
     }
 }
 

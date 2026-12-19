@@ -757,6 +757,10 @@
         height: 4px;
         border-radius: 20px;
         background: var(--pp-clr-pr-1);
+
+        &.is-white {
+            background: #fff;
+        }
     }
 }
 

@@ -1,0 +1,157 @@
+@use '../abstracts/variables' as *;
+
+
+/*
+    pp-breadcrumb-1-start
+    the page head under the absolute header (112 high): the hero bg at half strength, a CMYK strip, the title and the trail
+*/
+.pp-breadcrumb-1 {
+    &-area {
+        position: relative;
+        padding: 232px 0 120px;
+        overflow: hidden;
+        background-position: center;
+        background-size: cover;
+        background-repeat: no-repeat;
+
+        // same veil as the home 1 hero
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgb(255 255 255 / 52%);
+            pointer-events: none;
+        }
+
+        @media #{$xxl} {
+            padding: 222px 0 110px;
+        }
+
+        @media #{$xl} {
+            padding: 212px 0 100px;
+        }
+
+        @media #{$lg} {
+            padding: 200px 0 90px;
+        }
+
+        @media #{$md} {
+            padding: 180px 0 80px;
+        }
+
+        // no top bar here, the header is 76
+        @media #{$xs} {
+            padding: 136px 0 60px;
+        }
+    }
+
+    &-wrap {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    &-inks {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 24px;
+
+        span {
+            width: 32px;
+            height: 6px;
+            border-radius: 6px;
+
+            &:is(.is-c) {
+                background: #00AEEF;
+            }
+
+            &:is(.is-m) {
+                background: #EC008C;
+            }
+
+            &:is(.is-y) {
+                background: #FFD400;
+            }
+
+            &:is(.is-k) {
+                background: var(--pp-clr-h-1);
+            }
+        }
+
+        @media #{$xs} {
+            margin-bottom: 18px;
+        }
+    }
+
+    &-title {
+        margin: 0 0 24px;
+        font-family: var(--pp-font-2);
+        font-weight: 600;
+        font-size: 64px;
+        line-height: 1.125;
+        letter-spacing: -0.02em;
+        color: var(--pp-clr-h-1);
+
+        @media #{$xl} {
+            font-size: 56px;
+        }
+
+        @media #{$lg} {
+            font-size: 52px;
+        }
+
+        @media #{$md} {
+            font-size: 46px;
+        }
+
+        @media #{$xs} {
+            margin-bottom: 20px;
+            font-size: 36px;
+        }
+    }
+
+    &-list {
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin: 0;
+        padding: 10px 24px;
+        list-style: none;
+        border: 1px solid var(--pp-clr-bd-1);
+        border-radius: 100px;
+        background: rgb(255 255 255 / 72%);
+        font-family: var(--pp-font-1);
+        font-size: 16px;
+        line-height: 24px;
+        color: var(--pp-clr-sd-1);
+
+        a {
+            color: var(--pp-clr-h-1);
+            transition: var(--pp-cube-1);
+
+            &:hover {
+                color: var(--pp-clr-pr-1);
+            }
+        }
+
+        .sep {
+            display: flex;
+            font-size: 12px;
+            color: var(--pp-clr-pr-1);
+        }
+
+        @media #{$xs} {
+            padding: 8px 20px;
+            font-size: 15px;
+        }
+    }
+}
+
+/*
+    pp-breadcrumb-1-end
+*/

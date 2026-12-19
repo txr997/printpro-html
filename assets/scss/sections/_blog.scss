@@ -679,11 +679,41 @@
 */
 
 
-// home 3: the mint ground and the green tag
+// home 3: the mint ground, white cards and the green tag
 .pp-blog-1-area.is-3 {
     background: #E1F5EE;
 
-    .pp-blog-1-meta .cat {
-        color: var(--pp-clr-ac-1);
+    .pp-blog-1-card {
+        background: #fff;
+    }
+
+    // same label rhythm as the other home 3 headings (24 line, 12 gap)
+    .pp-blog-1-head {
+        gap: 12px;
+
+        .pp-subtitle-2 {
+            line-height: 24px;
+        }
+    }
+
+    // 10 radius on all corners, not the arch
+    .pp-blog-1-pic {
+        border-radius: 10px;
+    }
+
+    // the tag keeps the old card grey as a pill, square on the left (44 high, padding 10 20 10 0)
+    .pp-blog-1-meta {
+        width: fit-content;
+        padding: 10px 20px 10px 0;
+        border-radius: 0 100px 100px 0;
+        background: linear-gradient(90deg, rgb(238 243 249 / 0%), #EEF3F9);
+
+        .name {
+            color: var(--pp-clr-p-1);
+        }
+
+        .cat {
+            color: var(--pp-clr-ac-1);
+        }
     }
 }
